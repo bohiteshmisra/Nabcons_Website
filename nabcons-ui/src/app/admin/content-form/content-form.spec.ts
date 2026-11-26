@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ContentForm } from './content-form';
 
 describe('ContentForm', () => {
@@ -8,6 +11,7 @@ describe('ContentForm', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ContentForm],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ContentForm);

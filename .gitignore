@@ -17,3 +17,4 @@ NABCONS.Api/wwwroot/*
 # OS files
 Thumbs.db
 .DS_Store
+/publish/
