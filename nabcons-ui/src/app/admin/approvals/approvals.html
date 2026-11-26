@@ -1,0 +1,127 @@
+
+<div class="approvals-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Publisher Approval Centre</h1>
+      <p>Review and manage content submitted by Editors.</p>
+    </div>
+
+    <span class="pending-count">
+      {{ pendingItems.length }} Pending
+    </span>
+  </div>
+
+  <div class="approval-panel">
+
+    <div class="panel-header">
+      <div>
+        <h2>Pending Submissions</h2>
+        <p>Content waiting for Publisher review.</p>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-message">
+      Loading pending approvals...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div
+      *ngIf="!isLoading && !errorMessage && pendingItems.length === 0"
+      class="empty-state">
+
+      <h3>No Pending Approvals</h3>
+      <p>There are currently no submissions waiting for review.</p>
+
+    </div>
+
+    <div
+      class="approval-list"
+      *ngIf="!isLoading && !errorMessage && pendingItems.length > 0">
+
+      <div class="approval-card" *ngFor="let item of pendingItems">
+
+        <div class="card-top">
+
+          <div>
+            <span class="content-type">
+              {{ item.contentType }}
+            </span>
+
+            <h3>{{ item.title }}</h3>
+
+            <p class="slug">/{{ item.slug }}</p>
+          </div>
+
+          <span class="status-badge">Pending Approval</span>
+
+        </div>
+
+        <div class="submission-details">
+
+          <p>
+            <strong>Submitted by:</strong>
+            {{ item.submittedByName }}
+          </p>
+
+          <p>
+            <strong>Version:</strong>
+            {{ item.version }}
+          </p>
+
+          <p>
+            <strong>Submitted on:</strong>
+            {{ item.submittedAt | date:'dd MMM yyyy, hh:mm a' }}
+          </p>
+
+        </div>
+
+        <div class="summary">
+          <strong>Summary</strong>
+          <p>{{ item.summary || 'No summary provided.' }}</p>
+        </div>
+
+        <div class="submission-comment" *ngIf="item.submissionComment">
+          <strong>Editor's Comment</strong>
+          <p>{{ item.submissionComment }}</p>
+        </div>
+
+        <div class="content-preview">
+          <strong>Content Preview</strong>
+          <p>{{ item.body }}</p>
+        </div>
+
+        <div class="review-actions">
+
+  <button
+    class="btn-approve"
+    [disabled]="reviewingContentId === item.contentId"
+    (click)="reviewContent(item, 'Approve')">
+
+    {{ reviewingContentId === item.contentId
+        ? 'Processing...'
+        : 'Approve & Publish' }}
+
+  </button>
+
+  <button
+    class="btn-reject"
+    [disabled]="reviewingContentId === item.contentId"
+    (click)="reviewContent(item, 'Reject')">
+
+    Reject
+
+  </button>
+
+</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

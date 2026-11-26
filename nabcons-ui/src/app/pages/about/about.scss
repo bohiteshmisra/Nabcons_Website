@@ -1,0 +1,212 @@
+
+:host {
+  display: block;
+}
+
+.about-banner {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url('/images/about-baner.jpg') center / cover no-repeat;
+  color: #fff;
+}
+
+/* Contact Us page only */
+.about-banner.contact-banner {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url('/images/contacts.jpg') center 25% / cover no-repeat;
+}
+
+.banner-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 18px;
+}
+
+.breadcrumb a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 40px;
+  padding: 65px 30px;
+  background: #fff;
+}
+
+
+/* Modern About Us Sidebar */
+.about-sidebar {
+  position: relative;
+  min-width: 0;
+}
+
+.about-sidebar nav {
+  position: relative;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e4ebdf;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(28, 72, 47, 0.07);
+  overflow: hidden;
+}
+
+/* Sidebar heading */
+.about-sidebar nav::before {
+  content: "ABOUT NABCONS";
+  display: block;
+  padding: 15px 15px 18px;
+  color: #7b963d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Menu links */
+.about-sidebar a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 15px 17px;
+  margin-bottom: 5px;
+  border-radius: 9px;
+  background: transparent;
+  color: #244b39;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+/* Icon circle */
+.about-sidebar a::before {
+  content: "i";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #edf4e9;
+  color: #367447;
+  font-size: 17px;
+  font-weight: 800;
+  transition: all 0.25s ease;
+}
+
+/* Individual menu icons */
+.about-sidebar a:nth-child(1)::before {
+  content: "i";
+}
+
+.about-sidebar a:nth-child(2)::before {
+  content: "♙";
+}
+
+.about-sidebar a:nth-child(3)::before {
+  content: "⌂";
+}
+
+.about-sidebar a:nth-child(4)::before {
+  content: "▤";
+}
+
+.about-sidebar a:nth-child(5)::before {
+  content: "✉";
+}
+
+/* Right arrow */
+.about-sidebar a::after {
+  content: "›";
+  margin-left: auto;
+  color: #8ba18f;
+  font-size: 25px;
+  transition: transform 0.25s ease;
+}
+
+/* Hover */
+.about-sidebar a:hover {
+  background: #f1f7ed;
+  color: #23613d;
+  border-color: #e2ecd9;
+  transform: translateX(4px);
+}
+
+.about-sidebar a:hover::after {
+  transform: translateX(4px);
+  color: #397e3d;
+}
+
+/* Active menu */
+.about-sidebar a.active {
+  background: linear-gradient(110deg, #397f16, #579719);
+  color: #ffffff;
+  font-weight: 700;
+  border-color: transparent;
+  box-shadow: 0 5px 14px rgba(65, 126, 29, 0.20);
+}
+
+.about-sidebar a.active::before {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.about-sidebar a.active::after {
+  color: #ffffff;
+}
+
+/* Keyboard accessibility */
+.about-sidebar a:focus-visible {
+  outline: 3px solid #d3ad43;
+  outline-offset: 3px;
+}
+.about-content {
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    padding: 35px 18px;
+  }
+
+  .about-banner,
+  .about-banner.contact-banner {
+    min-height: 220px;
+    height: auto;
+
+    background-size: cover, contain;
+    background-position: center, center;
+    background-repeat: no-repeat;
+
+    background-color: #352b19;
+  }
+
+  .banner-content h1 {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .breadcrumb {
+    font-size: 15px;
+    gap: 10px;
+  }
+}

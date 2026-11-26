@@ -1,0 +1,181 @@
+
+using System.Text;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.IdentityModel.Tokens;
+using NABCONS.Api.Configuration;
+using NABCONS.Api.Data;
+using NABCONS.Api.Models;
+using NABCONS.Api.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+// =====================================
+// CORS CONFIGURATION
+// =====================================
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("NABCONSCors", policy =>
+    {
+        policy.WithOrigins(
+                "http://localhost:4200",
+                "http://localhost:50908"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
+builder.Services.AddControllers();
+// Allow Angular development server to access the API
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AngularDev", policy =>
+    {
+        policy
+            .WithOrigins(
+                "http://localhost:50908",
+                "http://localhost:61115"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("SuperAdminOnly", policy =>
+        policy.RequireRole(CmsRoles.SuperAdmin));
+
+    options.AddPolicy("ContentEditors", policy =>
+        policy.RequireRole(CmsRoles.SuperAdmin, CmsRoles.Editor));
+
+    options.AddPolicy("ContentPublishers", policy =>
+        policy.RequireRole(CmsRoles.SuperAdmin, CmsRoles.Publisher));
+
+    options.AddPolicy("CmsUsers", policy =>
+        policy.RequireRole(
+            CmsRoles.SuperAdmin,
+            CmsRoles.Editor,
+            CmsRoles.Publisher,
+            CmsRoles.Viewer
+        ));
+});
+
+// MongoDB configuration
+builder.Services.Configure<MongoDbSettings>(
+    builder.Configuration.GetSection("MongoDbSettings")
+);
+
+builder.Services.AddSingleton<MongoDbContext>();
+
+// JWT configuration
+builder.Services.Configure<JwtSettings>(
+    builder.Configuration.GetSection("JwtSettings")
+);
+
+var jwtSettings = builder.Configuration
+    .GetSection("JwtSettings")
+    .Get<JwtSettings>()
+    ?? throw new InvalidOperationException("JWT settings are missing.");
+
+if (string.IsNullOrWhiteSpace(jwtSettings.SecretKey) ||
+    Encoding.UTF8.GetByteCount(jwtSettings.SecretKey) < 32)
+{
+    throw new InvalidOperationException(
+        "JWT secret must contain at least 32 bytes."
+    );
+}
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme =
+        JwtBearerDefaults.AuthenticationScheme;
+
+    options.DefaultChallengeScheme =
+        JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        RoleClaimType = ClaimTypes.Role,
+
+        ValidIssuer = jwtSettings.Issuer,
+        ValidAudience = jwtSettings.Audience,
+
+        IssuerSigningKey = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(jwtSettings.SecretKey)
+        ),
+
+        ClockSkew = TimeSpan.FromSeconds(30)
+    };
+});
+
+// Password hashing and application services
+builder.Services.AddScoped<IPasswordHasher<CmsUser>, PasswordHasher<CmsUser>>();
+builder.Services.AddScoped<JwtTokenService>();
+builder.Services.AddScoped<CmsAuthService>();
+builder.Services.AddScoped<AuditLogService>();
+
+// OpenAPI
+builder.Services.AddOpenApi();
+
+builder.Host.UseWindowsService();
+var app = builder.Build();
+
+// Enable CORS - Angular development server
+app.UseCors("NABCONSCors");
+
+// Ensure MongoDB indexes are created before application starts.
+using (var scope = app.Services.CreateScope())
+{
+    var mongoDb = scope.ServiceProvider
+        .GetRequiredService<MongoDbContext>();
+
+    await mongoDb.EnsureIndexesAsync();
+}
+
+app.MapOpenApi();
+
+app.UseDefaultFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    ContentTypeProvider = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider
+    {
+        Mappings =
+        {
+            [".geojson"] = "application/geo+json"
+        }
+    }
+});
+var mediaPath = builder.Configuration["MediaSettings:UploadPath"];
+
+if (!string.IsNullOrWhiteSpace(mediaPath))
+{
+    var mediaDirectory = Path.IsPathRooted(mediaPath)
+        ? mediaPath
+        : Path.Combine(app.Environment.ContentRootPath, mediaPath);
+
+    Directory.CreateDirectory(mediaDirectory);
+
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(
+            mediaDirectory),
+        RequestPath = "/uploads/media"
+    });
+}
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.MapFallbackToFile("index.html");
+
+app.Run();

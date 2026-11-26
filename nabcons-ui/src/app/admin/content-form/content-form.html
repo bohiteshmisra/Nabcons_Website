@@ -1,0 +1,231 @@
+
+<div class="form-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Create New Content</h1>
+      <p>Create and submit website content for approval.</p>
+    </div>
+
+    <button type="button" class="btn-back" (click)="goBack()">
+      ← Back to Content
+    </button>
+  </header>
+
+  <section class="form-card">
+
+    <form (ngSubmit)="onSubmit()" #contentForm="ngForm">
+
+      <p class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </p>
+
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <!-- CONTENT TYPE -->
+      <div class="form-group">
+        <label>Content Type *</label>
+        <select
+          name="contentType"
+          [(ngModel)]="selectedType"
+          required>
+          <option *ngFor="let type of contentTypes" [value]="type">
+            {{ type }}
+          </option>
+        </select>
+      </div>
+
+      <!-- TITLE -->
+      <div class="form-group">
+        <label>
+          {{ selectedType === 'Client' || selectedType === 'Testimonial'
+              ? 'Organisation / Client Name *'
+              : 'Title *' }}
+        </label>
+
+        <input
+          type="text"
+          name="title"
+          [(ngModel)]="title"
+          placeholder="Enter name or title"
+          required>
+      </div>
+
+      <!-- SLUG -->
+      <div class="form-group">
+        <label>Slug *</label>
+        <input
+          type="text"
+          name="slug"
+          [(ngModel)]="slug"
+          placeholder="enter-content-slug"
+          required>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="form-group"
+           *ngIf="selectedType !== 'Client'">
+        <label>
+          {{ selectedType === 'Testimonial'
+              ? 'Short Description (Optional)'
+              : 'Summary' }}
+        </label>
+
+        <textarea
+          name="summary"
+          [(ngModel)]="summary"
+          rows="3"
+          placeholder="Enter a short summary">
+        </textarea>
+      </div>
+
+      <!-- FULL CONTENT / TESTIMONIAL -->
+      <div class="form-group"
+           *ngIf="selectedType !== 'Client'">
+
+        <label>
+          {{ selectedType === 'Testimonial'
+              ? 'Testimonial Text *'
+              : 'Full Content *' }}
+        </label>
+
+        <textarea
+          name="body"
+          [(ngModel)]="body"
+          rows="8"
+          [placeholder]="selectedType === 'Testimonial'
+              ? 'Enter testimonial text'
+              : 'Write your website content here'"
+          required>
+        </textarea>
+      </div>
+
+      <!-- CLIENT WEBSITE -->
+      <div class="form-group"
+           *ngIf="selectedType === 'Client'">
+
+        <label>Client Website URL *</label>
+
+        <input
+          type="url"
+          name="websiteUrl"
+          [(ngModel)]="websiteUrl"
+          placeholder="https://www.example.com"
+          required>
+      </div>
+
+      <!-- PROJECT STATE -->
+      <div class="form-group"
+           *ngIf="selectedType === 'Project'">
+
+        <label>State *</label>
+
+        <input
+          type="text"
+          name="state"
+          [(ngModel)]="state"
+          placeholder="Enter state name"
+          required>
+      </div>
+
+      
+<!-- IMAGE UPLOAD -->
+<div class="form-group">
+
+  <label>
+    {{ selectedType === 'Client'
+        ? 'Upload Client Logo'
+        : selectedType === 'Testimonial'
+          ? 'Upload Testimonial Image'
+          : 'Featured Image' }}
+  </label>
+
+  <input
+    type="file"
+    name="imageFile"
+    accept=".jpg,.jpeg,.png,.webp"
+    (change)="onImageSelected($event)">
+
+  <small>
+  Supported formats: JPG, PNG, WebP. Any image dimensions.
+</small>
+
+  <p *ngIf="selectedImageName">
+    Selected: {{ selectedImageName }}
+  </p>
+
+  <p *ngIf="isUploadingImage">
+    Uploading image...
+  </p>
+
+  <p class="error-message" *ngIf="imageUploadError">
+    {{ imageUploadError }}
+  </p>
+
+  <div class="image-preview" *ngIf="imagePreview">
+    <img
+      [src]="imagePreview"
+      alt="Uploaded image preview">
+  </div>
+
+</div>
+
+
+      <!-- DISPLAY ORDER -->
+      <div class="form-group"
+           *ngIf="selectedType === 'Client' ||
+                  selectedType === 'Testimonial'">
+
+        <label>Display Order *</label>
+
+        <input
+          type="number"
+          name="displayOrder"
+          [(ngModel)]="displayOrder"
+          min="0"
+          max="10000"
+          required>
+      </div>
+
+      <!-- ACTIVE STATUS -->
+      <div class="form-group"
+           *ngIf="selectedType === 'Client' ||
+                  selectedType === 'Testimonial'">
+
+        <label>
+          <input
+            type="checkbox"
+            name="isActive"
+            [(ngModel)]="isActive">
+          Active
+        </label>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="btn-cancel"
+          (click)="goBack()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="isSubmitting || isUploadingImage || !contentForm.valid">
+
+          {{ isSubmitting ? 'Submitting...' : 'Submit for Approval' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+</div>

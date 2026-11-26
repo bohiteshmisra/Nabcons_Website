@@ -1,0 +1,110 @@
+
+<section class="domain-banner">
+  <div class="banner-overlay">
+    <div class="container">
+      <h1>Global Business Solutions</h1>
+      <p>Sharing India's expertise and experience across the globe</p>
+    </div>
+  </div>
+</section>
+
+<div class="breadcrumb-section">
+  <div class="container">
+    <a routerLink="/">Home</a>
+    <span>/</span>
+    <a routerLink="/domains/agri-livestock-fisheries">Domains</a>
+    <span>/</span>
+    <span>Global Business Solutions</span>
+  </div>
+</div>
+
+<section class="domain-page">
+  <div class="container domain-layout">
+
+    <aside class="domain-sidebar">
+      <div class="sidebar-card">
+        <h3>Our Domains</h3>
+        <ul>
+          <li><a routerLink="/domains/agri-livestock-fisheries">Agri, Livestock and Fisheries Solutions</a></li>
+          <li><a routerLink="/domains/food-processing-storage">Food Processing and Storage</a></li>
+          <li><a routerLink="/domains/third-party-monitoring-infrastructure">Third Party Monitoring and Infrastructure</a></li>
+          <li><a routerLink="/domains/banking-finance">Banking &amp; Finance</a></li>
+          <li><a routerLink="/domains/socio-economic-studies">Socio-Economic Studies</a></li>
+          <li class="active"><a routerLink="/domains/global-business-solutions">Global Business Solutions</a></li>
+          <li><a routerLink="/domains/climate-solutions">Climate Solutions</a></li>
+          <li><a routerLink="/domains/livelihood-skill-development">Livelihood and Skill Development</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-contact">
+        <h3>Need Our Services?</h3>
+        <p>Connect with our team to discuss your requirements.</p>
+        <a routerLink="/about/contact-us" class="contact-btn">Contact Us</a>
+      </div>
+    </aside>
+
+    <main class="domain-content">
+      <div class="content-heading">
+        <span class="section-label">OUR EXPERTISE</span>
+        <h2>Global Business Solutions</h2>
+      </div>
+
+      <div class="intro-content">
+        <p>
+          The India agriculture and food processing industry has grown multi-fold
+          in the last few decades. It has not only become self-sufficient but
+          also increased its share in the total exports. The experience gained
+          by India in building rural financial institution, in developing
+          innovative products for small farmers and in designing processes that
+          suit the needs of rural areas is widely appreciated by many developing
+          countries across the globe. As a results, India is a preferred
+          destination for countries in Africa, South-East to seek consultancy
+          in these sectors. The rich experience gained by NABCONS in execution
+          of assignments in India in various fields such as Food Processing,
+          Animal Husbandry, Agriculture, Microfinance and Skill development is
+          relevant for these countries.
+        </p>
+
+        <p>
+          Change in the global climatic phenomena is the major concern, refers
+          to the exponential rise in average surface temperatures on Earth.
+          Evidently, it is primarily caused by the building up of greenhouse
+          gases (GHGs) and human activities have been emitting these gases in
+          significant quantities since the dawn of industrialization. NABCONS
+          climate vertical is playing a pivotal role in the corporate
+          consultancy on the issues of combating climate change. Our climate
+          change group is widely setting up the benchmarks for augmenting the
+          strategies of adaptation and mitigation for displaced and vulnerable
+          people across the nation. Our core competencies in advisory,
+          consultancy, research and development provides solutions to dealing
+          with the challenges presented by climate change to its clientele.
+          NABCONS climate vertical is embedded sustainability in their business
+          strategies and demonstrating action towards the environment.
+        </p>
+      </div>
+
+      <div class="services-section">
+        <span class="section-label">WHAT WE OFFER</span>
+        <h2>Our Services</h2>
+
+        <div class="services-grid">
+          <div class="service-card" *ngFor="let service of services; let i = index">
+            <div class="service-number">
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </div>
+            <h3>{{ service }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-cta">
+        <div>
+          <h2>Looking for Global Consultancy Solutions?</h2>
+          <p>Get in touch with NABCONS to explore our consultancy services.</p>
+        </div>
+        <a routerLink="/about/contact-us">Contact Us</a>
+      </div>
+    </main>
+
+  </div>
+</section>

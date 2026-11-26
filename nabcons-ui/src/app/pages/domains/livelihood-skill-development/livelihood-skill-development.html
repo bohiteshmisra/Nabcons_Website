@@ -1,0 +1,163 @@
+
+<section class="domain-banner">
+  <div class="banner-overlay">
+    <div class="container">
+      <h1>Livelihood and Skill Development</h1>
+      <p>Building skills, strengthening livelihoods and creating opportunities</p>
+    </div>
+  </div>
+</section>
+
+<div class="breadcrumb-section">
+  <div class="container">
+    <a routerLink="/">Home</a>
+    <span>/</span>
+    <a routerLink="/domains/agri-livestock-fisheries">Domains</a>
+    <span>/</span>
+    <span>Livelihood and Skill Development</span>
+  </div>
+</div>
+
+<section class="domain-page">
+  <div class="container domain-layout">
+
+    <aside class="domain-sidebar">
+      <div class="sidebar-card">
+        <h3>Our Domains</h3>
+        <ul>
+          <li><a routerLink="/domains/agri-livestock-fisheries">Agri, Livestock and Fisheries Solutions</a></li>
+          <li><a routerLink="/domains/food-processing-storage">Food Processing and Storage</a></li>
+          <li><a routerLink="/domains/third-party-monitoring-infrastructure">Third Party Monitoring and Infrastructure</a></li>
+          <li><a routerLink="/domains/banking-finance">Banking &amp; Finance</a></li>
+          <li><a routerLink="/domains/socio-economic-studies">Socio-Economic Studies</a></li>
+          <li><a routerLink="/domains/global-business-solutions">Global Business Solutions</a></li>
+          <li><a routerLink="/domains/climate-solutions">Climate Solutions</a></li>
+          <li class="active"><a routerLink="/domains/livelihood-skill-development">Livelihood and Skill Development</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-contact">
+        <h3>Need Our Services?</h3>
+        <p>Connect with our team to discuss your requirements.</p>
+        <a routerLink="/about/contact-us" class="contact-btn">Contact Us</a>
+      </div>
+    </aside>
+
+    <main class="domain-content">
+
+      <div class="content-heading">
+        <span class="section-label">OUR EXPERTISE</span>
+        <h2>Livelihood and Skill Development</h2>
+      </div>
+
+      <div class="intro-content">
+        <p>
+          NABCONS has been engaged with Ministry of Rural Development (MoRD),
+          Govt of India as Central Technical Support Agency (CTSA) since 2013.
+          In addition to the role of CTSA, NABCONS has also been appointed as
+          Technical Support Agency (TSA) and Project Appraisal Agency (PAA)
+          by various State Rural Livelihood Missions/State Skill Development
+          Missions.
+        </p>
+      </div>
+
+      <div class="info-section">
+        <span class="section-label">ABOUT THE SCHEME</span>
+        <h2>Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY)</h2>
+
+        <p>
+          Deen Dayal Upadhayay Grameen Kaushalya Yojana (DDU-GKY), is a
+          flagship skill development programme of the Ministry of Rural
+          Development (MoRD), Government of India (GoI).
+        </p>
+
+        <p>
+          This programme targets at alleviation of rural poverty through
+          imparting employable skills and placements under the Deen Dayal
+          Antoyodaya Yojana, National Rural Livelihoods Mission (DAY NRLM).
+          DDU-GKY has excelled to a unique position among other skills
+          training programmes, because of its prime focus on the rural
+          youth and emphasis on sustainable employment through the prominence
+          and incentives given to post-placement tracking, retention and
+          career progression.
+        </p>
+      </div>
+
+      <div class="achievements-section">
+        <span class="section-label">OUR CONTRIBUTION</span>
+        <h2>Achievements of NABCONS</h2>
+
+        <p>
+          Under DDU-GKY programme, NABCONS has been engaged as a CTSA for
+          16 States/Union Territories. Among these State/Union Territories
+          allocated to NABCONS, DDU-GKY programme has been successfully
+          rolled out in 10 States viz. Uttar Pradesh, Madhya Pradesh,
+          Maharashtra, Odisha, Chhattisgarh, Himachal Pradesh, Uttarakhand,
+          Nagaland, Mizoram and Arunachal Pradesh. As a Central Technical
+          Support Agency, NABCONS is monitoring over 1392 projects with a
+          training target of 10.3 Lakhs* candidates under DDU-GKY programme.
+        </p>
+
+        <div class="achievement-grid">
+          <div class="achievement-card">
+            <h3>16</h3>
+            <p>States/Union Territories allocated to NABCONS as CTSA</p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>10</h3>
+            <p>States where DDU-GKY programme has been rolled out</p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>1,392+</h3>
+            <p>Projects monitored under DDU-GKY</p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>10.3 Lakhs</h3>
+            <p>Training target of candidates</p>
+          </div>
+        </div>
+
+        <p>
+          Besides, NABCONS is also acting as Technical Support Agency (TSA)
+          to SRLMs/SSDMs in 03 States viz. Punjab, Tripura and Karnataka
+          and working as Project Appraisal Agency (PAA) to SRLMs/SSDMs
+          in 06 States/UTs viz. Puducherry, Odisha, Madhya Pradesh,
+          West Bengal, Kerala, and Andaman and Nicobar Islands under
+          the DDU-GKY programme. In addition to the above NABCONS is
+          also working as a PMU for Haryana Skill Development Mission
+          for their various schemes.
+        </p>
+
+        <p class="data-source">
+          <em>*Data source: Kaushal Bharat portal developed and maintained by MoRD, GOI</em>
+        </p>
+      </div>
+
+      <div class="services-section">
+        <span class="section-label">WHAT WE OFFER</span>
+        <h2>Services Offered</h2>
+
+        <div class="services-grid">
+          <div class="service-card" *ngFor="let service of services; let i = index">
+            <div class="service-number">
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </div>
+            <h3>{{ service }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-cta">
+        <div>
+          <h2>Looking for Skill Development Solutions?</h2>
+          <p>Connect with NABCONS for livelihood and skill development consultancy services.</p>
+        </div>
+        <a routerLink="/about/contact-us">Contact Us</a>
+      </div>
+
+    </main>
+  </div>
+</section>

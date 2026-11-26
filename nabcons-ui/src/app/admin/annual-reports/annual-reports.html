@@ -1,0 +1,224 @@
+
+<div class="annual-reports-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Annual Reports</h1>
+      <p>Manage annual reports through the NABCONS CMS.</p>
+    </div>
+  </div>
+
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- Upload / Edit Form -->
+  <section class="report-form-card">
+
+    <h2>
+      {{ editingReportId ? 'Edit Annual Report' : 'Upload Annual Report' }}
+    </h2>
+
+    <form (ngSubmit)="saveReport()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="reportTitle">Report Title *</label>
+
+          <input
+            id="reportTitle"
+            type="text"
+            name="title"
+            [(ngModel)]="form.title"
+            placeholder="Enter report title"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="reportYear">Report Year *</label>
+
+          <input
+            id="reportYear"
+            type="text"
+            name="reportYear"
+            [(ngModel)]="form.reportYear"
+            placeholder="2025-26"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="displayOrder">Display Order</label>
+
+          <input
+            id="displayOrder"
+            type="number"
+            name="displayOrder"
+            [(ngModel)]="form.displayOrder"
+            min="1">
+        </div>
+
+        <div class="form-group">
+          <label for="pdfFile">PDF File {{ editingReportId ? '(Optional)' : '*' }}</label>
+
+          <input
+            id="pdfFile"
+            type="file"
+            accept="application/pdf,.pdf"
+            (change)="onFileSelected($event)"
+            [required]="!editingReportId">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="saving">
+
+          {{ saving ? 'Saving...' : (editingReportId ? 'Update Report' : 'Upload Report') }}
+
+        </button>
+
+        <button
+          type="button"
+          class="btn-secondary"
+          *ngIf="editingReportId"
+          (click)="resetForm()">
+
+          Cancel Edit
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+  <!-- Reports List -->
+  <section class="reports-list-card">
+
+    <div class="list-header">
+      <h2>Annual Reports List</h2>
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="loadReports()">
+
+        Refresh
+
+      </button>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      Loading annual reports...
+    </div>
+
+    <div class="empty-state"
+         *ngIf="!loading && reports.length === 0">
+
+      No annual reports found. Upload your first report above.
+
+    </div>
+
+    <div class="table-wrapper"
+         *ngIf="!loading && reports.length > 0">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Title</th>
+            <th>Year</th>
+            <th>PDF</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let report of reports">
+
+            <td>{{ report.displayOrder }}</td>
+
+            <td>{{ report.title }}</td>
+
+            <td>{{ report.reportYear }}</td>
+
+            <td>
+              <a
+                *ngIf="report.pdfUrl"
+                [href]="report.pdfUrl"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                View PDF
+
+              </a>
+
+              <span *ngIf="!report.pdfUrl">Not available</span>
+            </td>
+
+            <td>
+              <span
+                class="status"
+                [class.published]="report.isPublished"
+                [class.unpublished]="!report.isPublished">
+
+                {{ report.isPublished ? 'Published' : 'Unpublished' }}
+
+              </span>
+            </td>
+
+            <td class="actions">
+
+              <button
+                type="button"
+                class="btn-edit"
+                (click)="editReport(report)">
+
+                Edit
+
+              </button>
+
+              <button
+                type="button"
+                class="btn-publish"
+                (click)="togglePublish(report)">
+
+                {{ report.isPublished ? 'Unpublish' : 'Publish' }}
+
+              </button>
+
+              <button
+                type="button"
+                class="btn-delete"
+                (click)="deleteReport(report)">
+
+                Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>

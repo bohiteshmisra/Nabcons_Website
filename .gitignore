@@ -1,0 +1,19 @@
+# Node / Angular
+node_modules/
+nabcons-ui/.angular/
+nabcons-ui/dist/
+
+# .NET build output
+**/bin/
+**/obj/
+.vs/
+**/.vs/
+*.user
+
+# Compiled Angular output served by the API (regenerate with ng build)
+NABCONS.Api/wwwroot/*
+!NABCONS.Api/wwwroot/.gitkeep
+
+# OS files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,201 @@
+<section class="domain-banner">
+  <div class="banner-overlay"></div>
+  <div class="banner-content">
+    <span class="banner-label">OUR EXPERTISE</span>
+    <h1>Food Processing and Storage</h1>
+    <div class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <span>Domains</span>
+      <span>/</span>
+      <strong>Food Processing and Storage</strong>
+    </div>
+  </div>
+</section>
+
+<section class="domain-page">
+  <div class="domain-layout">
+
+    <!-- Domains Sidebar -->
+    <aside class="domain-sidebar">
+      <div class="sidebar-heading">
+        <span>OUR DOMAINS</span>
+        <h3>Areas of Expertise</h3>
+      </div>
+
+      <nav class="domain-menu">
+        <a routerLink="/domains/agri-livestock-fisheries">
+          <span class="menu-icon">🌾</span>
+          <span>Agri, Livestock and Fisheries Solutions</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/food-processing-storage"
+           routerLinkActive="active">
+          <span class="menu-icon">🏭</span>
+          <span>Food Processing and Storage</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/third-party-monitoring">
+          <span class="menu-icon">🏗️</span>
+          <span>Third Party Monitoring and Infrastructure</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/banking-finance">
+          <span class="menu-icon">🏦</span>
+          <span>Banking &amp; Finance</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/socio-economic">
+          <span class="menu-icon">📊</span>
+          <span>Socio-Economic Studies</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/global-business">
+          <span class="menu-icon">🌐</span>
+          <span>Global Business Solutions</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/climate-solutions">
+          <span class="menu-icon">🌱</span>
+          <span>Climate Solutions</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/livelihood-skill-development">
+          <span class="menu-icon">🤝</span>
+          <span>Livelihood and Skill Development</span>
+          <span class="arrow">›</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-contact">
+        <div class="contact-symbol">✉</div>
+        <h3>Have a Project in Mind?</h3>
+        <p>Connect with our experts to explore how NABCONS can support your initiative.</p>
+        <a routerLink="/about/contact-us">Contact Us →</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="domain-content">
+
+      <div class="section-heading">
+        <span class="eyebrow">FOOD INDUSTRY &amp; INFRASTRUCTURE</span>
+        <h2>Food Processing and Storage</h2>
+        <div class="heading-line"></div>
+      </div>
+
+      <div class="intro-layout">
+        <div class="intro-text">
+          <p>
+            Food Processing and Storage is a sunrise sector due to its
+            high-growth potential and profitability, has a wide scope in the
+            coming years. NABCONS has been working in conjugation with policy
+            makers, both domestic as well as international, to create better
+            policy papers, evaluate and monitor various programs as per their
+            intended objectives and ultimately achieve their end goals.
+            We have not only been working with the various governmental and
+            regulatory bodies but also with innovative entrepreneurs and
+            private players, guiding them towards being profit generating
+            entities worth investing in. With the food processing sector
+            emerging as the most promising sector, the possibilities for
+            NABCONS are endless. Food Processing Industry is of enormous
+            significance for India’s development because of vital linkages
+            and synergies it promotes between two pillars of our economy,
+            industry and agriculture.
+          </p>
+
+          <p>
+            With a number of fiscal relief and incentives, to encourage
+            commercialization and value addition, Government of India has
+            accorded ‘high priority status to food processing industry.
+            A greater focus by the governments, both Central and States,
+            on perishables and the infrastructure creation for these
+            perishables has increased the horizon for the organization
+            with opportunities to work with prestigious clients on some
+            innovative solutions.
+          </p>
+
+          <p>
+            Having domain experts in all corners of the country due to our
+            state regional offices, we also have a grass root level presence
+            in each of the 423+ districts through the District Development
+            Managers of NABARD. We have a strong network of empanelled
+            individual consultants, agencies and NGOs who help us in this
+            endeavor to educate and truly make a change.
+          </p>
+        </div>
+
+        <div class="intro-visual">
+          <div class="visual-icon">🏭</div>
+          <span>FOOD PROCESSING</span>
+          <h3>Strengthening Food Value Chains</h3>
+          <p>
+            Supporting food processing, storage infrastructure and
+            value addition through professional services.
+          </p>
+        </div>
+      </div>
+
+      <div class="coverage-card">
+        <div class="coverage-icon">📍</div>
+        <div>
+          <h3>Nationwide Network and Expertise</h3>
+          <p>
+            Having domain experts in all corners of the country due to our
+            state regional offices, we also have a grass root level presence
+            in each of the 423+ districts through the District Development
+            Managers of NABARD, supported by empanelled individual
+            consultants, agencies and NGOs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="services-section">
+        <div class="section-heading services-heading">
+          <span class="eyebrow">OUR EXPERTISE</span>
+          <h2>Services Offered</h2>
+          <div class="heading-line"></div>
+          <p>
+            Professional services across food processing, project development,
+            storage infrastructure and assessment.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          @for (service of services; track $index) {
+            <div class="service-card">
+              <div class="service-number">
+                {{ ($index + 1).toString().padStart(2, '0') }}
+              </div>
+              <div class="service-check">✓</div>
+              <h3>{{ service }}</h3>
+              <div class="service-bottom-line"></div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Contact CTA -->
+      <div class="domain-cta">
+        <div>
+          <span>LET'S WORK TOGETHER</span>
+          <h2>Looking for Food Processing and Storage Solutions?</h2>
+          <p>Talk to NABCONS about your project requirements.</p>
+        </div>
+
+        <a routerLink="/about/contact-us">
+          Get in Touch <span>→</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</section>

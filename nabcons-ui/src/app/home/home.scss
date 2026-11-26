@@ -1,0 +1,2466 @@
+:host {
+  display: block;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+.site-header {
+  background: #fff;
+}
+
+.top-bar {
+  background: #123e34;
+  color: #fff;
+  font-size: 12px;
+  padding: 9px 0;
+}
+
+.top-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.nav-container {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.brand-logo {
+  display: block;
+  width: 380px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #17664b;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.brand-text small {
+  font-size: 10px;
+  color: #666;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.main-nav a {
+  color: #303b36;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: #188253;
+}
+
+.contact-btn,
+.primary-btn {
+  display: inline-block;
+  background: #16744d;
+  color: #fff;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+/* Full-width header: logo at left corner */
+.container.nav-container {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Logo alignment */
+.nav-container .brand {
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+.nav-container .brand-logo {
+  width: 420px;
+  height: auto;
+  display: block;
+}
+
+/* Navigation spacing */
+.nav-container .main-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-container .brand-logo {
+    width: 260px;
+  }
+}
+
+.hero {
+  min-height: 540px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(5, 37, 28, .92), rgba(5, 37, 28, .35)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800')
+    center/cover;
+  color: white;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.eyebrow,
+.section-label {
+  color: #d5b86a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 57px);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: #d9c17e;
+}
+
+.hero p {
+  max-width: 620px;
+  line-height: 1.8;
+  color: #e6eee8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.outline-btn {
+  border: 1px solid white;
+  color: white;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 4px;
+}
+
+.intro-section,
+.services-section,
+.updates-section {
+  padding: 85px 0;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 60px;
+  align-items: center;
+}
+
+h2 {
+  font-size: 34px;
+  color: #174a3a;
+  margin: 14px 0;
+}
+
+.intro-grid p,
+.project-inner p {
+  color: #65716b;
+  line-height: 1.9;
+}
+
+.intro-highlight {
+  padding: 45px;
+  background: #edf5ef;
+  border-left: 5px solid #27845c;
+}
+
+.highlight-icon {
+  font-size: 42px;
+  color: #27845c;
+}
+
+.intro-highlight h3 {
+  font-size: 25px;
+  color: #174a3a;
+}
+
+.text-link,
+.service-card a {
+  color: #19794f;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.services-section {
+  background: #f5f8f5;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading p {
+  color: #69756e;
+}
+
+.service-grid,
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  padding: 28px;
+  background: white;
+  border: 1px solid #e5ebe5;
+  transition: .25s;
+}
+
+.service-card:hover,
+.update-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+}
+
+.service-icon {
+  font-size: 35px;
+}
+
+.service-card h3 {
+  color: #174a3a;
+  font-size: 19px;
+}
+
+.service-card p,
+.update-card p {
+  color: #6b766f;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.projects-section {
+  padding: 75px 0;
+  background: #164c3b;
+  color: white;
+}
+
+.project-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.project-inner h2 {
+  color: white;
+}
+
+.project-inner p {
+  color: #d7e5dc;
+  max-width: 600px;
+}
+
+.updates-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.update-card {
+  border: 1px solid #e4eae5;
+  padding: 28px;
+  transition: .25s;
+}
+
+.update-card span {
+  color: #198253;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.update-card h3 {
+  color: #174a3a;
+}
+
+.site-footer {
+  background: #102e25;
+  color: white;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 50px;
+  padding: 55px 0;
+}
+
+.footer-inner a {
+  display: block;
+  color: #d7e5dc;
+  text-decoration: none;
+  margin: 10px 0;
+}
+
+.footer-inner p {
+  color: #c5d3cb;
+  line-height: 1.7;
+}
+
+.footer-bottom {
+  border-top: 1px solid #315044;
+  padding: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #c5d3cb;
+}
+
+@media (max-width: 1000px) {
+  .nav-container {
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .top-inner,
+  .project-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .intro-grid,
+  .service-grid,
+  .updates-grid,
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .nav-container {
+    gap: 14px;
+  }
+
+  .main-nav {
+    gap: 12px;
+  }
+}
+
+
+/* =========================================================
+   NABCONS VIDEO HERO SECTION
+========================================================= */
+
+.hero {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #123d25;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 25, 12, 0.82) 0%,
+    rgba(0, 25, 12, 0.58) 48%,
+    rgba(0, 25, 12, 0.15) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 90px;
+  padding-bottom: 90px;
+  color: #ffffff;
+}
+
+.hero-content .eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #d5f2b5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  max-width: 850px;
+  font-size: clamp(34px, 4.5vw, 60px);
+  line-height: 1.18;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hero-content h1 span {
+  color: #b9e58b;
+}
+
+.hero-content p {
+  max-width: 650px;
+  margin-top: 20px;
+  color: #f1f5f1;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.hero-actions .primary-btn,
+.hero-actions .outline-btn {
+  display: inline-block;
+  padding: 14px 25px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero-actions .primary-btn {
+  background: #4d8b28;
+  color: #ffffff;
+}
+
+.hero-actions .outline-btn {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+}
+
+.hero-actions .primary-btn:hover {
+  background: #356a1a;
+}
+
+.hero-actions .outline-btn:hover {
+  background: #ffffff;
+  color: #174a2b;
+}
+
+
+/* =========================================================
+   INDIA PROJECT MAP SECTION
+========================================================= */
+
+.india-map-section {
+  padding: 85px 0;
+  background: #ffffff;
+}
+
+.india-map-section .section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.india-map-section .section-heading h2 {
+  color: #397c20;
+  font-size: clamp(30px, 4vw, 45px);
+  margin: 12px 0;
+}
+
+.india-map-section .section-heading p {
+  color: #64748b;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.india-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
+  gap: 45px;
+  align-items: center;
+}
+
+.india-map-container {
+  width: 100%;
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#india-project-map {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  max-height: 680px;
+  overflow: visible;
+}
+
+#india-project-map .india-state {
+  stroke: #ffffff;
+  stroke-width: 1.2;
+  cursor: pointer;
+  transition: fill 0.25s ease, opacity 0.25s ease;
+}
+
+#india-project-map .india-state:hover,
+#india-project-map .india-state.state-hover {
+  stroke: #164c25;
+  stroke-width: 2.5;
+  filter: brightness(0.85);
+}
+
+.map-information {
+  padding: 30px;
+  border-left: 4px solid #4d8b28;
+  background: #f5f8f2;
+}
+
+.map-information h3 {
+  margin: 12px 0;
+  color: #286b29;
+  font-size: 26px;
+}
+
+.map-information p {
+  color: #64748b;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.map-legend {
+  margin-top: 35px;
+}
+
+.legend-title {
+  margin-bottom: 12px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.legend-gradient {
+  height: 16px;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #dcf5e1,
+    #94d19f,
+    #36844c,
+    #146432
+  );
+}
+
+.legend-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.map-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 30px;
+  color: #397c20;
+  font-size: 13px;
+}
+
+.map-note-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #4d8b28;
+}
+
+
+/* =========================================================
+   INDIA MAP TOOLTIP
+========================================================= */
+
+.state-project-tooltip {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  min-width: 180px;
+  max-width: 260px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #dce8d9;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.tooltip-state-label {
+  color: #548c35;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.tooltip-state-name {
+  margin: 8px 0;
+  color: #173e25;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tooltip-project-count {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.tooltip-project-count strong {
+  color: #43822c;
+  font-size: 27px;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .india-map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .india-map-container {
+    min-height: 400px;
+  }
+
+  .map-information {
+    border-left: none;
+    border-top: 4px solid #4d8b28;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .hero {
+    min-height: 540px;
+  }
+
+  .hero-content {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .india-map-section {
+    padding: 55px 0;
+  }
+
+  .india-map-container {
+    min-height: 320px;
+  }
+
+  .map-information {
+    padding: 22px;
+  }
+
+}
+@media (max-width: 768px) {
+  .brand-logo {
+    width: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-logo {
+    width: 220px;
+  }
+}
+
+/* =================================
+   FLOATING CSR COFFEE TABLE BOOK
+================================= */
+
+
+/* =====================================
+   CSR FLOATING COFFEE TABLE BOOK
+===================================== */
+
+.csr-floating-button {
+  position: fixed;
+  right: 35px;
+  top: 38%;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Floating circular icon */
+
+.csr-floating-icon {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff0ae 0%,
+    #edc34e 45%,
+    #bd891c 100%
+  );
+
+  border: 4px solid rgba(255,255,255,0.45);
+
+  box-shadow:
+    0 0 0 7px rgba(218,170,48,0.17),
+    0 8px 25px rgba(0,0,0,0.28);
+
+  overflow: hidden;
+
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
+
+  animation: csrIconPulse 2.5s infinite;
+}
+
+.csr-book-emoji {
+  font-size: 37px;
+  position: relative;
+  z-index: 2;
+
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,0.2));
+
+  transition: transform 0.4s ease;
+}
+
+/* Golden shine animation */
+
+.csr-icon-shine {
+  position: absolute;
+  top: -50%;
+  left: -100%;
+
+  width: 45%;
+  height: 200%;
+
+  background: rgba(255,255,255,0.55);
+  transform: rotate(30deg);
+
+  animation: csrIconShine 4s infinite;
+}
+
+/* Label hidden by default */
+
+.csr-floating-label {
+  background: #174477;
+  color: #fff;
+
+  padding: 17px 24px;
+  border-radius: 12px;
+
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateX(25px);
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.22);
+
+  transition: all 0.4s ease;
+}
+
+/* Show label on hover and keyboard focus */
+
+.csr-floating-button:hover .csr-floating-label,
+.csr-floating-button:focus-visible .csr-floating-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Icon hover effect */
+
+.csr-floating-button:hover .csr-floating-icon,
+.csr-floating-button:focus-visible .csr-floating-icon {
+  transform: scale(1.12) rotate(-6deg);
+
+  box-shadow:
+    0 0 0 10px rgba(218,170,48,0.20),
+    0 0 35px rgba(255,205,75,0.75),
+    0 12px 30px rgba(0,0,0,0.3);
+}
+
+.csr-floating-button:hover .csr-book-emoji,
+.csr-floating-button:focus-visible .csr-book-emoji {
+  transform: scale(1.15);
+}
+
+/* Pulse effect */
+
+@keyframes csrIconPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 5px rgba(218,170,48,0.13),
+      0 8px 25px rgba(0,0,0,0.25);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 12px rgba(218,170,48,0.08),
+      0 0 25px rgba(255,205,75,0.45);
+  }
+}
+
+/* Shine movement */
+
+@keyframes csrIconShine {
+  0%, 65% {
+    left: -100%;
+  }
+
+  85%, 100% {
+    left: 150%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .csr-floating-button {
+    right: 15px;
+    top: 35%;
+    gap: 8px;
+  }
+
+  .csr-floating-icon {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+  }
+
+  .csr-book-emoji {
+    font-size: 29px;
+  }
+
+  .csr-floating-label {
+    font-size: 13px;
+    padding: 12px 14px;
+    white-space: normal;
+    max-width: 180px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .csr-floating-icon,
+  .csr-icon-shine {
+    animation: none;
+  }
+
+  .csr-floating-label,
+  .csr-floating-icon,
+  .csr-book-emoji {
+    transition: none;
+  }
+}
+
+/* =====================================================
+   OUR CLIENTELE
+===================================================== */
+
+.clientele-section {
+  padding: 75px 0 85px;
+  background: #f5f8f5;
+  overflow: hidden;
+}
+
+.testimonials-section {
+  padding: 75px 0 90px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.clientele-section .section-heading h2,
+.testimonials-section .section-heading h2 {
+  color: #397c20;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 12px 0;
+}
+
+.clientele-section .section-heading p,
+.testimonials-section .section-heading p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+/* Moving belt */
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  will-change: transform;
+}
+
+/* Client logo belt */
+
+.clientele-track {
+  gap: 35px;
+  animation: clienteleMoving 35s linear infinite;
+}
+
+
+.client-logo-card {
+  width: 210px;
+  height: 175px;
+  flex-shrink: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e4ebe2;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
+  text-decoration: none;
+  transition: .3s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 105px;
+    object-fit: contain;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+  }
+}
+
+.client-logo-name {
+  display: block;
+  margin-top: 0;
+  color: #174c35;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Testimonial image belt */
+
+.testimonial-track {
+  gap: 30px;
+  animation: testimonialMoving 45s linear infinite;
+}
+
+.testimonial-image-card {
+  width: 570px;
+  height: 330px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid #e4ebe2;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .09);
+  transition: .3s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* Continuous movement */
+
+@keyframes clienteleMoving {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes testimonialMoving {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause individual belts on hover */
+
+.clientele-marquee:hover .clientele-track,
+.testimonial-marquee:hover .testimonial-track {
+  animation-play-state: paused;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+  .clientele-section,
+  .testimonials-section {
+    padding: 50px 0;
+  }
+
+  .clientele-track {
+    gap: 20px;
+  }
+
+.client-logo-card {
+  width: 155px;
+  height: 145px;
+
+  img {
+    height: 85px;
+  }
+}
+
+  .testimonial-track {
+    gap: 18px;
+  }
+
+  .testimonial-image-card {
+    width: 330px;
+    height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border: 1px solid #174d32;
+  border-radius: 6px;
+  color: #174d32;
+  background: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background: #174d32;
+  color: #ffffff;
+}
+
+.client-logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.client-logo-name {
+  display: block;
+  margin-top: 10px;
+  color: #174c35;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =====================================
+   NABCONS HEADER - REFINED NAVIGATION
+===================================== */
+
+.site-header {
+  height: 105px;
+  background: #ffffff;
+  position: relative;
+  z-index: 1000;
+}
+
+.nav-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  height: 100%;
+  gap: 8px;
+  flex: 1;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  color: #17212b;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #bd3155;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 18%;
+  width: 0;
+  height: 5px;
+  background: #bd3155;
+  transition: width 0.25s ease;
+}
+
+.nav-item:hover > .nav-link::after,
+.nav-link.active::after {
+  width: 64%;
+}
+
+/* Dropdown */
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 360px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 15px 25px;
+  background: rgba(0, 75, 43, 0.97);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  z-index: 2000;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-item:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 17px 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.nav-dropdown a:hover {
+  color: #e9bd36;
+  padding-left: 7px;
+}
+
+/* Login */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  color: #07502f;
+  background: #ffffff;
+  border: 1px solid #07502f;
+  border-radius: 5px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-btn:hover {
+  background: #07502f;
+  color: #ffffff;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.language-select {
+  height: 55px;
+  min-width: 150px;
+  padding: 0 16px;
+  border: 1px solid #d5d5d5;
+  background: #fff;
+  color: #17212b;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.login-btn {
+  min-width: 115px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================
+   NABCONS PROFESSIONAL HEADER
+===================================== */
+
+.site-header {
+  position: relative;
+  z-index: 1000;
+  height: 110px;
+  background: #ffffff;
+  border-bottom: 1px solid #e7eee9;
+  box-shadow: 0 3px 15px rgba(0, 55, 35, 0.06);
+}
+
+.nav-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* NAVIGATION */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  flex: 1;
+}
+
+.nav-item {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 19px;
+
+  color: #26372f;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.35px;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #087747;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  bottom: 0;
+  width: 0;
+  height: 4px;
+  border-radius: 5px 5px 0 0;
+  background: #bd3155;
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover > .nav-link::after,
+.nav-link.active::after {
+  width: 64%;
+}
+
+.dropdown-arrow {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.nav-item:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* LANGUAGE SELECTOR */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.language-select {
+  min-width: 155px;
+  height: 50px;
+  padding: 0 16px;
+
+  border: 1px solid #dce7df;
+  border-radius: 6px;
+  background: #f8fbf9;
+
+  color: #075c38;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.language-select:hover,
+.language-select:focus {
+  border-color: #087747;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(8, 119, 71, 0.08);
+}
+
+/* LOGIN */
+
+.login-btn {
+  min-width: 105px;
+  height: 48px;
+  padding: 0 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #087747;
+  border-radius: 6px;
+
+  background: #087747;
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: all 0.25s ease;
+}
+
+.login-btn:hover {
+  background: #055c36;
+  border-color: #055c36;
+  box-shadow: 0 5px 12px rgba(8, 119, 71, 0.18);
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .nav-link {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .nav-container {
+    gap: 12px;
+  }
+
+  .language-select {
+    min-width: 115px;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    height: auto;
+  }
+
+  .nav-container {
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .nav-link {
+    min-height: 45px;
+  }
+}
+
+
+/* =====================================================
+   CSR COFFEE TABLE BOOK MODAL
+   Opens when the floating button links to #csr-book-modal
+===================================================== */
+
+.csr-book-modal {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 20, 15, 0.82);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Display the modal when the CSR button is clicked */
+
+.csr-book-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, 96vw);
+  height: min(820px, 92vh);
+  min-height: 420px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+}
+
+.csr-book-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 14px 22px;
+  color: #ffffff;
+  background: #174477;
+}
+
+.csr-book-header strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.csr-book-header small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+}
+
+.csr-book-close {
+  flex: 0 0 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 29px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.csr-book-close:hover,
+.csr-book-close:focus-visible {
+  color: #174477;
+  background: #ffffff;
+  transform: rotate(90deg);
+  outline: none;
+}
+
+.csr-book-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  background: #f3f4f6;
+}
+
+.csr-book-content iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  background: #ffffff;
+}
+
+/* Responsive modal layout */
+@media (max-width: 768px) {
+  .csr-book-modal {
+    padding: 10px;
+  }
+
+  .csr-book-container {
+    width: 100%;
+    height: 94vh;
+    min-height: 360px;
+    border-radius: 10px;
+  }
+
+  .csr-book-header {
+    min-height: 62px;
+    padding: 10px 13px;
+  }
+
+  .csr-book-header strong {
+    font-size: 14px;
+  }
+
+  .csr-book-header small {
+    font-size: 11px;
+  }
+
+  .csr-book-close {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csr-book-close {
+    transition: none;
+  }
+}
+
+/* =========================================
+   INDIA MAP + ABOUT NABCONS IMAGE
+========================================= */
+
+.india-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 35px;
+  align-items: center;
+  width: 100%;
+}
+
+.india-map-container {
+  min-width: 0;
+  min-height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+#india-project-map {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  max-height: 600px;
+  overflow: visible;
+}
+
+.about-nabcons-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(20, 75, 40, 0.10);
+}
+
+.about-nabcons-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.about-nabcons-image:hover img {
+  transform: scale(1.025);
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .india-map-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .india-map-container {
+    min-height: 380px;
+  }
+
+  #india-project-map {
+    max-width: 450px;
+  }
+
+  .about-nabcons-image {
+    max-width: 750px;
+    margin: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .india-map-container {
+    min-height: 300px;
+  }
+
+  #india-project-map {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================
+   PREMIUM NABCONS PROJECT MAP SECTION
+========================================== */
+
+.india-map-section {
+  padding: 75px 0 90px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5faf5 100%);
+}
+
+.india-map-section > .container {
+  width: 94%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* Map + About NABCONS layout */
+.india-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: 38px;
+  align-items: center;
+  width: 100%;
+}
+
+/* India map container */
+.india-map-container {
+  min-width: 0;
+  min-height: 560px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+/* India SVG map */
+#india-project-map {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  max-height: 650px;
+  overflow: visible;
+  filter: drop-shadow(0 12px 15px rgba(28, 91, 49, 0.10));
+}
+
+/* Individual state styling */
+#india-project-map .india-state {
+  stroke: #ffffff;
+  stroke-width: 1.2px;
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.3s ease,
+    fill 0.25s ease,
+    filter 0.3s ease,
+    stroke 0.3s ease,
+    stroke-width 0.3s ease;
+}
+
+/* State hover effect */
+#india-project-map .india-state:hover,
+#india-project-map .india-state.state-hover {
+  transform: translateY(-10px) scale(1.05);
+  stroke: #064b2b;
+  stroke-width: 3px;
+  filter: drop-shadow(0 9px 6px rgba(0, 60, 30, 0.45));
+}
+
+/* About NABCONS infographic card */
+.about-nabcons-image {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5eee5;
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(24, 75, 43, 0.12);
+  overflow: hidden;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.about-nabcons-image:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 55px rgba(24, 75, 43, 0.18);
+}
+
+.about-nabcons-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+  .india-map-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .india-map-container {
+    min-height: 400px;
+  }
+
+  #india-project-map {
+    max-width: 520px;
+  }
+
+  .about-nabcons-image {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .india-map-section {
+    padding: 45px 0;
+  }
+
+  .india-map-container {
+    min-height: 320px;
+  }
+
+  #india-project-map {
+    max-width: 100%;
+  }
+
+  .about-nabcons-image {
+    padding: 10px;
+    border-radius: 12px;
+  }
+}
+
+/* ==========================================
+   INDIA MAP - DYNAMIC STATE HOVER EFFECT
+========================================== */
+
+:host ::ng-deep #india-project-map .india-state {
+  cursor: pointer !important;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease,
+    stroke 0.3s ease,
+    stroke-width 0.3s ease;
+}
+
+:host ::ng-deep #india-project-map .india-state:hover,
+:host ::ng-deep #india-project-map .india-state.state-hover {
+  transform: translateY(-12px) scale(1.06) !important;
+  stroke: #064b2b !important;
+  stroke-width: 3px !important;
+  filter: drop-shadow(0 10px 7px rgba(0, 60, 30, 0.55)) !important;
+}
+
+/* ==========================================
+   COMPACT & PREMIUM INDIA MAP SECTION
+========================================== */
+
+.india-map-section {
+  padding: 35px 0 55px !important;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f5faf5 100%
+  );
+}
+
+.india-map-section .section-heading {
+  margin-bottom: 20px !important;
+}
+
+.india-map-section .section-heading h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(30px, 3.5vw, 42px);
+}
+
+.india-map-section .section-heading p {
+  max-width: 750px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Align map and infographic at the same height */
+.india-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 30px;
+  align-items: start !important;
+  margin-top: 15px;
+}
+
+/* Map */
+.india-map-container {
+  min-height: 0 !important;
+  height: auto;
+  align-items: flex-start !important;
+  justify-content: center;
+  padding: 0;
+  overflow: visible;
+}
+
+#india-project-map {
+  width: 100%;
+  max-width: 570px;
+  max-height: 560px;
+  height: auto;
+}
+
+/* About NABCONS image */
+.about-nabcons-image {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e4eee4;
+  box-shadow: 0 12px 35px rgba(24, 75, 43, 0.10);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .india-map-section {
+    padding: 40px 0 50px !important;
+  }
+
+  .india-map-layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .india-map-container {
+    min-height: 0 !important;
+  }
+
+  #india-project-map {
+    max-width: 480px;
+  }
+
+  .about-nabcons-image {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .india-map-section {
+    padding: 30px 0 40px !important;
+  }
+
+  .india-map-section .section-heading {
+    margin-bottom: 15px !important;
+  }
+
+  .india-map-layout {
+    gap: 10px;
+  }
+
+  #india-project-map {
+    max-width: 100%;
+  }
+
+  .about-nabcons-image {
+    padding: 8px;
+  }
+}
+
+/* ==========================================
+   NABCONS DOMAINS SECTION
+========================================== */
+
+.domains-section {
+  padding: 65px 0 75px;
+  background: linear-gradient(180deg, #ffffff, #f3f8f3);
+}
+
+.domains-heading {
+  margin-bottom: 38px;
+}
+
+.domains-heading h2 {
+  color: #174a3a;
+  font-size: clamp(30px, 4vw, 43px);
+}
+
+.domains-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.domain-card {
+  position: relative;
+  display: block;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #eaf1eb;
+  box-shadow: 0 8px 25px rgba(20, 65, 40, 0.10);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.domain-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.domain-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #ffffff;
+  background: linear-gradient(
+    180deg,
+    transparent 25%,
+    rgba(5, 35, 22, 0.35) 55%,
+    rgba(5, 35, 22, 0.92) 100%
+  );
+}
+
+.domain-card-overlay h3 {
+  margin: 0 0 9px;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.domain-card-overlay span {
+  color: #d9edb9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.domain-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px rgba(20, 65, 40, 0.20);
+}
+
+.domain-card:hover img {
+  transform: scale(1.08);
+}
+
+.domain-card:focus-visible {
+  outline: 3px solid #27845c;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .domains-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .domains-section {
+    padding: 45px 0;
+  }
+
+  .domains-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .domain-card {
+    height: 220px;
+  }
+}
+
+/* =========================================
+   CHAIRMAN & MD MESSAGE SLIDER
+========================================= */
+
+.leadership-section {
+  position: relative;
+  padding: 55px 0 65px;
+  background: #ffffff;
+}
+
+.leadership-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.leadership-slide {
+  display: none;
+  width: 100%;
+}
+
+.leadership-slide.active {
+  display: block;
+  animation: leadershipFadeIn 0.45s ease;
+}
+
+@keyframes leadershipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.leadership-container {
+  width: calc(100% - 30px);
+  max-width: 1700px;
+  min-height: 560px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 38% 62%;
+  align-items: center;
+  background: #f5f7fc;
+  border-radius: 5px;
+}
+
+.leadership-photo {
+  height: 100%;
+  padding: 0 0 0 65px;
+  display: flex;
+  align-items: center;
+}
+
+.leadership-photo img {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.leadership-content {
+  padding: 45px 65px 45px 75px;
+}
+
+.leadership-content h2 {
+  margin: 0 0 12px;
+  color: #252a38;
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.leadership-content h3 {
+  margin: 0;
+  color: #168b20;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.leadership-content h4 {
+  margin: 2px 0 25px;
+  color: #252a38;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.leadership-content p {
+  color: #66728d;
+  font-size: 19px;
+  line-height: 1.9;
+  margin: 0 0 22px;
+  text-align: justify;
+}
+
+.leadership-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 15px;
+  padding: 9px 24px 9px 9px;
+  border: 1px solid #c5c5c5;
+  border-radius: 40px;
+  color: #171717;
+  text-decoration: none;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.leadership-read-more span {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #659900;
+  color: #ffffff;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.leadership-read-more:hover {
+  background: #174a3a;
+  color: #ffffff;
+  border-color: #174a3a;
+}
+
+/* Navigation arrows */
+
+.leadership-arrows {
+  position: absolute;
+  right: max(15px, calc((100% - 1700px) / 2));
+  bottom: 80px;
+  display: flex;
+  gap: 2px;
+  z-index: 5;
+}
+
+.leadership-arrows button {
+  width: 60px;
+  height: 48px;
+  border: none;
+  background: #006344;
+  color: #ffffff;
+  font-size: 27px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.leadership-arrows button:hover {
+  background: #174a3a;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .leadership-container {
+    grid-template-columns: 38% 62%;
+    min-height: auto;
+  }
+
+  .leadership-photo {
+    padding-left: 25px;
+  }
+
+  .leadership-photo img {
+    height: 420px;
+  }
+
+  .leadership-content {
+    padding: 35px;
+  }
+
+  .leadership-content p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .leadership-content h3 {
+    font-size: 27px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .leadership-section {
+    padding: 35px 0 60px;
+  }
+
+  .leadership-container {
+    width: calc(100% - 24px);
+    grid-template-columns: 1fr;
+  }
+
+  .leadership-photo {
+    padding: 20px 20px 0;
+  }
+
+  .leadership-photo img {
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+  }
+
+  .leadership-content {
+    padding: 25px 22px 30px;
+  }
+
+  .leadership-content h2 {
+    font-size: 29px;
+  }
+
+  .leadership-content h3 {
+    font-size: 25px;
+  }
+
+  .leadership-content h4 {
+    font-size: 17px;
+    margin-bottom: 18px;
+  }
+
+  .leadership-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: left;
+  }
+
+  .leadership-arrows {
+  right: 12px;
+  bottom: 70px;
+}
+
+  .leadership-arrows button {
+    width: 48px;
+    height: 42px;
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   COMPACT NEWS & ANNOUNCEMENTS SECTION
+========================================= */
+
+.updates-section {
+  padding: 45px 0 40px !important;
+  background: #ffffff;
+}
+
+.updates-section .section-heading {
+  margin-bottom: 28px;
+}
+
+.updates-section .section-heading h2 {
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.updates-section .updates-grid {
+  gap: 22px;
+}
+
+.updates-section .update-card {
+  padding: 24px;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.updates-section .update-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 60, 40, 0.10);
+}
+
+@media (max-width: 650px) {
+  .updates-section {
+    padding: 30px 0 25px !important;
+  }
+
+  .updates-section .section-heading {
+    margin-bottom: 20px;
+  }
+}

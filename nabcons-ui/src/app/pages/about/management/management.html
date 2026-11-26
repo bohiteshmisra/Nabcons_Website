@@ -1,0 +1,83 @@
+
+<section class="management-section">
+
+  <div class="management-heading">
+    <span class="section-label">OUR LEADERSHIP</span>
+    <h2>Management</h2>
+    <div class="heading-line"></div>
+
+    <p>
+      The Company is managed by an independent Board of Directors
+      and headed by a Managing Director, supported by a professional
+      and competent team to look after coordination, marketing,
+      administration and client services.
+    </p>
+  </div>
+
+  <div class="management-grid">
+
+    <div class="management-card" *ngFor="let person of profiles">
+
+      <button
+        type="button"
+        class="profile-click"
+        (click)="openProfile(person)">
+
+        <div class="profile-image">
+          <img [src]="person.image" [alt]="person.name">
+        </div>
+
+        <div class="profile-info">
+          <h3>{{ person.name }}</h3>
+          <p>{{ person.designation }}</p>
+          <span class="view-profile">View Profile →</span>
+        </div>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Management Profile Popup -->
+<div
+  class="profile-modal"
+  *ngIf="selectedProfile as person"
+  (click)="closeProfile()">
+
+  <div
+    class="profile-modal-content"
+    role="dialog"
+    aria-modal="true"
+    (click)="$event.stopPropagation()">
+
+    <button
+      type="button"
+      class="modal-close"
+      (click)="closeProfile()">
+      &times;
+    </button>
+
+    <div class="modal-profile-header">
+
+      <img [src]="person.image" [alt]="person.name">
+
+      <h2>{{ person.name }}</h2>
+
+      <p>{{ person.designation }}</p>
+
+    </div>
+
+    <div class="modal-biography">
+      <h3>Profile</h3>
+
+      <p *ngFor="let paragraph of person.bio">
+        {{ paragraph }}
+      </p>
+    </div>
+
+  </div>
+
+</div>

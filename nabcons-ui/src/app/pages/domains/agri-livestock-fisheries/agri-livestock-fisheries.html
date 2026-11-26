@@ -1,0 +1,199 @@
+<section class="domain-banner">
+  <div class="banner-overlay"></div>
+
+  <div class="banner-content">
+    <span class="banner-label">OUR EXPERTISE</span>
+    <h1>Agri, Livestock and Fisheries Solutions</h1>
+
+    <div class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <span>Domains</span>
+      <span>/</span>
+      <strong>Agri, Livestock and Fisheries Solutions</strong>
+    </div>
+  </div>
+</section>
+
+<section class="domain-page">
+
+  <div class="domain-layout">
+
+    <!-- Left Domain Navigation -->
+    <aside class="domain-sidebar">
+
+      <div class="sidebar-heading">
+        <span>OUR DOMAINS</span>
+        <h3>Areas of Expertise</h3>
+      </div>
+
+      <nav class="domain-menu">
+
+        <a routerLink="/domains/agri-livestock-fisheries"
+           routerLinkActive="active">
+          <span class="menu-icon">🌾</span>
+          <span>Agri, Livestock and Fisheries Solutions</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/food-processing-storage">
+          <span class="menu-icon">🏭</span>
+          <span>Food Processing and Storage</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/third-party-monitoring">
+          <span class="menu-icon">🏗️</span>
+          <span>Third Party Monitoring and Infrastructure</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/banking-finance">
+          <span class="menu-icon">🏦</span>
+          <span>Banking & Finance</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/socio-economic">
+          <span class="menu-icon">📊</span>
+          <span>Socio-Economic Studies</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/global-business">
+          <span class="menu-icon">🌐</span>
+          <span>Global Business Solutions</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/climate-solutions">
+          <span class="menu-icon">🌱</span>
+          <span>Climate Solutions</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a routerLink="/domains/livelihood-skill-development">
+          <span class="menu-icon">🤝</span>
+          <span>Livelihood and Skill Development</span>
+          <span class="arrow">›</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-contact">
+        <div class="contact-symbol">✉</div>
+        <h3>Have a Project in Mind?</h3>
+        <p>Connect with our experts to explore how NABCONS can support your initiative.</p>
+        <a routerLink="/about/contact-us">Contact Us →</a>
+      </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="domain-content">
+
+      <div class="section-heading">
+        <span class="eyebrow">AGRICULTURE & ALLIED SECTORS</span>
+        <h2>Agri, Livestock and Fisheries Solutions</h2>
+        <div class="heading-line"></div>
+      </div>
+
+      <div class="intro-layout">
+
+        <div class="intro-text">
+          <p>
+            Agriculture and its allied activities play a prime role in the
+            Indian economy. The Central and State Governments are dedicated
+            towards the development of the agriculture sector through various
+            policies and large-scale projects.
+          </p>
+
+          <p>
+            NABCONS provides expertise to facilitate the proper implementation
+            of these projects and also assesses their impact on the community.
+            NABCONS works with domestic and international policymakers to
+            create better policy documents, evaluate and monitor programmes
+            in line with their immediate objectives and ultimate goals.
+          </p>
+
+          <p>
+            We also work with agri-preneurs and private players and guide them
+            in profit-generating investment opportunities.
+          </p>
+        </div>
+
+        <div class="intro-visual">
+          <div class="visual-icon">🌾</div>
+          <span>AGRICULTURE</span>
+          <h3>Supporting Rural Growth and Development</h3>
+          <p>Expertise across agriculture and allied sectors throughout India.</p>
+        </div>
+
+      </div>
+
+      <div class="coverage-card">
+        <div class="coverage-icon">📍</div>
+        <div>
+          <h3>Pan-India Presence</h3>
+          <p>
+            We have pan-India coverage through our State Regional Offices.
+            We also have grassroots-level presence in 450+ districts through
+            NABARD District Development Managers, empanelled individual
+            consultants, agencies and NGOs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="services-section">
+
+        <div class="section-heading services-heading">
+          <span class="eyebrow">WHAT WE DO</span>
+          <h2>Services Offered</h2>
+          <div class="heading-line"></div>
+          <p>
+            Comprehensive professional services across agriculture,
+            livestock and fisheries sectors.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          @for (service of services; track $index) {
+            <div class="service-card">
+
+              <div class="service-number">
+                {{ ($index + 1).toString().padStart(2, '0') }}
+              </div>
+
+              <div class="service-check">✓</div>
+
+              <h3>{{ service }}</h3>
+
+              <div class="service-bottom-line"></div>
+
+            </div>
+          }
+
+        </div>
+
+      </div>
+
+      <!-- Contact CTA -->
+      <div class="domain-cta">
+        <div>
+          <span>LET'S WORK TOGETHER</span>
+          <h2>Looking for Agriculture Development Solutions?</h2>
+          <p>Talk to NABCONS about your project requirements.</p>
+        </div>
+
+        <a routerLink="/about/contact-us">
+          Get in Touch <span>→</span>
+        </a>
+      </div>
+
+    </main>
+
+  </div>
+
+</section>

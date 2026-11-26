@@ -1,0 +1,193 @@
+
+<header class="site-header">
+  <div class="container nav-container">
+
+    <!-- LOGO -->
+    <a class="brand" routerLink="/" aria-label="NABCONS Home">
+      <img
+        src="/images/nabcons-logo.png"
+        alt="NABARD Consultancy Services - NABCONS"
+        class="brand-logo">
+    </a>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button
+      type="button"
+      class="mobile-menu-toggle"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="mobileMenuOpen"
+      aria-label="Toggle navigation menu">
+
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    
+<!-- NAVIGATION -->
+<nav class="main-nav" [class.mobile-open]="mobileMenuOpen">
+
+  @for (item of navigation; track item.label) {
+    <div
+      class="nav-item"
+      [class.dropdown-open]="openDropdown === item.label">
+
+      <div class="nav-link-wrapper">
+
+        <a
+          [routerLink]="item.link"
+          class="nav-link"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.label === 'HOME' }"
+          (click)="closeMobileMenu()">
+
+          {{ item.label }}
+
+        </a>
+
+        @if (item.children.length > 0) {
+          <button
+            type="button"
+            class="dropdown-toggle"
+            [attr.aria-label]="'Toggle ' + item.label + ' submenu'"
+            [attr.aria-expanded]="openDropdown === item.label"
+            (click)="toggleDropdown(item.label, $event)">
+
+            <span class="dropdown-arrow">⌄</span>
+          </button>
+        }
+
+      </div>
+
+      @if (item.children.length > 0) {
+        <div
+          class="nav-dropdown"
+          [class.dropdown-visible]="openDropdown === item.label">
+
+          <div class="dropdown-heading">
+            <span>{{ item.label }}</span>
+            <span class="dropdown-heading-line"></span>
+          </div>
+
+          @for (child of item.children; track child.label) {
+
+            <div
+              class="dropdown-child"
+              [class.submenu-open]="openSubDropdown === child.label">
+
+              <div class="dropdown-child-wrapper">
+
+                <a
+  [routerLink]="child.children?.length ? null : child.link"
+  (click)="child.children?.length
+    ? toggleSubDropdown(child.label, $event)
+    : closeMobileMenu()">
+
+  <span>{{ child.label }}</span>
+
+  @if (child.children?.length) {
+    <span class="dropdown-item-arrow">›</span>
+  } @else {
+    <span class="dropdown-item-arrow">›</span>
+  }
+
+</a>
+
+                @if (child.children?.length) {
+                  <button
+                    type="button"
+                    class="sub-dropdown-toggle"
+                    [attr.aria-label]="'Toggle ' + child.label + ' submenu'"
+                    [attr.aria-expanded]="openSubDropdown === child.label"
+                    (click)="toggleSubDropdown(child.label, $event)">
+
+                    <span>⌄</span>
+
+                  </button>
+                }
+
+              </div>
+
+              @if (child.children?.length) {
+                <div
+                  class="nav-sub-dropdown"
+                  [class.sub-dropdown-visible]="openSubDropdown === child.label">
+
+                  @for (subChild of child.children; track subChild.label) {
+                    @if (subChild.href) {
+                      <a
+                        [href]="subChild.href"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        (click)="closeMobileMenu()">
+                        {{ subChild.label }}
+                      </a>
+                    } @else {
+                      <a
+                        [routerLink]="subChild.link"
+                        (click)="closeMobileMenu()">
+                        {{ subChild.label }}
+                      </a>
+                    }
+                  }
+
+                </div>
+              }
+
+            </div>
+
+          }
+
+        </div>
+      }
+
+    </div>
+  }
+
+  <!-- MOBILE ACTIONS -->
+  <div class="mobile-actions">
+
+    <select
+      class="language-select"
+      aria-label="Select language"
+      [(ngModel)]="selectedLanguage"
+      (change)="onLanguageChange()">
+
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+
+    </select>
+
+    <a
+      class="login-btn"
+      routerLink="/admin/login"
+      (click)="closeMobileMenu()">
+      Login
+    </a>
+
+  </div>
+
+</nav>
+
+    <!-- DESKTOP ACTIONS -->
+    <div class="nav-actions">
+
+      <select
+        class="language-select"
+        aria-label="Select language"
+        [(ngModel)]="selectedLanguage"
+        (change)="onLanguageChange()">
+
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+
+      </select>
+
+      <a class="login-btn" routerLink="/admin/login">
+        Login
+      </a>
+
+    </div>
+
+  </div>
+</header>

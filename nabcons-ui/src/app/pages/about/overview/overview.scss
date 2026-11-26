@@ -1,0 +1,291 @@
+
+:host {
+  display: block;
+}
+
+.overview-page {
+  color: #414b45;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.overview-section {
+  margin-bottom: 42px;
+}
+
+.section-title {
+  color: #174b35;
+  font-size: 29px;
+  font-weight: 750;
+  margin: 0 0 22px;
+  padding-bottom: 13px;
+  border-bottom: 2px solid #e5ebdf;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 75px;
+  height: 3px;
+  background: #6b941e;
+}
+
+.section-heading {
+  color: #315f37;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 25px 0 14px;
+}
+
+.section-label {
+  display: inline-block;
+  color: #789a34;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.overview-page p {
+  margin-bottom: 17px;
+  text-align: justify;
+}
+
+.vision-section {
+  background: #f2f6ed;
+  border-left: 5px solid #6b941e;
+  border-radius: 7px;
+  padding: 28px 30px;
+  margin: 32px 0;
+}
+
+.vision-content h2 {
+  color: #174b35;
+  font-size: 27px;
+  margin: 0 0 12px;
+}
+
+.vision-content p {
+  font-size: 18px;
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.role-image img,
+.experience-image img {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.overview-list {
+  padding-left: 22px;
+  margin-bottom: 24px;
+}
+
+.overview-list li {
+  padding-left: 5px;
+  margin-bottom: 13px;
+}
+
+.overview-list li::marker {
+  color: #71982b;
+}
+
+.vertical-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 26px;
+}
+
+.vertical-card {
+  min-height: 145px;
+  padding: 21px;
+  background: #f5f8f2;
+  border: 1px solid #e0e9d9;
+  border-radius: 9px;
+  transition: 0.25s ease;
+}
+
+.vertical-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(34, 75, 43, 0.12);
+  border-color: #8aa94d;
+}
+
+.vertical-card span {
+  color: #7d9d3c;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.vertical-card h3 {
+  color: #245239;
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 12px 0 0;
+}
+
+.experience-section {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 30px;
+  align-items: center;
+  margin: 45px 0;
+}
+
+.experience-image img {
+  min-height: 300px;
+}
+
+.growth-section {
+  margin-top: 50px;
+}
+
+.timeline {
+  position: relative;
+  margin-top: 35px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: #dce8d2;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  margin-bottom: 42px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #6b941e;
+  border: 4px solid #edf3e8;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.timeline-item.reverse .timeline-image {
+  order: 2;
+}
+
+.timeline-item.reverse .timeline-content {
+  order: 1;
+  text-align: right;
+}
+
+.timeline-image img {
+  display: block;
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.12);
+}
+
+.timeline-year {
+  display: inline-block;
+  color: #fff;
+  background: #568900;
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+
+.timeline-content h3 {
+  color: #174b35;
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+
+.timeline-content p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1000px) {
+  .vertical-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .overview-page {
+    font-size: 15px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .role-grid,
+  .experience-section {
+    grid-template-columns: 1fr;
+  }
+
+  .vertical-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-section {
+    padding: 22px;
+  }
+
+  .timeline::before {
+    left: 8px;
+  }
+
+  .timeline-item,
+  .timeline-item.reverse {
+    display: block;
+    padding-left: 30px;
+    margin-bottom: 35px;
+  }
+
+  .timeline-item::before {
+    left: 8px;
+    top: 10px;
+  }
+
+  .timeline-item.reverse .timeline-image,
+  .timeline-item.reverse .timeline-content {
+    order: initial;
+    text-align: left;
+  }
+
+  .timeline-image img {
+    height: 190px;
+    margin-bottom: 18px;
+  }
+}
