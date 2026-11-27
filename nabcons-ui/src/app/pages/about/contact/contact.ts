@@ -6,6 +6,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { CaptchaComponent } from '../../../shared/captcha/captcha';
 
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 interface ContactEnquiryRequest {
   title: string;
   name: string;
@@ -44,10 +45,11 @@ export const GSTN_PATTERN = '[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]';
  * The API applies the same rules (ContactEnquiryRequest.cs).
  */
 export const FIELD_PATTERNS = {
-  name: "[A-Za-z][A-Za-z .'\\-]{1,99}",
-  company: "[A-Za-z0-9][A-Za-z0-9 &.,'()/\\-]{0,149}",
+  // Letters may be English (A-Z) or Hindi (Devanagari, U+0900–U+097F).
+  name: "[A-Za-z\\u0900-\\u097F][A-Za-z\\u0900-\\u097F .'\\-]{1,99}",
+  company: "[A-Za-z0-9\\u0900-\\u097F][A-Za-z0-9\\u0900-\\u097F &.,'()/\\-]{0,149}",
   email: '[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}',
-  place: '[A-Za-z][A-Za-z .()\\-]{1,99}',
+  place: '[A-Za-z\\u0900-\\u097F][A-Za-z\\u0900-\\u097F .()\\-]{1,99}',
   isd: '\\+?[0-9]{1,4}',
   std: '[0-9]{2,5}',
   mobileIndia: '[6-9][0-9]{9}',
@@ -59,7 +61,7 @@ export const FIELD_PATTERNS = {
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, CaptchaComponent],
+  imports: [TranslatePipe, CommonModule, FormsModule, RouterLink, CaptchaComponent],
   templateUrl: './contact.html',
   styleUrl: './contact.scss'
 })
@@ -134,7 +136,8 @@ export class Contact implements OnInit {
   }
 
   isIndia(country: string): boolean {
-    return country?.trim().toLowerCase() === 'india';
+    const value = country?.trim().toLowerCase();
+    return value === 'india' || value === 'भारत';
   }
 
   mobilePattern(country: string): string {

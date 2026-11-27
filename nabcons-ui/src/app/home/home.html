@@ -24,7 +24,7 @@
     src="/videos/nabcons-hero-optimized.mp4"
     type="video/mp4">
 
-  Your browser does not support HTML5 video.
+  {{ 'Your browser does not support HTML5 video.' | t }}
 </video>
 
     <!-- Dark Overlay -->
@@ -34,27 +34,26 @@
     <div class="container hero-content">
 
       <span class="eyebrow">
-        DEVELOPMENT THROUGH CONSULTANCY
+        {{ 'DEVELOPMENT THROUGH CONSULTANCY' | t }}
       </span>
 
       <h1>
-        Transforming Rural India<br>
-        <span>Through Knowledge & Innovation</span>
+        {{ 'Transforming Rural India' | t }}<br>
+        <span>{{ 'Through Knowledge & Innovation' | t }}</span>
       </h1>
 
       <p>
-        Empowering agriculture, rural development and communities
-        through professional consultancy and sustainable solutions.
+        {{ 'Empowering agriculture, rural development and communities through professional consultancy and sustainable solutions.' | t }}
       </p>
 
       <div class="hero-actions">
 
        <a href="#domains" class="primary-btn">
-  Explore NABCONS
+  {{ 'Explore NABCONS' | t }}
 </a>
 
         <a href="#services" class="outline-btn">
-          Our Services
+          {{ 'Our Services' | t }}
         </a>
 
       </div>
@@ -75,11 +74,10 @@
 
     <!-- SECTION HEADING -->
     <div class="section-heading">
-      <span class="section-label">OUR NATIONAL PRESENCE</span>
-      <h2>Our Projects Across India</h2>
+      <span class="section-label">{{ 'OUR NATIONAL PRESENCE' | t }}</span>
+      <h2>{{ 'Our Projects Across India' | t }}</h2>
       <p>
-        Explore NABCONS project presence and development
-        activities across different states of India.
+        {{ 'Explore NABCONS project presence and development activities across different states of India.' | t }}
       </p>
     </div>
 
@@ -91,14 +89,14 @@
           id="india-project-map"
           viewBox="0 0 800 900"
           role="img"
-          aria-label="Interactive map showing NABCONS projects across Indian states">
+          [attr.aria-label]="'Interactive map showing NABCONS projects across Indian states' | t">
         </svg>
       </div>
 
       <div class="about-nabcons-image">
         <img
           src="/images/about-nabcons.jpg"
-          alt="About NABCONS - National presence, experience and areas of competence"
+          [alt]="'About NABCONS - National presence, experience and areas of competence' | t"
           loading="lazy">
       </div>
 
@@ -120,11 +118,10 @@
   <div class="container">
 
     <div class="section-heading domains-heading">
-      <span class="section-label">OUR EXPERTISE</span>
-      <h2>Our Domains</h2>
+      <span class="section-label">{{ 'OUR EXPERTISE' | t }}</span>
+      <h2>{{ 'Our Domains' | t }}</h2>
       <p>
-        Delivering professional consultancy and sustainable solutions
-        across diverse sectors of India's development.
+        {{ 'Delivering professional consultancy and sustainable solutions across diverse sectors of India\'s development.' | t }}
       </p>
     </div>
 
@@ -133,97 +130,97 @@
       <a class="domain-card"
          routerLink="/domains/agri-livestock-fisheries">
         <img src="/images/domains/01_Agri_Livestock_and_Fisheries.jpg"
-             alt="Agriculture, Livestock and Fisheries" loading="lazy">
+             [alt]="'Agriculture, Livestock and Fisheries' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Agri, Livestock and Fisheries Solutions</h3>
-          <span>Explore Domain →</span>
+          <h3>{{ 'Agri, Livestock and Fisheries Solutions' | t }}</h3>
+          <span>{{ 'Explore Domain →' | t }}</span>
         </div>
       </a>
 
       <a class="domain-card"
          routerLink="/domains/food-processing-storage">
         <img src="/images/domains/02_Food_Processing_and_Storage.jpg"
-             alt="Food Processing and Storage" loading="lazy">
+             [alt]="'Food Processing and Storage' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Food Processing and Storage</h3>
-          <span>Explore Domain →</span>
+          <h3>{{ 'Food Processing and Storage' | t }}</h3>
+          <span>{{ 'Explore Domain →' | t }}</span>
         </div>
       </a>
 
       <a class="domain-card"
          routerLink="/domains/third-party-monitoring-infrastructure">
         <img src="/images/domains/03_Third_Party_Monitoring_and_Infrastructure.jpg"
-             alt="Third Party Monitoring and Infrastructure" loading="lazy">
+             [alt]="'Third Party Monitoring and Infrastructure' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Third Party Monitoring and Infrastructure</h3>
-          <span>Explore Domain →</span>
+          <h3>{{ 'Third Party Monitoring and Infrastructure' | t }}</h3>
+          <span>{{ 'Explore Domain →' | t }}</span>
         </div>
       </a>
 
       <a class="domain-card"
          routerLink="/domains/banking-finance">
         <img src="/images/domains/04_Banking_and_Finance.jpg"
-             alt="Banking and Finance" loading="lazy">
+             [alt]="'Banking and Finance' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Banking &amp; Finance</h3>
-          <span>Explore Domain →</span>
+          <h3>{{ 'Banking & Finance' | t }}</h3>
+          <span>{{ 'Explore Domain →' | t }}</span>
         </div>
       </a>
 
       <a class="domain-card"
          routerLink="/domains/socio-economic-studies">
         <img src="/images/domains/05_Socio_Economic_Studies.jpg"
-             alt="Socio-Economic Studies" loading="lazy">
+             [alt]="'Socio-Economic Studies' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Socio-Economic Studies</h3>
-          <span>Explore Domain →</span>
+          <h3>{{ 'Socio-Economic Studies' | t }}</h3>
+          <span>{{ 'Explore Domain →' | t }}</span>
         </div>
       </a>
 
       <a class="domain-card"
          routerLink="/domains/global-business-solutions">
         <img src="/images/domains/06_Global_Business_Solutions.jpg"
-             alt="Global Business Solutions" loading="lazy">
+             [alt]="'Global Business Solutions' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Global Business Solutions</h3>
-          <span>Explore Domain →</span>
+          <h3>{{ 'Global Business Solutions' | t }}</h3>
+          <span>{{ 'Explore Domain →' | t }}</span>
         </div>
       </a>
 
       <a class="domain-card"
          routerLink="/domains/livelihood-skill-development">
         <img src="/images/domains/08_Livelihood_and_Skill_Development.jpg"
-             alt="Livelihood and Skill Development" loading="lazy">
+             [alt]="'Livelihood and Skill Development' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Livelihood and Skill Development</h3>
-          <span>Explore Domain →</span>
+          <h3>{{ 'Livelihood and Skill Development' | t }}</h3>
+          <span>{{ 'Explore Domain →' | t }}</span>
         </div>
       </a>
 
       <div class="domain-card">
         <img src="/images/domains/07_Climate_Solutions.jpg"
-             alt="Climate Solutions" loading="lazy">
+             [alt]="'Climate Solutions' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Climate Solutions</h3>
-          <span>Our Expertise</span>
+          <h3>{{ 'Climate Solutions' | t }}</h3>
+          <span>{{ 'Our Expertise' | t }}</span>
         </div>
       </div>
 
       <div class="domain-card">
         <img src="/images/domains/09_Digital_Solution_and_IT_Consultancy.jpg"
-             alt="Digital Solutions and IT Consultancy" loading="lazy">
+             [alt]="'Digital Solutions and IT Consultancy' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Digital Solutions and IT Consultancy</h3>
-          <span>Our Expertise</span>
+          <h3>{{ 'Digital Solutions and IT Consultancy' | t }}</h3>
+          <span>{{ 'Our Expertise' | t }}</span>
         </div>
       </div>
 
       <div class="domain-card">
         <img src="/images/domains/10_Infrastructure_Development_and_Natural_Resources.jpg"
-             alt="Infrastructure Development and Natural Resources" loading="lazy">
+             [alt]="'Infrastructure Development and Natural Resources' | t" loading="lazy">
         <div class="domain-card-overlay">
-          <h3>Infrastructure Development and Natural Resources</h3>
-          <span>Our Expertise</span>
+          <h3>{{ 'Infrastructure Development and Natural Resources' | t }}</h3>
+          <span>{{ 'Our Expertise' | t }}</span>
         </div>
       </div>
 
@@ -243,13 +240,13 @@
       <div class="section-heading">
 
         <span class="section-label">
-          WHAT WE DO
+          {{ 'WHAT WE DO' | t }}
         </span>
 
-        <h2>Our Key Services</h2>
+        <h2>{{ 'Our Key Services' | t }}</h2>
 
         <p>
-          Professional solutions for agriculture and rural development.
+          {{ 'Professional solutions for agriculture and rural development.' | t }}
         </p>
 
       </div>
@@ -260,13 +257,13 @@
 
           <div class="service-icon">🌾</div>
 
-          <h3>Agriculture & Allied Sectors</h3>
+          <h3>{{ 'Agriculture & Allied Sectors' | t }}</h3>
 
           <p>
-            Consultancy for agricultural growth and allied activities.
+            {{ 'Consultancy for agricultural growth and allied activities.' | t }}
           </p>
 
-          <a href="#">Learn More →</a>
+          <a href="#">{{ 'Learn More →' | t }}</a>
 
         </article>
 
@@ -275,13 +272,13 @@
 
           <div class="service-icon">🏡</div>
 
-          <h3>Rural Development</h3>
+          <h3>{{ 'Rural Development' | t }}</h3>
 
           <p>
-            Planning and implementation of rural development initiatives.
+            {{ 'Planning and implementation of rural development initiatives.' | t }}
           </p>
 
-          <a href="#">Learn More →</a>
+          <a href="#">{{ 'Learn More →' | t }}</a>
 
         </article>
 
@@ -290,13 +287,13 @@
 
           <div class="service-icon">💧</div>
 
-          <h3>Water & Natural Resources</h3>
+          <h3>{{ 'Water & Natural Resources' | t }}</h3>
 
           <p>
-            Sustainable natural resource and water management solutions.
+            {{ 'Sustainable natural resource and water management solutions.' | t }}
           </p>
 
-          <a href="#">Learn More →</a>
+          <a href="#">{{ 'Learn More →' | t }}</a>
 
         </article>
 
@@ -305,13 +302,13 @@
 
           <div class="service-icon">📊</div>
 
-          <h3>Research & Evaluation</h3>
+          <h3>{{ 'Research & Evaluation' | t }}</h3>
 
           <p>
-            Research, monitoring and impact assessment services.
+            {{ 'Research, monitoring and impact assessment services.' | t }}
           </p>
 
-          <a href="#">Learn More →</a>
+          <a href="#">{{ 'Learn More →' | t }}</a>
 
         </article>
 
@@ -343,35 +340,26 @@
 
         <div class="leadership-photo">
           <img src="/images/chairman.jpeg"
-               alt="Dr. Shaji Krishnan V">
+               [alt]="'Dr. Shaji Krishnan V' | t">
         </div>
 
         <div class="leadership-content">
 
-          <h2>Message from Chairman’s Desk</h2>
+          <h2>{{ 'Message from Chairman’s Desk' | t }}</h2>
 
-          <h3>Dr. Shaji Krishnan V</h3>
-          <h4>Chairman, NABARD &amp; NABCONS</h4>
+          <h3>{{ 'Dr. Shaji Krishnan V' | t }}</h3>
+          <h4>{{ 'Chairman, NABARD & NABCONS' | t }}</h4>
 
           <p>
-            NABCONS with its focus on ‘Wisdom Beyond Business’ has emerged
-            as the leading consultancy organisation in its domain areas
-            across the country. With its flourishing Business Operations,
-            its name is considered in the top echelons of consultancy
-            firms in the country.
+            {{ 'NABCONS with its focus on ‘Wisdom Beyond Business’ has emerged as the leading consultancy organisation in its domain areas across the country. With its flourishing Business Operations, its name is considered in the top echelons of consultancy firms in the country.' | t }}
           </p>
 
           <p>
-            Its proud parentage of NABARD notwithstanding, NABCONS had its
-            share of trials and tribulations that, in fact, only matured it.
-            It is an achievement of no small measure that NABCONS today is
-            perceived as a premier consultancy organization in the country
-            in its domain area; no less laudable is the ever growing
-            diversity of its activities and expertise.
+            {{ 'Its proud parentage of NABARD notwithstanding, NABCONS had its share of trials and tribulations that, in fact, only matured it. It is an achievement of no small measure that NABCONS today is perceived as a premier consultancy organization in the country in its domain area; no less laudable is the ever growing diversity of its activities and expertise.' | t }}
           </p>
 
           <a href="/about/chairman-message" class="leadership-read-more">
-            <span>›</span> Read More
+            <span>›</span> {{ 'Read More' | t }}
           </a>
 
         </div>
@@ -387,36 +375,26 @@
 
         <div class="leadership-photo">
           <img src="/images/md.jpg"
-               alt="Shri Pushphas Pandey">
+               [alt]="'Shri Pushphas Pandey' | t">
         </div>
 
         <div class="leadership-content">
 
-          <h2>Message from MD’s Desk</h2>
+          <h2>{{ 'Message from MD’s Desk' | t }}</h2>
 
-          <h3>Shri Pushphas Pandey</h3>
-          <h4>Managing Director, NABCONS</h4>
+          <h3>{{ 'Shri Pushphas Pandey' | t }}</h3>
+          <h4>{{ 'Managing Director, NABCONS' | t }}</h4>
 
           <p>
-            It is a matter of great satisfaction that over the years
-            NABCONS has grown into a premier organization delivering
-            advisory services in Agriculture and Allied Sectors
-            across the country.
+            {{ 'It is a matter of great satisfaction that over the years NABCONS has grown into a premier organization delivering advisory services in Agriculture and Allied Sectors across the country.' | t }}
           </p>
 
           <p>
-            NABCONS in its rich 20 years of experience has handled over
-            3000 assignments covering gamut of sectors viz. Water
-            resources management, Civil Engineering, Agriculture,
-            Food Processing, Skills for livelihood, Socio-economic
-            studies, Animal husbandry, Climate change, Natural Resource
-            Management, etc. A highly dedicated and committed team
-            comprising of domain experts from diversified sectors
-            ensures quality delivery of assignments in these sectors.
+            {{ 'NABCONS in its rich 20 years of experience has handled over 3000 assignments covering gamut of sectors viz. Water resources management, Civil Engineering, Agriculture, Food Processing, Skills for livelihood, Socio-economic studies, Animal husbandry, Climate change, Natural Resource Management, etc. A highly dedicated and committed team comprising of domain experts from diversified sectors ensures quality delivery of assignments in these sectors.' | t }}
           </p>
 
           <a href="/about/md-message" class="leadership-read-more">
-            <span>›</span> Read More
+            <span>›</span> {{ 'Read More' | t }}
           </a>
 
         </div>
@@ -430,13 +408,13 @@
 
     <button type="button"
             (click)="previousLeadershipSlide()"
-            aria-label="Previous message">
+            [attr.aria-label]="'Previous message' | t">
       ←
     </button>
 
     <button type="button"
             (click)="nextLeadershipSlide()"
-            aria-label="Next message">
+            [attr.aria-label]="'Next message' | t">
       →
     </button>
 
@@ -455,24 +433,24 @@
   <div class="container">
 
     <div class="section-heading">
-      <span class="section-label">OUR PARTNERS</span>
-      <h2>Our Clientele</h2>
-      <p>Organisations and institutions we are proud to work with.</p>
+      <span class="section-label">{{ 'OUR PARTNERS' | t }}</span>
+      <h2>{{ 'Our Clientele' | t }}</h2>
+      <p>{{ 'Organisations and institutions we are proud to work with.' | t }}</p>
     </div>
 
     @if (clientsLoading) {
-      <p class="cms-message">Loading our clientele...</p>
+      <p class="cms-message">{{ 'Loading our clientele...' | t }}</p>
     }
 
     @if (clientsError) {
       <p class="cms-message">
-        Unable to load our clientele at the moment.
+        {{ 'Unable to load our clientele at the moment.' | t }}
       </p>
     }
 
     @if (!clientsLoading && !clientsError && clientele.length === 0) {
       <p class="cms-message">
-        Client logos will be displayed here soon.
+        {{ 'Client logos will be displayed here soon.' | t }}
       </p>
     }
 
@@ -523,25 +501,25 @@
   <div class="container">
 
     <div class="section-heading">
-      <span class="section-label">OUR CREDIBILITY</span>
-      <h2>Testimonials</h2>
-      <p>What our partners and clients say about NABCONS.</p>
+      <span class="section-label">{{ 'OUR CREDIBILITY' | t }}</span>
+      <h2>{{ 'Testimonials' | t }}</h2>
+      <p>{{ 'What our partners and clients say about NABCONS.' | t }}</p>
     </div>
 
     @if (testimonialsLoading) {
-      <p class="cms-message">Loading testimonials...</p>
+      <p class="cms-message">{{ 'Loading testimonials...' | t }}</p>
     }
 
     @if (testimonialsError) {
       <p class="cms-message">
-        Unable to load testimonials at the moment.
+        {{ 'Unable to load testimonials at the moment.' | t }}
       </p>
     }
 
     @if (!testimonialsLoading && !testimonialsError &&
          testimonials.length === 0) {
       <p class="cms-message">
-        Testimonials will be displayed here soon.
+        {{ 'Testimonials will be displayed here soon.' | t }}
       </p>
     }
 
@@ -574,17 +552,17 @@
   <div class="container">
 
     <div class="section-heading">
-      <span class="section-label">LATEST UPDATES</span>
-      <h2>News & Announcements</h2>
+      <span class="section-label">{{ 'LATEST UPDATES' | t }}</span>
+      <h2>{{ 'News & Announcements' | t }}</h2>
     </div>
 
     @if (newsLoading) {
-      <div class="cms-message">Loading latest news...</div>
+      <div class="cms-message">{{ 'Loading latest news...' | t }}</div>
     }
 
     @if (newsError) {
       <div class="cms-message">
-        News is temporarily unavailable.
+        {{ 'News is temporarily unavailable.' | t }}
       </div>
     }
 
@@ -594,7 +572,7 @@
         @for (news of newsItems; track news.id) {
           <article class="update-card">
 
-            <span>ANNOUNCEMENT</span>
+            <span>{{ 'ANNOUNCEMENT' | t }}</span>
 
             @if (news.featuredImage) {
               <img
@@ -620,7 +598,7 @@
 
     @if (!newsLoading && !newsError && newsItems.length === 0) {
       <div class="cms-message">
-        No news announcements are currently available.
+        {{ 'No news announcements are currently available.' | t }}
       </div>
     }
 
@@ -634,10 +612,10 @@
   class="csr-floating-button"
   href="javascript:void(0)"
   (click)="isCsrBookOpen = true"
-  aria-label="View our CSR Coffee Table Book">
+  [attr.aria-label]="'View our CSR Coffee Table Book' | t">
 
   <span class="csr-floating-label">
-    View our CSR Coffee Table Book
+    {{ 'View our CSR Coffee Table Book' | t }}
   </span>
 
   <span class="csr-floating-icon">
@@ -663,9 +641,9 @@
       <div class="csr-book-header">
         <div>
           <strong id="csr-book-title">
-            📖 NABCONS CSR Coffee Table Flipbook
+            {{ '📖 NABCONS CSR Coffee Table Flipbook' | t }}
           </strong>
-          <small>Corporate Social Responsibility</small>
+          <small>{{ 'Corporate Social Responsibility' | t }}</small>
         </div>
 
         <!-- Close Button -->
@@ -673,8 +651,8 @@
           type="button"
           class="csr-book-close"
           (click)="isCsrBookOpen = false"
-          aria-label="Close CSR Coffee Table Book">
-          &times;
+          [attr.aria-label]="'Close CSR Coffee Table Book' | t">
+          {{ '×' | t }}
         </button>
       </div>
 
@@ -682,7 +660,7 @@
       <div class="csr-book-content">
         <iframe
           src="https://heyzine.com/flip-book/308e177039.html"
-          title="NABCONS CSR Coffee Table Book"
+          [title]="'NABCONS CSR Coffee Table Book' | t"
           allowfullscreen
           loading="lazy">
         </iframe>

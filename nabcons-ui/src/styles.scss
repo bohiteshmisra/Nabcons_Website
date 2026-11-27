@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
 
 * {
   margin: 0;
@@ -11,7 +11,27 @@ html {
 }
 
 body {
-  font-family: 'Inter', Arial, sans-serif;
+  font-family: 'Inter', 'Noto Sans Devanagari', 'Nirmala UI', Mangal, Arial, sans-serif;
   color: #26342d;
   background: #fff;
+}
+
+/* =====================================
+   Hindi (हिन्दी) mode
+   ===================================== */
+/* Latin text keeps Inter; Devanagari uses Noto Sans Devanagari
+   (falls back to Windows' Nirmala UI / Mangal). */
+html.lang-hi body,
+html.lang-hi body * {
+  font-family: 'Inter', 'Noto Sans Devanagari', 'Nirmala UI', Mangal, Arial, sans-serif !important;
+}
+
+/* Devanagari needs a little more line height, and uppercase/letter-spacing
+   styles meant for English headings do not suit it. */
+html.lang-hi body {
+  line-height: 1.7;
+}
+
+html.lang-hi body * {
+  letter-spacing: normal !important;
 }

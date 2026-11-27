@@ -2,15 +2,12 @@
 <section class="management-section">
 
   <div class="management-heading">
-    <span class="section-label">OUR LEADERSHIP</span>
-    <h2>Management</h2>
+    <span class="section-label">{{ 'OUR LEADERSHIP' | t }}</span>
+    <h2>{{ 'Management' | t }}</h2>
     <div class="heading-line"></div>
 
     <p>
-      The Company is managed by an independent Board of Directors
-      and headed by a Managing Director, supported by a professional
-      and competent team to look after coordination, marketing,
-      administration and client services.
+      {{ 'The Company is managed by an independent Board of Directors and headed by a Managing Director, supported by a professional and competent team to look after coordination, marketing, administration and client services.' | t }}
     </p>
   </div>
 
@@ -28,9 +25,9 @@
         </div>
 
         <div class="profile-info">
-          <h3>{{ person.name }}</h3>
-          <p>{{ person.designation }}</p>
-          <span class="view-profile">View Profile →</span>
+          <h3>{{ person.name | t }}</h3>
+          <p>{{ person.designation | t }}</p>
+          <span class="view-profile">{{ 'View Profile →' | t }}</span>
         </div>
 
       </button>
@@ -57,24 +54,24 @@
       type="button"
       class="modal-close"
       (click)="closeProfile()">
-      &times;
+      {{ '×' | t }}
     </button>
 
     <div class="modal-profile-header">
 
       <img [src]="person.image" [alt]="person.name">
 
-      <h2>{{ person.name }}</h2>
+      <h2>{{ person.name | t }}</h2>
 
-      <p>{{ person.designation }}</p>
+      <p>{{ person.designation | t }}</p>
 
     </div>
 
     <div class="modal-biography">
-      <h3>Profile</h3>
+      <h3>{{ 'Profile' | t }}</h3>
 
       <p *ngFor="let paragraph of person.bio">
-        {{ paragraph }}
+        {{ paragraph | t }}
       </p>
     </div>
 

@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { environment } from '../../../environments/environment';
 
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
 interface CaptchaResponse {
   captchaId: string;
   image: string;
@@ -20,7 +21,7 @@ interface CaptchaResponse {
 @Component({
   selector: 'app-captcha',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [TranslatePipe, CommonModule, FormsModule],
   viewProviders: [{ provide: ControlContainer, useExisting: NgForm }],
   templateUrl: './captcha.html',
   styleUrl: './captcha.scss'

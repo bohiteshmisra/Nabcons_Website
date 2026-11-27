@@ -17,12 +17,12 @@ public class ContactEnquiryRequest : IValidatableObject
 
     [Required(ErrorMessage = "Please enter your name.")]
     [StringLength(100, MinimumLength = 2, ErrorMessage = "Name must be 2 to 100 characters.")]
-    [RegularExpression(@"^[A-Za-z][A-Za-z .'\-]*$",
+    [RegularExpression(@"^[A-Za-z\u0900-\u097F][A-Za-z\u0900-\u097F .'\-]*$",
         ErrorMessage = "Name can contain only letters, spaces, dots, apostrophes and hyphens.")]
     public string Name { get; set; } = string.Empty;
 
     [StringLength(150)]
-    [RegularExpression(@"^[A-Za-z0-9][A-Za-z0-9 &.,'()/\-]*$",
+    [RegularExpression(@"^[A-Za-z0-9\u0900-\u097F][A-Za-z0-9\u0900-\u097F &.,'()/\-]*$",
         ErrorMessage = "Company name contains characters that are not allowed.")]
     public string? CompanyName { get; set; }
 
@@ -38,13 +38,13 @@ public class ContactEnquiryRequest : IValidatableObject
 
     [Required(ErrorMessage = "Please enter your country.")]
     [StringLength(100)]
-    [RegularExpression(@"^[A-Za-z][A-Za-z .()\-]*$",
+    [RegularExpression(@"^[A-Za-z\u0900-\u097F][A-Za-z\u0900-\u097F .()\-]*$",
         ErrorMessage = "Country can contain only letters and spaces.")]
     public string Country { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Please enter your state.")]
     [StringLength(100)]
-    [RegularExpression(@"^[A-Za-z][A-Za-z .()\-]*$",
+    [RegularExpression(@"^[A-Za-z\u0900-\u097F][A-Za-z\u0900-\u097F .()\-]*$",
         ErrorMessage = "State can contain only letters and spaces.")]
     public string State { get; set; } = string.Empty;
 
@@ -82,6 +82,13 @@ public class ContactEnquiryRequest : IValidatableObject
     [StringLength(200)]
     public string? Website { get; set; }
 
+    /// <summary>"India" or "भारत" (Hindi).</summary>
+    public static bool IsIndia(string? country)
+    {
+        var value = country?.Trim();
+        return string.Equals(value, "India", StringComparison.OrdinalIgnoreCase) || value == "भारत";
+    }
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (Message.Trim().Length < 10)
@@ -91,7 +98,7 @@ public class ContactEnquiryRequest : IValidatableObject
                 new[] { nameof(Message) });
         }
 
-        var isIndia = string.Equals(Country?.Trim(), "India", StringComparison.OrdinalIgnoreCase);
+        var isIndia = IsIndia(Country);
 
         if (isIndia && !Regex.IsMatch(MobileNumber ?? string.Empty, @"^[6-9][0-9]{9}$"))
         {

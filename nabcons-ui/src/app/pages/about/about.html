@@ -7,12 +7,12 @@
   [class.contact-banner]="isContactPage">
 
   <div class="banner-content">
-    <h1>{{ currentPageTitle }}</h1>
+    <h1>{{ currentPageTitle | t }}</h1>
 
     <div class="breadcrumb">
-      <a routerLink="/">Home</a>
+      <a routerLink="/">{{ 'Home' | t }}</a>
       <span>/</span>
-      <span>{{ currentPageTitle }}</span>
+      <span>{{ currentPageTitle | t }}</span>
     </div>
   </div>
 
@@ -30,7 +30,7 @@
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }">
 
-          {{ item.label }}
+          {{ item.label | t }}
 
         </a>
       }

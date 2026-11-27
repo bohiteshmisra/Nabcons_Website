@@ -3,10 +3,10 @@
   <div class="container nav-container">
 
     <!-- LOGO -->
-    <a class="brand" routerLink="/" aria-label="NABCONS Home">
+    <a class="brand" routerLink="/" [attr.aria-label]="'NABCONS Home' | t">
       <img
         src="/images/nabcons-logo.png"
-        alt="NABARD Consultancy Services - NABCONS"
+        [alt]="'NABARD Consultancy Services - NABCONS' | t"
         class="brand-logo">
     </a>
 
@@ -16,7 +16,7 @@
       class="mobile-menu-toggle"
       (click)="toggleMobileMenu()"
       [attr.aria-expanded]="mobileMenuOpen"
-      aria-label="Toggle navigation menu">
+      [attr.aria-label]="'Toggle navigation menu' | t">
 
       <span></span>
       <span></span>
@@ -41,7 +41,7 @@
           [routerLinkActiveOptions]="{ exact: item.label === 'HOME' }"
           (click)="closeMobileMenu()">
 
-          {{ item.label }}
+          {{ item.label | t }}
 
         </a>
 
@@ -65,7 +65,7 @@
           [class.dropdown-visible]="openDropdown === item.label">
 
           <div class="dropdown-heading">
-            <span>{{ item.label }}</span>
+            <span>{{ item.label | t }}</span>
             <span class="dropdown-heading-line"></span>
           </div>
 
@@ -83,7 +83,7 @@
     ? toggleSubDropdown(child.label, $event)
     : closeMobileMenu()">
 
-  <span>{{ child.label }}</span>
+  <span>{{ child.label | t }}</span>
 
   @if (child.children?.length) {
     <span class="dropdown-item-arrow">›</span>
@@ -120,13 +120,13 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         (click)="closeMobileMenu()">
-                        {{ subChild.label }}
+                        {{ subChild.label | t }}
                       </a>
                     } @else {
                       <a
                         [routerLink]="subChild.link"
                         (click)="closeMobileMenu()">
-                        {{ subChild.label }}
+                        {{ subChild.label | t }}
                       </a>
                     }
                   }
@@ -149,11 +149,11 @@
 
     <select
       class="language-select"
-      aria-label="Select language"
+      [attr.aria-label]="'Select language' | t"
       [(ngModel)]="selectedLanguage"
       (change)="onLanguageChange()">
 
-      <option value="en">English</option>
+      <option value="en">{{ 'English' | t }}</option>
       <option value="hi">हिन्दी</option>
 
     </select>
@@ -162,7 +162,7 @@
       class="login-btn"
       routerLink="/admin/login"
       (click)="closeMobileMenu()">
-      Login
+      {{ 'Login' | t }}
     </a>
 
   </div>
@@ -174,17 +174,17 @@
 
       <select
         class="language-select"
-        aria-label="Select language"
+        [attr.aria-label]="'Select language' | t"
         [(ngModel)]="selectedLanguage"
         (change)="onLanguageChange()">
 
-        <option value="en">English</option>
+        <option value="en">{{ 'English' | t }}</option>
         <option value="hi">हिन्दी</option>
 
       </select>
 
       <a class="login-btn" routerLink="/admin/login">
-        Login
+        {{ 'Login' | t }}
       </a>
 
     </div>

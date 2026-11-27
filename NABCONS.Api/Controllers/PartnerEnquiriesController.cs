@@ -73,7 +73,7 @@ public class PartnerEnquiriesController : ControllerBase
 
         var country = request.Country.Trim();
         var gstn = request.Gstn?.Trim().ToUpperInvariant();
-        var isIndia = string.Equals(country, "India", StringComparison.OrdinalIgnoreCase);
+        var isIndia = ContactEnquiryRequest.IsIndia(country);
 
         if (string.IsNullOrEmpty(gstn))
         {

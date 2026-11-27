@@ -1,10 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { Language, LanguageService } from '../../core/i18n/language.service';
 interface AnnualReportMenuRecord {
   id: string;
   title: string;
@@ -29,14 +31,24 @@ interface NavigationItem {
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [TranslatePipe, CommonModule, FormsModule, RouterModule],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
 export class Header implements OnInit {
   constructor(private http: HttpClient) {}
 
-  selectedLanguage = 'en';
+  private readonly languageService = inject(LanguageService);
+
+  /** Bound to the English / हिन्दी selector. */
+  get selectedLanguage(): Language {
+    return this.languageService.language();
+  }
+
+  set selectedLanguage(language: Language) {
+    this.languageService.setLanguage(language);
+  }
+
   mobileMenuOpen = false;
   openDropdown: string | null = null;
   openSubDropdown: string | null = null;
@@ -58,7 +70,6 @@ export class Header implements OnInit {
   href: this.getReportPdfUrl(report.pdfUrl),
   children: []
 }));
-console.log('Annual Report menu items:', reports);
         const events = this.navigation.find(item => item.label === 'EVENTS');
         const annualReport = events?.children.find(
           child => child.label === 'Annual Report'
@@ -66,7 +77,6 @@ console.log('Annual Report menu items:', reports);
 
         if (annualReport) {
           annualReport.children = reports;
-          console.log('Annual Report children:', annualReport.children);
         }
       },
       error: error => {
@@ -102,8 +112,6 @@ console.log('Annual Report menu items:', reports);
   this.openSubDropdown =
     this.openSubDropdown === label ? null : label;
 
-  console.log('Clicked submenu:', label);
-  console.log('Current openSubDropdown:', this.openSubDropdown);
 }
 
   closeMobileMenu(): void {
@@ -113,7 +121,8 @@ console.log('Annual Report menu items:', reports);
   }
 
   onLanguageChange(): void {
-    console.log('Selected language:', this.selectedLanguage);
+    // The selector's two-way binding already applied the language.
+    this.closeMobileMenu();
   }
 
   navigation: NavigationItem[] = [

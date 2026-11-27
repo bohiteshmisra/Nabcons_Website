@@ -2,11 +2,11 @@
 <!-- Contact Banner -->
 <section class="contact-banner">
   <div class="contact-banner-content">
-    <h1>Contact Us</h1>
+    <h1>{{ 'Contact Us' | t }}</h1>
     <p>
-      <a routerLink="/">Home</a>
+      <a routerLink="/">{{ 'Home' | t }}</a>
       <span>/</span>
-      Contact Us
+      {{ 'Contact Us' | t }}
     </p>
   </div>
 </section>
@@ -19,7 +19,7 @@
     <!-- Contact / Partner Forms -->
     <div class="contact-form-section">
 
-      <div class="contact-tabs" role="tablist" aria-label="Contact options">
+      <div class="contact-tabs" role="tablist" [attr.aria-label]="'Contact options' | t">
         <button
           id="tab-contact"
           type="button"
@@ -31,7 +31,7 @@
           aria-controls="panel-contact"
           (click)="selectTab('contact')"
           (keydown)="onTabKeydown($event)">
-          Contact Us
+          {{ 'Contact Us' | t }}
         </button>
         <button
           id="tab-partner"
@@ -44,7 +44,7 @@
           aria-controls="panel-partner"
           (click)="selectTab('partner')"
           (keydown)="onTabKeydown($event)">
-          Partner with us
+          {{ 'Partner with us' | t }}
         </button>
       </div>
 
@@ -56,18 +56,18 @@
         class="tab-panel"
         [hidden]="activeTab !== 'contact'">
 
-        <h2>Fill this form to connect with our experts</h2>
+        <h2>{{ 'Fill this form to connect with our experts' | t }}</h2>
 
         <div *ngIf="successMessage" class="alert success-alert" role="status">
-          {{ successMessage }}
+          {{ successMessage | t }}
         </div>
 
         <div *ngIf="errorMessage" class="alert error-alert" role="alert">
-          {{ errorMessage }}
+          {{ errorMessage | t }}
         </div>
 
         <div *ngIf="contactInvalidCount && contactForm.invalid" class="alert error-alert" role="alert">
-          Please correct the highlighted fields before submitting.
+          {{ 'Please correct the highlighted fields before submitting.' | t }}
         </div>
 
         <form
@@ -79,7 +79,7 @@
 
             <!-- Title -->
             <div class="form-group">
-              <label for="title">Title *</label>
+              <label for="title">{{ 'Title *' | t }}</label>
               <select
                 id="title"
                 name="title"
@@ -88,27 +88,27 @@
                 required
                 #title="ngModel">
 
-                <option value="">Select Title</option>
-                <option value="Mr.">Mr.</option>
-                <option value="Mrs.">Mrs.</option>
-                <option value="Miss.">Miss.</option>
-                <option value="Dr.">Dr.</option>
+                <option value="">{{ 'Select Title' | t }}</option>
+                <option value="Mr.">{{ 'Mr.' | t }}</option>
+                <option value="Mrs.">{{ 'Mrs.' | t }}</option>
+                <option value="Miss.">{{ 'Miss.' | t }}</option>
+                <option value="Dr.">{{ 'Dr.' | t }}</option>
               </select>
 
               <small *ngIf="title.invalid && title.touched">
-                Please select a title.
+                {{ 'Please select a title.' | t }}
               </small>
             </div>
 
             <!-- Name -->
             <div class="form-group">
-              <label for="name">Name *</label>
+              <label for="name">{{ 'Name *' | t }}</label>
               <input
                 id="name"
                 name="name"
                 type="text"
                 class="form-control"
-                placeholder="Enter Name"
+                [placeholder]="'Enter Name' | t"
                 [(ngModel)]="formData.name"
                 [pattern]="patterns.name"
                 minlength="2"
@@ -117,40 +117,40 @@
                 #name="ngModel">
 
               <small *ngIf="name.errors?.['required'] && name.touched">
-                Please enter your name.
+                {{ 'Please enter your name.' | t }}
               </small>
               <small *ngIf="!name.errors?.['required'] && name.invalid && name.touched">
-                Use 2–100 letters; spaces, dots, apostrophes and hyphens are allowed.
+                {{ 'Use 2–100 letters; spaces, dots, apostrophes and hyphens are allowed.' | t }}
               </small>
             </div>
 
             <!-- Company -->
             <div class="form-group full-width">
-              <label for="companyName">Company Name</label>
+              <label for="companyName">{{ 'Company Name' | t }}</label>
               <input
                 id="companyName"
                 name="companyName"
                 type="text"
                 class="form-control"
-                placeholder="Enter Company Name"
+                [placeholder]="'Enter Company Name' | t"
                 [(ngModel)]="formData.companyName"
                 [pattern]="patterns.company"
                 #company="ngModel"
                 maxlength="150">
               <small *ngIf="company.invalid && company.touched">
-                Company name contains characters that are not allowed.
+                {{ 'Company name contains characters that are not allowed.' | t }}
               </small>
             </div>
 
             <!-- Email -->
             <div class="form-group full-width">
-              <label for="email">Email Address *</label>
+              <label for="email">{{ 'Email Address *' | t }}</label>
               <input
                 id="email"
                 name="email"
                 type="email"
                 class="form-control"
-                placeholder="Enter Email Address"
+                [placeholder]="'Enter Email Address' | t"
                 [(ngModel)]="formData.email"
                 [pattern]="patterns.email"
                 required
@@ -159,19 +159,19 @@
                 #email="ngModel">
 
               <small *ngIf="email.invalid && email.touched">
-                Please enter a valid email address.
+                {{ 'Please enter a valid email address.' | t }}
               </small>
             </div>
 
             <!-- Address -->
             <div class="form-group full-width">
-              <label for="address">Address</label>
+              <label for="address">{{ 'Address' | t }}</label>
               <textarea
                 id="address"
                 name="address"
                 class="form-control"
                 rows="3"
-                placeholder="Enter Address"
+                [placeholder]="'Enter Address' | t"
                 [(ngModel)]="formData.address"
                 maxlength="500">
               </textarea>
@@ -179,13 +179,13 @@
 
             <!-- Country -->
             <div class="form-group">
-              <label for="country">Country *</label>
+              <label for="country">{{ 'Country *' | t }}</label>
               <input
                 id="country"
                 name="country"
                 type="text"
                 class="form-control"
-                placeholder="Enter Country"
+                [placeholder]="'Enter Country' | t"
                 [(ngModel)]="formData.country"
                 [pattern]="patterns.place"
                 required
@@ -193,22 +193,22 @@
                 #country="ngModel">
 
               <small *ngIf="country.errors?.['required'] && country.touched">
-                Please enter your country.
+                {{ 'Please enter your country.' | t }}
               </small>
               <small *ngIf="!country.errors?.['required'] && country.invalid && country.touched">
-                Country can contain only letters and spaces.
+                {{ 'Country can contain only letters and spaces.' | t }}
               </small>
             </div>
 
             <!-- State -->
             <div class="form-group">
-              <label for="state">State *</label>
+              <label for="state">{{ 'State *' | t }}</label>
               <input
                 id="state"
                 name="state"
                 type="text"
                 class="form-control"
-                placeholder="Enter State"
+                [placeholder]="'Enter State' | t"
                 [(ngModel)]="formData.state"
                 [pattern]="patterns.place"
                 required
@@ -216,10 +216,10 @@
                 #state="ngModel">
 
               <small *ngIf="state.errors?.['required'] && state.touched">
-                Please enter your state.
+                {{ 'Please enter your state.' | t }}
               </small>
               <small *ngIf="!state.errors?.['required'] && state.invalid && state.touched">
-                State can contain only letters and spaces.
+                {{ 'State can contain only letters and spaces.' | t }}
               </small>
             </div>
 
@@ -227,38 +227,38 @@
             <div class="form-group phone-code-group">
 
               <div>
-                <label for="isdCode">ISD Code</label>
+                <label for="isdCode">{{ 'ISD Code' | t }}</label>
                 <input
                   id="isdCode"
                   name="isdCode"
                   type="text"
                   class="form-control"
-                  placeholder="ISD"
+                  [placeholder]="'ISD' | t"
                   [(ngModel)]="formData.isdCode"
                   [pattern]="patterns.isd"
                   inputmode="tel"
                   #isd="ngModel"
                   maxlength="5">
                 <small *ngIf="isd.invalid && isd.touched">
-                  1–4 digits, e.g. 091.
+                  {{ '1–4 digits, e.g. 091.' | t }}
                 </small>
               </div>
 
               <div>
-                <label for="stdCode">STD Code</label>
+                <label for="stdCode">{{ 'STD Code' | t }}</label>
                 <input
                   id="stdCode"
                   name="stdCode"
                   type="text"
                   class="form-control"
-                  placeholder="STD"
+                  [placeholder]="'STD' | t"
                   [(ngModel)]="formData.stdCode"
                   [pattern]="patterns.std"
                   inputmode="numeric"
                   #std="ngModel"
                   maxlength="5">
                 <small *ngIf="std.invalid && std.touched">
-                  2–5 digits.
+                  {{ '2–5 digits.' | t }}
                 </small>
               </div>
 
@@ -266,13 +266,13 @@
 
             <!-- Mobile -->
             <div class="form-group">
-              <label for="mobileNumber">Mobile Number *</label>
+              <label for="mobileNumber">{{ 'Mobile Number *' | t }}</label>
               <input
                 id="mobileNumber"
                 name="mobileNumber"
                 type="tel"
                 class="form-control"
-                placeholder="Enter Mobile Number"
+                [placeholder]="'Enter Mobile Number' | t"
                 [(ngModel)]="formData.mobileNumber"
                 inputmode="numeric"
                 required
@@ -281,19 +281,19 @@
                 #mobile="ngModel">
 
               <small *ngIf="mobile.invalid && mobile.touched">
-                {{ mobileHint(formData.country) }}
+                {{ mobileHint(formData.country) | t }}
               </small>
             </div>
 
             <!-- Message -->
             <div class="form-group full-width">
-              <label for="message">Your Message *</label>
+              <label for="message">{{ 'Your Message *' | t }}</label>
               <textarea
                 id="message"
                 name="message"
                 class="form-control"
                 rows="5"
-                placeholder="Write Your Message"
+                [placeholder]="'Write Your Message' | t"
                 [(ngModel)]="formData.message"
                 [pattern]="patterns.message"
                 required
@@ -303,7 +303,7 @@
               </textarea>
 
               <small *ngIf="message.invalid && message.touched">
-                Please enter a message of at least 10 characters.
+                {{ 'Please enter a message of at least 10 characters.' | t }}
               </small>
             </div>
 
@@ -315,13 +315,13 @@
                   name="subscribeNewsletter"
                   [(ngModel)]="formData.subscribeNewsletter">
 
-                I would like to register for NABCONS' periodical newsletter.
+                {{ 'I would like to register for NABCONS\' periodical newsletter.' | t }}
               </label>
             </div>
 
             <!-- Honeypot: hidden from people, catches automated form-fillers -->
             <div class="hp-field" aria-hidden="true">
-              <label for="c-website">Website</label>
+              <label for="c-website">{{ 'Website' | t }}</label>
               <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" [(ngModel)]="formData.website">
             </div>
 
@@ -337,7 +337,7 @@
                 class="submit-button"
                 [disabled]="submitting">
 
-                {{ submitting ? 'Submitting...' : 'Submit Enquiry' }}
+                {{ (submitting ? 'Submitting...' : 'Submit Enquiry') | t }}
 
               </button>
             </div>
@@ -355,22 +355,21 @@
         class="tab-panel"
         [hidden]="activeTab !== 'partner'">
 
-        <h2>Partner with NABCONS</h2>
+        <h2>{{ 'Partner with NABCONS' | t }}</h2>
         <p class="tab-intro">
-          Share your organisation's details and company profile. Our team will
-          review your submission and get in touch to explore collaboration.
+          {{ 'Share your organisation\'s details and company profile. Our team will review your submission and get in touch to explore collaboration.' | t }}
         </p>
 
         <div *ngIf="partnerSuccessMessage" class="alert success-alert" role="status">
-          {{ partnerSuccessMessage }}
+          {{ partnerSuccessMessage | t }}
         </div>
 
         <div *ngIf="partnerErrorMessage" class="alert error-alert" role="alert">
-          {{ partnerErrorMessage }}
+          {{ partnerErrorMessage | t }}
         </div>
 
         <div *ngIf="partnerInvalidCount && (partnerForm.invalid || profileError)" class="alert error-alert" role="alert">
-          Please correct the highlighted fields before submitting.
+          {{ 'Please correct the highlighted fields before submitting.' | t }}
         </div>
 
         <form
@@ -382,7 +381,7 @@
 
             <!-- Title -->
             <div class="form-group">
-              <label for="p-title">Title *</label>
+              <label for="p-title">{{ 'Title *' | t }}</label>
               <select
                 id="p-title"
                 name="title"
@@ -390,26 +389,26 @@
                 [(ngModel)]="partnerData.title"
                 required
                 #pTitle="ngModel">
-                <option value="">Select Title</option>
-                <option value="Mr.">Mr.</option>
-                <option value="Mrs.">Mrs.</option>
-                <option value="Miss.">Miss.</option>
-                <option value="Dr.">Dr.</option>
+                <option value="">{{ 'Select Title' | t }}</option>
+                <option value="Mr.">{{ 'Mr.' | t }}</option>
+                <option value="Mrs.">{{ 'Mrs.' | t }}</option>
+                <option value="Miss.">{{ 'Miss.' | t }}</option>
+                <option value="Dr.">{{ 'Dr.' | t }}</option>
               </select>
               <small *ngIf="pTitle.invalid && pTitle.touched">
-                Please select a title.
+                {{ 'Please select a title.' | t }}
               </small>
             </div>
 
             <!-- Name -->
             <div class="form-group">
-              <label for="p-name">Name *</label>
+              <label for="p-name">{{ 'Name *' | t }}</label>
               <input
                 id="p-name"
                 name="name"
                 type="text"
                 class="form-control"
-                placeholder="Enter Name"
+                [placeholder]="'Enter Name' | t"
                 [(ngModel)]="partnerData.name"
                 [pattern]="patterns.name"
                 minlength="2"
@@ -417,42 +416,42 @@
                 maxlength="100"
                 #pName="ngModel">
               <small *ngIf="pName.errors?.['required'] && pName.touched">
-                Please enter your name.
+                {{ 'Please enter your name.' | t }}
               </small>
               <small *ngIf="!pName.errors?.['required'] && pName.invalid && pName.touched">
-                Use 2–100 letters; spaces, dots, apostrophes and hyphens are allowed.
+                {{ 'Use 2–100 letters; spaces, dots, apostrophes and hyphens are allowed.' | t }}
               </small>
             </div>
 
             <!-- Company -->
             <div class="form-group">
-              <label for="p-companyName">Company Name</label>
+              <label for="p-companyName">{{ 'Company Name' | t }}</label>
               <input
                 id="p-companyName"
                 name="companyName"
                 type="text"
                 class="form-control"
-                placeholder="Enter Company Name"
+                [placeholder]="'Enter Company Name' | t"
                 [(ngModel)]="partnerData.companyName"
                 [pattern]="patterns.company"
                 #pCompany="ngModel"
                 maxlength="150">
               <small *ngIf="pCompany.invalid && pCompany.touched">
-                Company name contains characters that are not allowed.
+                {{ 'Company name contains characters that are not allowed.' | t }}
               </small>
             </div>
 
             <!-- GSTN -->
             <div class="form-group">
               <label for="p-gstn">
-                GSTN {{ isIndia(partnerData.country) ? '*' : '(optional outside India)' }}
+                GSTN {{ (isIndia(partnerData.country) ? '*' : '(optional outside India)') | t }}
               </label>
               <input
                 id="p-gstn"
                 name="gstn"
                 type="text"
                 class="form-control gstn-input"
-                placeholder="e.g. 07AAACN1234A1Z5"
+                [placeholder]="'e.g. 07AAACN1234A1Z5' | t"
                 [ngModel]="partnerData.gstn"
                 (ngModelChange)="onGstnInput($event)"
                 [required]="isIndia(partnerData.country)"
@@ -461,22 +460,22 @@
                 autocomplete="off"
                 #pGstn="ngModel">
               <small *ngIf="pGstn.errors?.['required'] && pGstn.touched">
-                GSTN is required for partners based in India.
+                {{ 'GSTN is required for partners based in India.' | t }}
               </small>
               <small *ngIf="pGstn.errors?.['pattern'] && pGstn.touched">
-                Enter a valid 15-character GSTN.
+                {{ 'Enter a valid 15-character GSTN.' | t }}
               </small>
             </div>
 
             <!-- Email -->
             <div class="form-group full-width">
-              <label for="p-email">Email Address *</label>
+              <label for="p-email">{{ 'Email Address *' | t }}</label>
               <input
                 id="p-email"
                 name="email"
                 type="email"
                 class="form-control"
-                placeholder="Enter Email Address"
+                [placeholder]="'Enter Email Address' | t"
                 [(ngModel)]="partnerData.email"
                 [pattern]="patterns.email"
                 required
@@ -484,19 +483,19 @@
                 maxlength="254"
                 #pEmail="ngModel">
               <small *ngIf="pEmail.invalid && pEmail.touched">
-                Please enter a valid email address.
+                {{ 'Please enter a valid email address.' | t }}
               </small>
             </div>
 
             <!-- Address -->
             <div class="form-group full-width">
-              <label for="p-address">Address</label>
+              <label for="p-address">{{ 'Address' | t }}</label>
               <textarea
                 id="p-address"
                 name="address"
                 class="form-control"
                 rows="3"
-                placeholder="Enter Address"
+                [placeholder]="'Enter Address' | t"
                 [(ngModel)]="partnerData.address"
                 maxlength="500">
               </textarea>
@@ -504,95 +503,95 @@
 
             <!-- Country -->
             <div class="form-group">
-              <label for="p-country">Country *</label>
+              <label for="p-country">{{ 'Country *' | t }}</label>
               <input
                 id="p-country"
                 name="country"
                 type="text"
                 class="form-control"
-                placeholder="Enter Country"
+                [placeholder]="'Enter Country' | t"
                 [(ngModel)]="partnerData.country"
                 [pattern]="patterns.place"
                 required
                 maxlength="100"
                 #pCountry="ngModel">
               <small *ngIf="pCountry.errors?.['required'] && pCountry.touched">
-                Please enter your country.
+                {{ 'Please enter your country.' | t }}
               </small>
               <small *ngIf="!pCountry.errors?.['required'] && pCountry.invalid && pCountry.touched">
-                Country can contain only letters and spaces.
+                {{ 'Country can contain only letters and spaces.' | t }}
               </small>
             </div>
 
             <!-- State -->
             <div class="form-group">
-              <label for="p-state">State *</label>
+              <label for="p-state">{{ 'State *' | t }}</label>
               <input
                 id="p-state"
                 name="state"
                 type="text"
                 class="form-control"
-                placeholder="Enter State"
+                [placeholder]="'Enter State' | t"
                 [(ngModel)]="partnerData.state"
                 [pattern]="patterns.place"
                 required
                 maxlength="100"
                 #pState="ngModel">
               <small *ngIf="pState.errors?.['required'] && pState.touched">
-                Please enter your state.
+                {{ 'Please enter your state.' | t }}
               </small>
               <small *ngIf="!pState.errors?.['required'] && pState.invalid && pState.touched">
-                State can contain only letters and spaces.
+                {{ 'State can contain only letters and spaces.' | t }}
               </small>
             </div>
 
             <!-- ISD and STD -->
             <div class="form-group phone-code-group">
               <div>
-                <label for="p-isdCode">ISD Code</label>
+                <label for="p-isdCode">{{ 'ISD Code' | t }}</label>
                 <input
                   id="p-isdCode"
                   name="isdCode"
                   type="text"
                   class="form-control"
-                  placeholder="ISD"
+                  [placeholder]="'ISD' | t"
                   [(ngModel)]="partnerData.isdCode"
                   [pattern]="patterns.isd"
                   inputmode="tel"
                   #pIsd="ngModel"
                   maxlength="5">
                 <small *ngIf="pIsd.invalid && pIsd.touched">
-                  1–4 digits, e.g. 091.
+                  {{ '1–4 digits, e.g. 091.' | t }}
                 </small>
               </div>
               <div>
-                <label for="p-stdCode">STD Code</label>
+                <label for="p-stdCode">{{ 'STD Code' | t }}</label>
                 <input
                   id="p-stdCode"
                   name="stdCode"
                   type="text"
                   class="form-control"
-                  placeholder="STD"
+                  [placeholder]="'STD' | t"
                   [(ngModel)]="partnerData.stdCode"
                   [pattern]="patterns.std"
                   inputmode="numeric"
                   #pStd="ngModel"
                   maxlength="5">
                 <small *ngIf="pStd.invalid && pStd.touched">
-                  2–5 digits.
+                  {{ '2–5 digits.' | t }}
                 </small>
               </div>
             </div>
 
             <!-- Mobile -->
             <div class="form-group">
-              <label for="p-mobileNumber">Mobile Number *</label>
+              <label for="p-mobileNumber">{{ 'Mobile Number *' | t }}</label>
               <input
                 id="p-mobileNumber"
                 name="mobileNumber"
                 type="tel"
                 class="form-control"
-                placeholder="Enter Mobile Number"
+                [placeholder]="'Enter Mobile Number' | t"
                 [(ngModel)]="partnerData.mobileNumber"
                 inputmode="numeric"
                 required
@@ -600,13 +599,13 @@
                 maxlength="15"
                 #pMobile="ngModel">
               <small *ngIf="pMobile.invalid && pMobile.touched">
-                {{ mobileHint(partnerData.country) }}
+                {{ mobileHint(partnerData.country) | t }}
               </small>
             </div>
 
             <!-- Company Profile -->
             <div class="form-group full-width">
-              <label for="p-companyProfile">Company Profile *</label>
+              <label for="p-companyProfile">{{ 'Company Profile *' | t }}</label>
               <div
                 class="file-drop"
                 [class.has-file]="companyProfile"
@@ -624,7 +623,7 @@
                 <div class="file-drop-content" *ngIf="!companyProfile">
                   <span class="file-icon" aria-hidden="true">⇪</span>
                   <span class="file-drop-text">
-                    <strong>Choose a file</strong> or drag it here
+                    <strong>{{ 'Choose a file' | t }}</strong> {{ 'or drag it here' | t }}
                   </span>
                 </div>
 
@@ -636,28 +635,28 @@
                     type="button"
                     class="file-remove"
                     (click)="clearProfile(profileInput)"
-                    aria-label="Remove selected file">
+                    [attr.aria-label]="'Remove selected file' | t">
                     ✕
                   </button>
                 </div>
               </div>
               <span id="p-companyProfile-hint" class="field-hint">
-                PDF, Word (.doc, .docx) or PowerPoint (.ppt, .pptx), up to 10 MB.
+                {{ 'PDF, Word (.doc, .docx) or PowerPoint (.ppt, .pptx), up to 10 MB.' | t }}
               </span>
               <small *ngIf="profileError && profileTouched">
-                {{ profileError }}
+                {{ profileError | t }}
               </small>
             </div>
 
             <!-- Message -->
             <div class="form-group full-width">
-              <label for="p-message">Your Message *</label>
+              <label for="p-message">{{ 'Your Message *' | t }}</label>
               <textarea
                 id="p-message"
                 name="message"
                 class="form-control"
                 rows="5"
-                placeholder="Tell us about your organisation and the partnership you have in mind"
+                [placeholder]="'Tell us about your organisation and the partnership you have in mind' | t"
                 [(ngModel)]="partnerData.message"
                 [pattern]="patterns.message"
                 required
@@ -666,7 +665,7 @@
                 #pMessage="ngModel">
               </textarea>
               <small *ngIf="pMessage.invalid && pMessage.touched">
-                Please enter a message of at least 10 characters.
+                {{ 'Please enter a message of at least 10 characters.' | t }}
               </small>
             </div>
 
@@ -677,13 +676,13 @@
                   type="checkbox"
                   name="subscribeNewsletter"
                   [(ngModel)]="partnerData.subscribeNewsletter">
-                I would like to register for NABCONS' periodical newsletter.
+                {{ 'I would like to register for NABCONS\' periodical newsletter.' | t }}
               </label>
             </div>
 
             <!-- Honeypot: hidden from people, catches automated form-fillers -->
             <div class="hp-field" aria-hidden="true">
-              <label for="p-website">Website</label>
+              <label for="p-website">{{ 'Website' | t }}</label>
               <input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off" [(ngModel)]="partnerData.website">
             </div>
 
@@ -698,7 +697,7 @@
                 type="submit"
                 class="submit-button"
                 [disabled]="partnerSubmitting">
-                {{ partnerSubmitting ? 'Submitting...' : 'Submit Partnership Request' }}
+                {{ (partnerSubmitting ? 'Submitting...' : 'Submit Partnership Request') | t }}
               </button>
             </div>
 
@@ -712,15 +711,14 @@
     <!-- Corporate Office -->
     <aside class="contact-info-section">
 
-      <h2>Corporate Office</h2>
+      <h2>{{ 'Corporate Office' | t }}</h2>
 
       <div class="contact-info-item">
         <span class="contact-icon">⌖</span>
         <div>
-          <h3>Find Us</h3>
+          <h3>{{ 'Find Us' | t }}</h3>
           <p>
-            24 Rajendra Place, 7th Floor,
-            NABARD Building, New Delhi - 110125
+            {{ '24 Rajendra Place, 7th Floor, NABARD Building, New Delhi - 110125' | t }}
           </p>
         </div>
       </div>
@@ -728,7 +726,7 @@
       <div class="contact-info-item">
         <span class="contact-icon">☎</span>
         <div>
-          <h3>Landline</h3>
+          <h3>{{ 'Landline' | t }}</h3>
           <p>011-4153 9355 / 25745102 / 25745103</p>
         </div>
       </div>
@@ -736,7 +734,7 @@
       <div class="contact-info-item">
         <span class="contact-icon">✉</span>
         <div>
-          <h3>Mail Us</h3>
+          <h3>{{ 'Mail Us' | t }}</h3>
           <p>
             <a href="mailto:nabcons@nabard.org">
               nabcons@nabard.org
@@ -753,7 +751,7 @@
               href="https://nabcons.com/zonaloffice"
               target="_blank"
               rel="noopener noreferrer">
-              View Other Offices →
+              {{ 'View Other Offices →' | t }}
             </a>
           </h3>
         </div>

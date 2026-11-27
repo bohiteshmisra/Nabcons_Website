@@ -15,6 +15,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 
+import { TranslatePipe } from '../core/i18n/translate.pipe';
 // =====================================
 // CMS NEWS
 // =====================================
@@ -100,7 +101,7 @@ interface CmsAnnualReportResponse {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
+  imports: [TranslatePipe, 
     CommonModule,
     RouterModule,
     FormsModule,

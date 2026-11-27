@@ -2,6 +2,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 interface ManagementProfile {
   name: string;
   designation: string;
@@ -12,7 +13,7 @@ interface ManagementProfile {
 @Component({
   selector: 'app-management',
   standalone: true,
-  imports: [CommonModule],
+  imports: [TranslatePipe, CommonModule],
   templateUrl: './management.html',
   styleUrl: './management.scss'
 })

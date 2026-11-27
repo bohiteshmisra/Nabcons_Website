@@ -4,11 +4,10 @@
   <!-- Page Header -->
   <section class="gallery-banner">
     <div class="banner-content">
-      <span class="eyebrow">NABCONS</span>
-      <h1>Image Gallery</h1>
+      <span class="eyebrow">{{ 'NABCONS' | t }}</span>
+      <h1>{{ 'Image Gallery' | t }}</h1>
       <p>
-        Explore moments, milestones and initiatives from NABARD Consultancy
-        Services across India.
+        {{ 'Explore moments, milestones and initiatives from NABARD Consultancy Services across India.' | t }}
       </p>
     </div>
   </section>
@@ -16,14 +15,14 @@
   <!-- Loading -->
   <div class="gallery-message" *ngIf="loading">
     <div class="loader"></div>
-    <p>Loading gallery photographs...</p>
+    <p>{{ 'Loading gallery photographs...' | t }}</p>
   </div>
 
   <!-- Error -->
   <div class="gallery-message error-message" *ngIf="!loading && errorMessage">
-    <h3>Unable to load gallery</h3>
-    <p>{{ errorMessage }}</p>
-    <button type="button" (click)="loadGallery()">Try Again</button>
+    <h3>{{ 'Unable to load gallery' | t }}</h3>
+    <p>{{ errorMessage | t }}</p>
+    <button type="button" (click)="loadGallery()">{{ 'Try Again' | t }}</button>
   </div>
 
   <!-- Empty Gallery -->
@@ -31,8 +30,8 @@
     class="gallery-message"
     *ngIf="!loading && !errorMessage && sections.length === 0">
     <div class="empty-gallery-icon">▧</div>
-    <h3>Gallery Coming Soon</h3>
-    <p>Photographs and updates will be available here soon.</p>
+    <h3>{{ 'Gallery Coming Soon' | t }}</h3>
+    <p>{{ 'Photographs and updates will be available here soon.' | t }}</p>
   </div>
 
   <!-- Gallery Sections -->
@@ -65,7 +64,7 @@
 
             <div class="image-overlay">
               <span class="zoom-icon">⌕</span>
-              <span>View Image</span>
+              <span>{{ 'View Image' | t }}</span>
             </div>
           </div>
 
@@ -90,12 +89,12 @@
     (click)="closeLightbox()"
     role="dialog"
     aria-modal="true"
-    aria-label="Gallery image viewer">
+    [attr.aria-label]="'Gallery image viewer' | t">
 
     <button
       type="button"
       class="lightbox-close"
-      aria-label="Close image viewer"
+      [attr.aria-label]="'Close image viewer' | t"
       (click)="closeLightbox()">
       ×
     </button>

@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Contact, FIELD_PATTERNS } from './contact';
+import { LanguageService } from '../../../core/i18n/language.service';
 
 describe('Contact page', () => {
   let fixture: ComponentFixture<Contact>;
@@ -11,6 +12,7 @@ describe('Contact page', () => {
   let el: HTMLElement;
 
   beforeEach(async () => {
+    localStorage.removeItem('nabcons.language');
     await TestBed.configureTestingModule({
       imports: [Contact],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -259,4 +261,28 @@ describe('Contact page', () => {
     expect(matches(component.mobilePattern('India'), '98765')).toBe(false);
     expect(matches(component.mobilePattern('Kenya'), '254712345')).toBe(true);
   });
+
+  it('shows the page in Hindi when Hindi is selected', async () => {
+    TestBed.inject(LanguageService).setLanguage('hi');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const tabs = Array.from(el.querySelectorAll('[role="tab"]')).map(t => t.textContent?.trim());
+    expect(tabs).toEqual(['संपर्क करें', 'हमारे साथ साझेदारी करें']);
+    expect(el.querySelector('#panel-contact label[for="name"]')?.textContent?.trim()).toBe('नाम *');
+    expect((el.querySelector('#name') as HTMLInputElement).placeholder).toBe('नाम दर्ज करें');
+    expect(el.querySelector('#panel-contact app-captcha label')?.textContent?.trim()).toBe('सुरक्षा कोड *');
+
+    TestBed.inject(LanguageService).setLanguage('en');
+    fixture.detectChanges();
+    expect(el.querySelector('#tab-contact')?.textContent?.trim()).toBe('Contact Us');
+  });
+
+  it('accepts names and states typed in Hindi', () => {
+    expect(matches(FIELD_PATTERNS.name, 'रवि कुमार')).toBe(true);
+    expect(matches(FIELD_PATTERNS.place, 'उत्तर प्रदेश')).toBe(true);
+    expect(component.isIndia('भारत')).toBe(true);
+  });
 });
+
