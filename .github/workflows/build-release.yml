@@ -1,0 +1,59 @@
+name: Build release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nabcons-ui/package-lock.json
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install UI dependencies
+        working-directory: nabcons-ui
+        run: npm ci
+
+      - name: Run UI unit tests
+        working-directory: nabcons-ui
+        run: npx ng test --watch=false
+
+      - name: Build UI (production)
+        working-directory: nabcons-ui
+        run: npx ng build --configuration production
+
+      - name: Copy UI into API wwwroot
+        run: |
+          find NABCONS.Api/wwwroot -mindepth 1 ! -name .gitkeep -delete
+          cp -r nabcons-ui/dist/nabcons-ui/browser/. NABCONS.Api/wwwroot/
+
+      - name: Publish API (Release)
+        run: dotnet publish NABCONS.Api/NABCONS.Api.csproj -c Release -o publish
+
+      - name: Check published output
+        run: |
+          test -f publish/NABCONS.Api.dll
+          test -f publish/wwwroot/index.html
+          ls -la publish | head -40
+
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: nabcons-website-release
+          path: publish/
+          retention-days: 30
