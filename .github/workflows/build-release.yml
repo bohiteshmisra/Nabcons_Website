@@ -9,6 +9,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -50,6 +56,32 @@ jobs:
           test -f publish/NABCONS.Api.dll
           test -f publish/wwwroot/index.html
           ls -la publish | head -40
+
+      - name: Start API with MongoDB (integration test)
+        working-directory: publish
+        env:
+          ASPNETCORE_ENVIRONMENT: Production
+          JwtSettings__SecretKey: ci-only-test-secret-key-0123456789abcdef
+          JwtSettings__Issuer: NABCONS.Api
+          JwtSettings__Audience: NABCONS.Web
+          MongoDbSettings__DatabaseName: NABCONS_CI
+        run: |
+          nohup dotnet NABCONS.Api.dll --urls http://127.0.0.1:5000 > ../api.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:5000/ > /dev/null && echo "API is up" && exit 0
+            sleep 1
+          done
+          echo "API did not start"; cat ../api.log; exit 1
+
+      - name: Run API smoke tests
+        env:
+          BASE: http://127.0.0.1:5000
+          PROFILE_DIR: Data/partner-profiles
+        run: bash tests/api-smoke.sh
+
+      - name: Show API log on failure
+        if: failure()
+        run: cat api.log || true
 
       - name: Upload deployment package
         uses: actions/upload-artifact@v4

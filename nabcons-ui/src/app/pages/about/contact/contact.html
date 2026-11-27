@@ -16,249 +16,600 @@
 
   <div class="contact-container">
 
-    <!-- Contact Form -->
+    <!-- Contact / Partner Forms -->
     <div class="contact-form-section">
 
-      <h2>Fill this form to connect with our experts</h2>
-
-      <div *ngIf="successMessage" class="alert success-alert">
-        {{ successMessage }}
+      <div class="contact-tabs" role="tablist" aria-label="Contact options">
+        <button
+          id="tab-contact"
+          type="button"
+          role="tab"
+          class="contact-tab"
+          [class.active]="activeTab === 'contact'"
+          [attr.aria-selected]="activeTab === 'contact'"
+          [attr.tabindex]="activeTab === 'contact' ? 0 : -1"
+          aria-controls="panel-contact"
+          (click)="selectTab('contact')"
+          (keydown)="onTabKeydown($event)">
+          Contact Us
+        </button>
+        <button
+          id="tab-partner"
+          type="button"
+          role="tab"
+          class="contact-tab"
+          [class.active]="activeTab === 'partner'"
+          [attr.aria-selected]="activeTab === 'partner'"
+          [attr.tabindex]="activeTab === 'partner' ? 0 : -1"
+          aria-controls="panel-partner"
+          (click)="selectTab('partner')"
+          (keydown)="onTabKeydown($event)">
+          Partner with us
+        </button>
       </div>
 
-      <div *ngIf="errorMessage" class="alert error-alert">
-        {{ errorMessage }}
-      </div>
+      <!-- Tab 1: Contact Us (existing form) -->
+      <div
+        id="panel-contact"
+        role="tabpanel"
+        aria-labelledby="tab-contact"
+        class="tab-panel"
+        [hidden]="activeTab !== 'contact'">
 
-      <form
-        #contactForm="ngForm"
-        (ngSubmit)="submitEnquiry(contactForm)"
-        novalidate>
+        <h2>Fill this form to connect with our experts</h2>
 
-        <div class="form-grid">
-
-          <!-- Title -->
-          <div class="form-group">
-            <label for="title">Title *</label>
-            <select
-              id="title"
-              name="title"
-              class="form-control"
-              [(ngModel)]="formData.title"
-              required
-              #title="ngModel">
-
-              <option value="">Select Title</option>
-              <option value="Mr.">Mr.</option>
-              <option value="Mrs.">Mrs.</option>
-              <option value="Miss.">Miss.</option>
-              <option value="Dr.">Dr.</option>
-            </select>
-
-            <small *ngIf="title.invalid && title.touched">
-              Please select a title.
-            </small>
-          </div>
-
-          <!-- Name -->
-          <div class="form-group">
-            <label for="name">Name *</label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              class="form-control"
-              placeholder="Enter Name"
-              [(ngModel)]="formData.name"
-              required
-              maxlength="100"
-              #name="ngModel">
-
-            <small *ngIf="name.invalid && name.touched">
-              Please enter your name.
-            </small>
-          </div>
-
-          <!-- Company -->
-          <div class="form-group full-width">
-            <label for="companyName">Company Name</label>
-            <input
-              id="companyName"
-              name="companyName"
-              type="text"
-              class="form-control"
-              placeholder="Enter Company Name"
-              [(ngModel)]="formData.companyName"
-              maxlength="150">
-          </div>
-
-          <!-- Email -->
-          <div class="form-group full-width">
-            <label for="email">Email Address *</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              class="form-control"
-              placeholder="Enter Email Address"
-              [(ngModel)]="formData.email"
-              required
-              email
-              maxlength="254"
-              #email="ngModel">
-
-            <small *ngIf="email.invalid && email.touched">
-              Please enter a valid email address.
-            </small>
-          </div>
-
-          <!-- Address -->
-          <div class="form-group full-width">
-            <label for="address">Address</label>
-            <textarea
-              id="address"
-              name="address"
-              class="form-control"
-              rows="3"
-              placeholder="Enter Address"
-              [(ngModel)]="formData.address"
-              maxlength="500">
-            </textarea>
-          </div>
-
-          <!-- Country -->
-          <div class="form-group">
-            <label for="country">Country *</label>
-            <input
-              id="country"
-              name="country"
-              type="text"
-              class="form-control"
-              placeholder="Enter Country"
-              [(ngModel)]="formData.country"
-              required
-              maxlength="100"
-              #country="ngModel">
-
-            <small *ngIf="country.invalid && country.touched">
-              Please enter your country.
-            </small>
-          </div>
-
-          <!-- State -->
-          <div class="form-group">
-            <label for="state">State *</label>
-            <input
-              id="state"
-              name="state"
-              type="text"
-              class="form-control"
-              placeholder="Enter State"
-              [(ngModel)]="formData.state"
-              required
-              maxlength="100"
-              #state="ngModel">
-
-            <small *ngIf="state.invalid && state.touched">
-              Please enter your state.
-            </small>
-          </div>
-
-          <!-- ISD and STD -->
-          <div class="form-group phone-code-group">
-
-            <div>
-              <label for="isdCode">ISD Code</label>
-              <input
-                id="isdCode"
-                name="isdCode"
-                type="text"
-                class="form-control"
-                placeholder="ISD"
-                [(ngModel)]="formData.isdCode"
-                maxlength="5">
-            </div>
-
-            <div>
-              <label for="stdCode">STD Code</label>
-              <input
-                id="stdCode"
-                name="stdCode"
-                type="text"
-                class="form-control"
-                placeholder="STD"
-                [(ngModel)]="formData.stdCode"
-                maxlength="6">
-            </div>
-
-          </div>
-
-          <!-- Mobile -->
-          <div class="form-group">
-            <label for="mobileNumber">Mobile Number *</label>
-            <input
-              id="mobileNumber"
-              name="mobileNumber"
-              type="tel"
-              class="form-control"
-              placeholder="Enter Mobile Number"
-              [(ngModel)]="formData.mobileNumber"
-              required
-              pattern="[0-9]{7,15}"
-              maxlength="15"
-              #mobile="ngModel">
-
-            <small *ngIf="mobile.invalid && mobile.touched">
-              Enter a valid mobile number (7–15 digits).
-            </small>
-          </div>
-
-          <!-- Message -->
-          <div class="form-group full-width">
-            <label for="message">Your Message *</label>
-            <textarea
-              id="message"
-              name="message"
-              class="form-control"
-              rows="5"
-              placeholder="Write Your Message"
-              [(ngModel)]="formData.message"
-              required
-              minlength="5"
-              maxlength="3000"
-              #message="ngModel">
-            </textarea>
-
-            <small *ngIf="message.invalid && message.touched">
-              Please enter a message of at least 5 characters.
-            </small>
-          </div>
-
-          <!-- Newsletter -->
-          <div class="form-group full-width newsletter-option">
-            <label>
-              <input
-                type="checkbox"
-                name="subscribeNewsletter"
-                [(ngModel)]="formData.subscribeNewsletter">
-
-              I would like to register for NABCONS' periodical newsletter.
-            </label>
-          </div>
-
-          <!-- Submit -->
-          <div class="form-group full-width">
-            <button
-              type="submit"
-              class="submit-button"
-              [disabled]="submitting">
-
-              {{ submitting ? 'Submitting...' : 'Submit Enquiry' }}
-
-            </button>
-          </div>
-
+        <div *ngIf="successMessage" class="alert success-alert">
+          {{ successMessage }}
         </div>
-      </form>
+
+        <div *ngIf="errorMessage" class="alert error-alert">
+          {{ errorMessage }}
+        </div>
+
+        <form
+          #contactForm="ngForm"
+          (ngSubmit)="submitEnquiry(contactForm)"
+          novalidate>
+
+          <div class="form-grid">
+
+            <!-- Title -->
+            <div class="form-group">
+              <label for="title">Title *</label>
+              <select
+                id="title"
+                name="title"
+                class="form-control"
+                [(ngModel)]="formData.title"
+                required
+                #title="ngModel">
+
+                <option value="">Select Title</option>
+                <option value="Mr.">Mr.</option>
+                <option value="Mrs.">Mrs.</option>
+                <option value="Miss.">Miss.</option>
+                <option value="Dr.">Dr.</option>
+              </select>
+
+              <small *ngIf="title.invalid && title.touched">
+                Please select a title.
+              </small>
+            </div>
+
+            <!-- Name -->
+            <div class="form-group">
+              <label for="name">Name *</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                class="form-control"
+                placeholder="Enter Name"
+                [(ngModel)]="formData.name"
+                required
+                maxlength="100"
+                #name="ngModel">
+
+              <small *ngIf="name.invalid && name.touched">
+                Please enter your name.
+              </small>
+            </div>
+
+            <!-- Company -->
+            <div class="form-group full-width">
+              <label for="companyName">Company Name</label>
+              <input
+                id="companyName"
+                name="companyName"
+                type="text"
+                class="form-control"
+                placeholder="Enter Company Name"
+                [(ngModel)]="formData.companyName"
+                maxlength="150">
+            </div>
+
+            <!-- Email -->
+            <div class="form-group full-width">
+              <label for="email">Email Address *</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                class="form-control"
+                placeholder="Enter Email Address"
+                [(ngModel)]="formData.email"
+                required
+                email
+                maxlength="254"
+                #email="ngModel">
+
+              <small *ngIf="email.invalid && email.touched">
+                Please enter a valid email address.
+              </small>
+            </div>
+
+            <!-- Address -->
+            <div class="form-group full-width">
+              <label for="address">Address</label>
+              <textarea
+                id="address"
+                name="address"
+                class="form-control"
+                rows="3"
+                placeholder="Enter Address"
+                [(ngModel)]="formData.address"
+                maxlength="500">
+              </textarea>
+            </div>
+
+            <!-- Country -->
+            <div class="form-group">
+              <label for="country">Country *</label>
+              <input
+                id="country"
+                name="country"
+                type="text"
+                class="form-control"
+                placeholder="Enter Country"
+                [(ngModel)]="formData.country"
+                required
+                maxlength="100"
+                #country="ngModel">
+
+              <small *ngIf="country.invalid && country.touched">
+                Please enter your country.
+              </small>
+            </div>
+
+            <!-- State -->
+            <div class="form-group">
+              <label for="state">State *</label>
+              <input
+                id="state"
+                name="state"
+                type="text"
+                class="form-control"
+                placeholder="Enter State"
+                [(ngModel)]="formData.state"
+                required
+                maxlength="100"
+                #state="ngModel">
+
+              <small *ngIf="state.invalid && state.touched">
+                Please enter your state.
+              </small>
+            </div>
+
+            <!-- ISD and STD -->
+            <div class="form-group phone-code-group">
+
+              <div>
+                <label for="isdCode">ISD Code</label>
+                <input
+                  id="isdCode"
+                  name="isdCode"
+                  type="text"
+                  class="form-control"
+                  placeholder="ISD"
+                  [(ngModel)]="formData.isdCode"
+                  maxlength="5">
+              </div>
+
+              <div>
+                <label for="stdCode">STD Code</label>
+                <input
+                  id="stdCode"
+                  name="stdCode"
+                  type="text"
+                  class="form-control"
+                  placeholder="STD"
+                  [(ngModel)]="formData.stdCode"
+                  maxlength="6">
+              </div>
+
+            </div>
+
+            <!-- Mobile -->
+            <div class="form-group">
+              <label for="mobileNumber">Mobile Number *</label>
+              <input
+                id="mobileNumber"
+                name="mobileNumber"
+                type="tel"
+                class="form-control"
+                placeholder="Enter Mobile Number"
+                [(ngModel)]="formData.mobileNumber"
+                required
+                pattern="[0-9]{7,15}"
+                maxlength="15"
+                #mobile="ngModel">
+
+              <small *ngIf="mobile.invalid && mobile.touched">
+                Enter a valid mobile number (7–15 digits).
+              </small>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group full-width">
+              <label for="message">Your Message *</label>
+              <textarea
+                id="message"
+                name="message"
+                class="form-control"
+                rows="5"
+                placeholder="Write Your Message"
+                [(ngModel)]="formData.message"
+                required
+                minlength="5"
+                maxlength="3000"
+                #message="ngModel">
+              </textarea>
+
+              <small *ngIf="message.invalid && message.touched">
+                Please enter a message of at least 5 characters.
+              </small>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="form-group full-width newsletter-option">
+              <label>
+                <input
+                  type="checkbox"
+                  name="subscribeNewsletter"
+                  [(ngModel)]="formData.subscribeNewsletter">
+
+                I would like to register for NABCONS' periodical newsletter.
+              </label>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-group full-width">
+              <button
+                type="submit"
+                class="submit-button"
+                [disabled]="submitting">
+
+                {{ submitting ? 'Submitting...' : 'Submit Enquiry' }}
+
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+      </div>
+
+      <!-- Tab 2: Partner with us -->
+      <div
+        id="panel-partner"
+        role="tabpanel"
+        aria-labelledby="tab-partner"
+        class="tab-panel"
+        [hidden]="activeTab !== 'partner'">
+
+        <h2>Partner with NABCONS</h2>
+        <p class="tab-intro">
+          Share your organisation's details and company profile. Our team will
+          review your submission and get in touch to explore collaboration.
+        </p>
+
+        <div *ngIf="partnerSuccessMessage" class="alert success-alert" role="status">
+          {{ partnerSuccessMessage }}
+        </div>
+
+        <div *ngIf="partnerErrorMessage" class="alert error-alert" role="alert">
+          {{ partnerErrorMessage }}
+        </div>
+
+        <form
+          #partnerForm="ngForm"
+          (ngSubmit)="submitPartnerEnquiry(partnerForm, profileInput)"
+          novalidate>
+
+          <div class="form-grid">
+
+            <!-- Title -->
+            <div class="form-group">
+              <label for="p-title">Title *</label>
+              <select
+                id="p-title"
+                name="title"
+                class="form-control"
+                [(ngModel)]="partnerData.title"
+                required
+                #pTitle="ngModel">
+                <option value="">Select Title</option>
+                <option value="Mr.">Mr.</option>
+                <option value="Mrs.">Mrs.</option>
+                <option value="Miss.">Miss.</option>
+                <option value="Dr.">Dr.</option>
+              </select>
+              <small *ngIf="pTitle.invalid && pTitle.touched">
+                Please select a title.
+              </small>
+            </div>
+
+            <!-- Name -->
+            <div class="form-group">
+              <label for="p-name">Name *</label>
+              <input
+                id="p-name"
+                name="name"
+                type="text"
+                class="form-control"
+                placeholder="Enter Name"
+                [(ngModel)]="partnerData.name"
+                required
+                maxlength="100"
+                #pName="ngModel">
+              <small *ngIf="pName.invalid && pName.touched">
+                Please enter your name.
+              </small>
+            </div>
+
+            <!-- Company -->
+            <div class="form-group">
+              <label for="p-companyName">Company Name</label>
+              <input
+                id="p-companyName"
+                name="companyName"
+                type="text"
+                class="form-control"
+                placeholder="Enter Company Name"
+                [(ngModel)]="partnerData.companyName"
+                maxlength="150">
+            </div>
+
+            <!-- GSTN -->
+            <div class="form-group">
+              <label for="p-gstn">
+                GSTN {{ isIndia(partnerData.country) ? '*' : '(optional outside India)' }}
+              </label>
+              <input
+                id="p-gstn"
+                name="gstn"
+                type="text"
+                class="form-control gstn-input"
+                placeholder="e.g. 07AAACN1234A1Z5"
+                [ngModel]="partnerData.gstn"
+                (ngModelChange)="onGstnInput($event)"
+                [required]="isIndia(partnerData.country)"
+                [pattern]="gstnPattern"
+                maxlength="15"
+                autocomplete="off"
+                #pGstn="ngModel">
+              <small *ngIf="pGstn.errors?.['required'] && pGstn.touched">
+                GSTN is required for partners based in India.
+              </small>
+              <small *ngIf="pGstn.errors?.['pattern'] && pGstn.touched">
+                Enter a valid 15-character GSTN.
+              </small>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group full-width">
+              <label for="p-email">Email Address *</label>
+              <input
+                id="p-email"
+                name="email"
+                type="email"
+                class="form-control"
+                placeholder="Enter Email Address"
+                [(ngModel)]="partnerData.email"
+                required
+                email
+                maxlength="254"
+                #pEmail="ngModel">
+              <small *ngIf="pEmail.invalid && pEmail.touched">
+                Please enter a valid email address.
+              </small>
+            </div>
+
+            <!-- Address -->
+            <div class="form-group full-width">
+              <label for="p-address">Address</label>
+              <textarea
+                id="p-address"
+                name="address"
+                class="form-control"
+                rows="3"
+                placeholder="Enter Address"
+                [(ngModel)]="partnerData.address"
+                maxlength="500">
+              </textarea>
+            </div>
+
+            <!-- Country -->
+            <div class="form-group">
+              <label for="p-country">Country *</label>
+              <input
+                id="p-country"
+                name="country"
+                type="text"
+                class="form-control"
+                placeholder="Enter Country"
+                [(ngModel)]="partnerData.country"
+                required
+                maxlength="100"
+                #pCountry="ngModel">
+              <small *ngIf="pCountry.invalid && pCountry.touched">
+                Please enter your country.
+              </small>
+            </div>
+
+            <!-- State -->
+            <div class="form-group">
+              <label for="p-state">State *</label>
+              <input
+                id="p-state"
+                name="state"
+                type="text"
+                class="form-control"
+                placeholder="Enter State"
+                [(ngModel)]="partnerData.state"
+                required
+                maxlength="100"
+                #pState="ngModel">
+              <small *ngIf="pState.invalid && pState.touched">
+                Please enter your state.
+              </small>
+            </div>
+
+            <!-- ISD and STD -->
+            <div class="form-group phone-code-group">
+              <div>
+                <label for="p-isdCode">ISD Code</label>
+                <input
+                  id="p-isdCode"
+                  name="isdCode"
+                  type="text"
+                  class="form-control"
+                  placeholder="ISD"
+                  [(ngModel)]="partnerData.isdCode"
+                  maxlength="5">
+              </div>
+              <div>
+                <label for="p-stdCode">STD Code</label>
+                <input
+                  id="p-stdCode"
+                  name="stdCode"
+                  type="text"
+                  class="form-control"
+                  placeholder="STD"
+                  [(ngModel)]="partnerData.stdCode"
+                  maxlength="6">
+              </div>
+            </div>
+
+            <!-- Mobile -->
+            <div class="form-group">
+              <label for="p-mobileNumber">Mobile Number *</label>
+              <input
+                id="p-mobileNumber"
+                name="mobileNumber"
+                type="tel"
+                class="form-control"
+                placeholder="Enter Mobile Number"
+                [(ngModel)]="partnerData.mobileNumber"
+                required
+                pattern="[0-9]{7,15}"
+                maxlength="15"
+                #pMobile="ngModel">
+              <small *ngIf="pMobile.invalid && pMobile.touched">
+                Enter a valid mobile number (7–15 digits).
+              </small>
+            </div>
+
+            <!-- Company Profile -->
+            <div class="form-group full-width">
+              <label for="p-companyProfile">Company Profile *</label>
+              <div
+                class="file-drop"
+                [class.has-file]="companyProfile"
+                [class.invalid]="profileError && profileTouched">
+                <input
+                  #profileInput
+                  id="p-companyProfile"
+                  name="companyProfile"
+                  type="file"
+                  class="file-input"
+                  [accept]="profileAccept"
+                  (change)="onProfileSelected($event)"
+                  aria-describedby="p-companyProfile-hint">
+
+                <div class="file-drop-content" *ngIf="!companyProfile">
+                  <span class="file-icon" aria-hidden="true">⇪</span>
+                  <span class="file-drop-text">
+                    <strong>Choose a file</strong> or drag it here
+                  </span>
+                </div>
+
+                <div class="file-selected" *ngIf="companyProfile">
+                  <span class="file-icon" aria-hidden="true">📄</span>
+                  <span class="file-name">{{ companyProfile.name }}</span>
+                  <span class="file-size">{{ formatFileSize(companyProfile.size) }}</span>
+                  <button
+                    type="button"
+                    class="file-remove"
+                    (click)="clearProfile(profileInput)"
+                    aria-label="Remove selected file">
+                    ✕
+                  </button>
+                </div>
+              </div>
+              <span id="p-companyProfile-hint" class="field-hint">
+                PDF, Word (.doc, .docx) or PowerPoint (.ppt, .pptx), up to 10 MB.
+              </span>
+              <small *ngIf="profileError && profileTouched">
+                {{ profileError }}
+              </small>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group full-width">
+              <label for="p-message">Your Message *</label>
+              <textarea
+                id="p-message"
+                name="message"
+                class="form-control"
+                rows="5"
+                placeholder="Tell us about your organisation and the partnership you have in mind"
+                [(ngModel)]="partnerData.message"
+                required
+                minlength="5"
+                maxlength="3000"
+                #pMessage="ngModel">
+              </textarea>
+              <small *ngIf="pMessage.invalid && pMessage.touched">
+                Please enter a message of at least 5 characters.
+              </small>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="form-group full-width newsletter-option">
+              <label>
+                <input
+                  type="checkbox"
+                  name="subscribeNewsletter"
+                  [(ngModel)]="partnerData.subscribeNewsletter">
+                I would like to register for NABCONS' periodical newsletter.
+              </label>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-group full-width">
+              <button
+                type="submit"
+                class="submit-button"
+                [disabled]="partnerSubmitting">
+                {{ partnerSubmitting ? 'Submitting...' : 'Submit Partnership Request' }}
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+      </div>
 
     </div>
 
