@@ -1,9 +1,11 @@
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using MongoDB.Driver;
 using NABCONS.Api.Data;
 using NABCONS.Api.Models;
+using NABCONS.Api.Services;
 
 namespace NABCONS.Api.Controllers;
 
@@ -12,18 +14,25 @@ namespace NABCONS.Api.Controllers;
 public class ContactEnquiriesController : ControllerBase
 {
     private readonly IMongoCollection<ContactEnquiry> _enquiries;
+    private readonly CaptchaService _captcha;
 
-    public ContactEnquiriesController(MongoDbContext mongoDb)
+    public ContactEnquiriesController(MongoDbContext mongoDb, CaptchaService captcha)
     {
+        _captcha = captcha;
         _enquiries = mongoDb.GetCollection<ContactEnquiry>(
             "ContactEnquiries");
     }
 
     [AllowAnonymous]
     [HttpPost]
+    [EnableRateLimiting("public-forms")]
     public async Task<IActionResult> Submit(
         [FromBody] ContactEnquiryRequest request)
     {
+        var rejection = PublicFormGuard.Check(request, _captcha);
+        if (rejection != null)
+            return rejection;
+
         var enquiry = new ContactEnquiry
         {
             Title = request.Title.Trim(),

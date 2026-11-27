@@ -33,8 +33,25 @@ with zipfile.ZipFile(f"{w}/renamed.docx", "w") as z:
     z.writestr("readme.txt", "zip but not a Word document")
 EOF
 
+# Fetches a fresh captcha. In the "Testing" environment the API includes the
+# answer (testAnswer) so this script can solve it; never in Production.
+new_captcha() {
+  curl -s "$BASE/api/public/captcha" > "$WORK/captcha.json"
+  CAP_ID=$(python3 -c "import json;print(json.load(open('$WORK/captcha.json'))['captchaId'])")
+  CAP_ANS=$(python3 -c "import json;print(json.load(open('$WORK/captcha.json')).get('testAnswer',''))")
+}
+
+contact() { # json body (without captcha fields)
+  new_captcha
+  local body="${1%\}}, \"captchaId\":\"$CAP_ID\", \"captchaAnswer\":\"${CAPTCHA_OVERRIDE:-$CAP_ANS}\"}"
+  curl -s -o "$WORK/body" -w '%{http_code}' -X POST "$BASE/api/public/contact-enquiries" \
+    -H 'Content-Type: application/json' -d "$body"
+}
+
 partner() { # extra curl args...
+  new_captcha
   curl -s -o "$WORK/body" -w '%{http_code}' -X POST "$BASE/api/public/partner-enquiries" \
+    -F captchaId="$CAP_ID" -F captchaAnswer="${CAPTCHA_OVERRIDE:-$CAP_ANS}" \
     -F title=Mr. -F name="Ravi Kumar" -F companyName="Acme Agritech" \
     -F email=ravi@acme.example -F address="Noida" -F state="Uttar Pradesh" \
     -F isdCode=091 -F mobileNumber=9876543210 \
@@ -49,11 +66,54 @@ grep -q '<app-root' "$WORK/body" && pass "Home page is the Angular app" || fail 
 code=$(curl -s -o "$WORK/body" -w '%{http_code}' "$BASE/about/contact-us?tab=partner")
 expect_status "Contact page deep link (SPA fallback)" 200 "$code"
 
+# ---------- captcha endpoint ----------
+new_captcha
+[ -n "$CAP_ID" ] && pass "Captcha endpoint returns an id" || fail "Captcha endpoint returns an id"
+python3 - "$WORK/captcha.json" <<'PY' && pass "Captcha image is SVG with no readable text" || fail "Captcha image is SVG with no readable text"
+import json, sys, base64
+d = json.load(open(sys.argv[1]))
+assert d["image"].startswith("data:image/svg+xml;base64,")
+svg = base64.b64decode(d["image"].split(",", 1)[1]).decode()
+assert "<svg" in svg and "<text" not in svg
+assert d["testAnswer"] not in svg
+PY
+
 # ---------- existing contact form ----------
+VALID_CONTACT='{"title":"Mr.","name":"Test User","email":"test@example.com","country":"India","state":"Delhi","mobileNumber":"9876543210","message":"Hello NABCONS team","subscribeNewsletter":false}'
+
+code=$(contact "$VALID_CONTACT")
+expect_status "Contact Us enquiry with correct security code accepted" 200 "$code"
+
+code=$(CAPTCHA_OVERRIDE=WRONG contact "$VALID_CONTACT")
+expect_status "Contact Us: wrong security code rejected" 400 "$code"
+grep -q captcha_invalid "$WORK/body" && pass "Wrong code returns captcha_invalid" || fail "Wrong code returns captcha_invalid"
+
 code=$(curl -s -o "$WORK/body" -w '%{http_code}' -X POST "$BASE/api/public/contact-enquiries" \
-  -H 'Content-Type: application/json' \
-  -d '{"title":"Mr.","name":"Test User","email":"test@example.com","country":"India","state":"Delhi","mobileNumber":"9876543210","message":"Hello NABCONS","subscribeNewsletter":false}')
-expect_status "Contact Us enquiry accepted" 200 "$code"
+  -H 'Content-Type: application/json' -d "$VALID_CONTACT")
+expect_status "Contact Us: missing security code rejected" 400 "$code"
+
+# Reusing a code that was already used
+new_captcha
+REUSE="${VALID_CONTACT%\}}, \"captchaId\":\"$CAP_ID\", \"captchaAnswer\":\"$CAP_ANS\"}"
+code=$(curl -s -o "$WORK/body" -w '%{http_code}' -X POST "$BASE/api/public/contact-enquiries" -H 'Content-Type: application/json' -d "$REUSE")
+expect_status "Contact Us: first use of a code accepted" 200 "$code"
+code=$(curl -s -o "$WORK/body" -w '%{http_code}' -X POST "$BASE/api/public/contact-enquiries" -H 'Content-Type: application/json' -d "$REUSE")
+expect_status "Contact Us: reused security code rejected" 400 "$code"
+
+code=$(contact '{"title":"Mr.","name":"Test User","email":"test@example.com","country":"India","state":"Delhi","mobileNumber":"9876543210","message":"Hello NABCONS team","website":"http://spam.example"}')
+expect_status "Contact Us: honeypot filled (bot) rejected" 400 "$code"
+
+code=$(contact '{"title":"Mr.","name":"Test User","email":"test@example.com","country":"India","state":"Delhi","mobileNumber":"5123456789","message":"Hello NABCONS team"}')
+expect_status "Contact Us: invalid Indian mobile rejected" 400 "$code"
+
+code=$(contact '{"title":"Mr.","name":"<script>","email":"test@example.com","country":"India","state":"Delhi","mobileNumber":"9876543210","message":"Hello NABCONS team"}')
+expect_status "Contact Us: invalid name rejected" 400 "$code"
+
+code=$(contact '{"title":"Mr.","name":"Test User","email":"test@example.com","country":"India","state":"Delhi","mobileNumber":"9876543210","message":"   hi    "}')
+expect_status "Contact Us: too-short message rejected" 400 "$code"
+
+code=$(contact '{"title":"Mr.","name":"Test User","email":"a@b","country":"India","state":"Delhi","mobileNumber":"9876543210","message":"Hello NABCONS team"}')
+expect_status "Contact Us: invalid email rejected" 400 "$code"
 
 # ---------- partner form: valid ----------
 code=$(partner -F country=India -F gstn=07aaacn1234a1z5 -F "companyProfile=@$WORK/profile.pdf")
@@ -87,6 +147,12 @@ expect_status "Partner: fake PDF (wrong content) rejected" 400 "$code"
 code=$(partner -F country=India -F gstn=07AAACN1234A1Z5 -F "companyProfile=@$WORK/renamed.docx")
 expect_status "Partner: zip renamed to .docx rejected" 400 "$code"
 
+code=$(CAPTCHA_OVERRIDE=WRONG partner -F country=India -F gstn=07AAACN1234A1Z5 -F "companyProfile=@$WORK/profile.pdf")
+expect_status "Partner: wrong security code rejected (file not stored)" 400 "$code"
+
+code=$(partner -F country=India -F gstn=07AAACN1234A1Z5 -F website=http://spam.example -F "companyProfile=@$WORK/profile.pdf")
+expect_status "Partner: honeypot filled (bot) rejected" 400 "$code"
+
 # ---------- stored files ----------
 count=$(find "$PROFILE_DIR" -type f 2>/dev/null | wc -l)
 [ "$count" -eq 4 ] && pass "Exactly 4 accepted profiles stored on disk" || fail "Expected 4 stored profiles, found $count"
@@ -99,6 +165,15 @@ code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/uploads/media/$name")
 # ---------- admin endpoints require login ----------
 code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/api/partner-enquiries")
 expect_status "Admin partner list requires login" 401 "$code"
+
+# ---------- rate limiting (run last: it uses up this minute's allowance) ----------
+seen429=0
+for i in $(seq 1 60); do
+  code=$(curl -s -o "$WORK/body" -w '%{http_code}' -X POST "$BASE/api/public/contact-enquiries" \
+    -H 'Content-Type: application/json' -d "$VALID_CONTACT")
+  if [ "$code" = "429" ]; then seen429=1; break; fi
+done
+[ "$seen429" -eq 1 ] && pass "Rate limit blocks repeated submissions (HTTP 429 after $i extra requests)" || fail "Rate limit never triggered"
 
 rm -rf "$WORK"
 echo

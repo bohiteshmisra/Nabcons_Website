@@ -2,10 +2,12 @@ using System.IO.Compression;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using NABCONS.Api.Data;
 using NABCONS.Api.Models;
+using NABCONS.Api.Services;
 
 namespace NABCONS.Api.Controllers;
 
@@ -35,12 +37,15 @@ public class PartnerEnquiriesController : ControllerBase
 
     private readonly IMongoCollection<PartnerEnquiry> _enquiries;
     private readonly string _uploadDirectory;
+    private readonly CaptchaService _captcha;
 
     public PartnerEnquiriesController(
         MongoDbContext mongoDb,
         IConfiguration configuration,
-        IWebHostEnvironment environment)
+        IWebHostEnvironment environment,
+        CaptchaService captcha)
     {
+        _captcha = captcha;
         _enquiries = mongoDb.GetCollection<PartnerEnquiry>("PartnerEnquiries");
 
         var configuredPath =
@@ -58,8 +63,14 @@ public class PartnerEnquiriesController : ControllerBase
     [HttpPost("api/public/partner-enquiries")]
     [RequestSizeLimit(12 * 1024 * 1024)]
     [RequestFormLimits(MultipartBodyLengthLimit = 12 * 1024 * 1024)]
+    [EnableRateLimiting("public-forms")]
     public async Task<IActionResult> Submit([FromForm] PartnerEnquiryRequest request)
     {
+        // Captcha first, before the uploaded file is processed or stored.
+        var rejection = PublicFormGuard.Check(request, _captcha);
+        if (rejection != null)
+            return rejection;
+
         var country = request.Country.Trim();
         var gstn = request.Gstn?.Trim().ToUpperInvariant();
         var isIndia = string.Equals(country, "India", StringComparison.OrdinalIgnoreCase);

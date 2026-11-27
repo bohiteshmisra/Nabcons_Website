@@ -112,6 +112,24 @@ textarea.form-control {
   min-height: 110px;
 }
 
+.form-control.ng-invalid.ng-touched {
+  border-color: #d97b7b;
+}
+
+.form-control.ng-invalid.ng-touched:focus {
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
+}
+
+/* Honeypot: kept off-screen (not display:none, which some bots skip) */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .form-group small {
   display: block;
   margin-top: 5px;

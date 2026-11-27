@@ -58,12 +58,16 @@
 
         <h2>Fill this form to connect with our experts</h2>
 
-        <div *ngIf="successMessage" class="alert success-alert">
+        <div *ngIf="successMessage" class="alert success-alert" role="status">
           {{ successMessage }}
         </div>
 
-        <div *ngIf="errorMessage" class="alert error-alert">
+        <div *ngIf="errorMessage" class="alert error-alert" role="alert">
           {{ errorMessage }}
+        </div>
+
+        <div *ngIf="contactInvalidCount && contactForm.invalid" class="alert error-alert" role="alert">
+          Please correct the highlighted fields before submitting.
         </div>
 
         <form
@@ -106,12 +110,17 @@
                 class="form-control"
                 placeholder="Enter Name"
                 [(ngModel)]="formData.name"
+                [pattern]="patterns.name"
+                minlength="2"
                 required
                 maxlength="100"
                 #name="ngModel">
 
-              <small *ngIf="name.invalid && name.touched">
+              <small *ngIf="name.errors?.['required'] && name.touched">
                 Please enter your name.
+              </small>
+              <small *ngIf="!name.errors?.['required'] && name.invalid && name.touched">
+                Use 2–100 letters; spaces, dots, apostrophes and hyphens are allowed.
               </small>
             </div>
 
@@ -125,7 +134,12 @@
                 class="form-control"
                 placeholder="Enter Company Name"
                 [(ngModel)]="formData.companyName"
+                [pattern]="patterns.company"
+                #company="ngModel"
                 maxlength="150">
+              <small *ngIf="company.invalid && company.touched">
+                Company name contains characters that are not allowed.
+              </small>
             </div>
 
             <!-- Email -->
@@ -138,6 +152,7 @@
                 class="form-control"
                 placeholder="Enter Email Address"
                 [(ngModel)]="formData.email"
+                [pattern]="patterns.email"
                 required
                 email
                 maxlength="254"
@@ -172,12 +187,16 @@
                 class="form-control"
                 placeholder="Enter Country"
                 [(ngModel)]="formData.country"
+                [pattern]="patterns.place"
                 required
                 maxlength="100"
                 #country="ngModel">
 
-              <small *ngIf="country.invalid && country.touched">
+              <small *ngIf="country.errors?.['required'] && country.touched">
                 Please enter your country.
+              </small>
+              <small *ngIf="!country.errors?.['required'] && country.invalid && country.touched">
+                Country can contain only letters and spaces.
               </small>
             </div>
 
@@ -191,12 +210,16 @@
                 class="form-control"
                 placeholder="Enter State"
                 [(ngModel)]="formData.state"
+                [pattern]="patterns.place"
                 required
                 maxlength="100"
                 #state="ngModel">
 
-              <small *ngIf="state.invalid && state.touched">
+              <small *ngIf="state.errors?.['required'] && state.touched">
                 Please enter your state.
+              </small>
+              <small *ngIf="!state.errors?.['required'] && state.invalid && state.touched">
+                State can contain only letters and spaces.
               </small>
             </div>
 
@@ -212,7 +235,13 @@
                   class="form-control"
                   placeholder="ISD"
                   [(ngModel)]="formData.isdCode"
+                  [pattern]="patterns.isd"
+                  inputmode="tel"
+                  #isd="ngModel"
                   maxlength="5">
+                <small *ngIf="isd.invalid && isd.touched">
+                  1–4 digits, e.g. 091.
+                </small>
               </div>
 
               <div>
@@ -224,7 +253,13 @@
                   class="form-control"
                   placeholder="STD"
                   [(ngModel)]="formData.stdCode"
-                  maxlength="6">
+                  [pattern]="patterns.std"
+                  inputmode="numeric"
+                  #std="ngModel"
+                  maxlength="5">
+                <small *ngIf="std.invalid && std.touched">
+                  2–5 digits.
+                </small>
               </div>
 
             </div>
@@ -239,13 +274,14 @@
                 class="form-control"
                 placeholder="Enter Mobile Number"
                 [(ngModel)]="formData.mobileNumber"
+                inputmode="numeric"
                 required
-                pattern="[0-9]{7,15}"
+                [pattern]="mobilePattern(formData.country)"
                 maxlength="15"
                 #mobile="ngModel">
 
               <small *ngIf="mobile.invalid && mobile.touched">
-                Enter a valid mobile number (7–15 digits).
+                {{ mobileHint(formData.country) }}
               </small>
             </div>
 
@@ -259,14 +295,15 @@
                 rows="5"
                 placeholder="Write Your Message"
                 [(ngModel)]="formData.message"
+                [pattern]="patterns.message"
                 required
-                minlength="5"
+                minlength="10"
                 maxlength="3000"
                 #message="ngModel">
               </textarea>
 
               <small *ngIf="message.invalid && message.touched">
-                Please enter a message of at least 5 characters.
+                Please enter a message of at least 10 characters.
               </small>
             </div>
 
@@ -280,6 +317,17 @@
 
                 I would like to register for NABCONS' periodical newsletter.
               </label>
+            </div>
+
+            <!-- Honeypot: hidden from people, catches automated form-fillers -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="c-website">Website</label>
+              <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" [(ngModel)]="formData.website">
+            </div>
+
+            <!-- Security code -->
+            <div class="form-group full-width">
+              <app-captcha #contactCaptcha inputId="c-captcha"></app-captcha>
             </div>
 
             <!-- Submit -->
@@ -321,6 +369,10 @@
           {{ partnerErrorMessage }}
         </div>
 
+        <div *ngIf="partnerInvalidCount && (partnerForm.invalid || profileError)" class="alert error-alert" role="alert">
+          Please correct the highlighted fields before submitting.
+        </div>
+
         <form
           #partnerForm="ngForm"
           (ngSubmit)="submitPartnerEnquiry(partnerForm, profileInput)"
@@ -359,11 +411,16 @@
                 class="form-control"
                 placeholder="Enter Name"
                 [(ngModel)]="partnerData.name"
+                [pattern]="patterns.name"
+                minlength="2"
                 required
                 maxlength="100"
                 #pName="ngModel">
-              <small *ngIf="pName.invalid && pName.touched">
+              <small *ngIf="pName.errors?.['required'] && pName.touched">
                 Please enter your name.
+              </small>
+              <small *ngIf="!pName.errors?.['required'] && pName.invalid && pName.touched">
+                Use 2–100 letters; spaces, dots, apostrophes and hyphens are allowed.
               </small>
             </div>
 
@@ -377,7 +434,12 @@
                 class="form-control"
                 placeholder="Enter Company Name"
                 [(ngModel)]="partnerData.companyName"
+                [pattern]="patterns.company"
+                #pCompany="ngModel"
                 maxlength="150">
+              <small *ngIf="pCompany.invalid && pCompany.touched">
+                Company name contains characters that are not allowed.
+              </small>
             </div>
 
             <!-- GSTN -->
@@ -416,6 +478,7 @@
                 class="form-control"
                 placeholder="Enter Email Address"
                 [(ngModel)]="partnerData.email"
+                [pattern]="patterns.email"
                 required
                 email
                 maxlength="254"
@@ -449,11 +512,15 @@
                 class="form-control"
                 placeholder="Enter Country"
                 [(ngModel)]="partnerData.country"
+                [pattern]="patterns.place"
                 required
                 maxlength="100"
                 #pCountry="ngModel">
-              <small *ngIf="pCountry.invalid && pCountry.touched">
+              <small *ngIf="pCountry.errors?.['required'] && pCountry.touched">
                 Please enter your country.
+              </small>
+              <small *ngIf="!pCountry.errors?.['required'] && pCountry.invalid && pCountry.touched">
+                Country can contain only letters and spaces.
               </small>
             </div>
 
@@ -467,11 +534,15 @@
                 class="form-control"
                 placeholder="Enter State"
                 [(ngModel)]="partnerData.state"
+                [pattern]="patterns.place"
                 required
                 maxlength="100"
                 #pState="ngModel">
-              <small *ngIf="pState.invalid && pState.touched">
+              <small *ngIf="pState.errors?.['required'] && pState.touched">
                 Please enter your state.
+              </small>
+              <small *ngIf="!pState.errors?.['required'] && pState.invalid && pState.touched">
+                State can contain only letters and spaces.
               </small>
             </div>
 
@@ -486,7 +557,13 @@
                   class="form-control"
                   placeholder="ISD"
                   [(ngModel)]="partnerData.isdCode"
+                  [pattern]="patterns.isd"
+                  inputmode="tel"
+                  #pIsd="ngModel"
                   maxlength="5">
+                <small *ngIf="pIsd.invalid && pIsd.touched">
+                  1–4 digits, e.g. 091.
+                </small>
               </div>
               <div>
                 <label for="p-stdCode">STD Code</label>
@@ -497,7 +574,13 @@
                   class="form-control"
                   placeholder="STD"
                   [(ngModel)]="partnerData.stdCode"
-                  maxlength="6">
+                  [pattern]="patterns.std"
+                  inputmode="numeric"
+                  #pStd="ngModel"
+                  maxlength="5">
+                <small *ngIf="pStd.invalid && pStd.touched">
+                  2–5 digits.
+                </small>
               </div>
             </div>
 
@@ -511,12 +594,13 @@
                 class="form-control"
                 placeholder="Enter Mobile Number"
                 [(ngModel)]="partnerData.mobileNumber"
+                inputmode="numeric"
                 required
-                pattern="[0-9]{7,15}"
+                [pattern]="mobilePattern(partnerData.country)"
                 maxlength="15"
                 #pMobile="ngModel">
               <small *ngIf="pMobile.invalid && pMobile.touched">
-                Enter a valid mobile number (7–15 digits).
+                {{ mobileHint(partnerData.country) }}
               </small>
             </div>
 
@@ -575,13 +659,14 @@
                 rows="5"
                 placeholder="Tell us about your organisation and the partnership you have in mind"
                 [(ngModel)]="partnerData.message"
+                [pattern]="patterns.message"
                 required
-                minlength="5"
+                minlength="10"
                 maxlength="3000"
                 #pMessage="ngModel">
               </textarea>
               <small *ngIf="pMessage.invalid && pMessage.touched">
-                Please enter a message of at least 5 characters.
+                Please enter a message of at least 10 characters.
               </small>
             </div>
 
@@ -594,6 +679,17 @@
                   [(ngModel)]="partnerData.subscribeNewsletter">
                 I would like to register for NABCONS' periodical newsletter.
               </label>
+            </div>
+
+            <!-- Honeypot: hidden from people, catches automated form-fillers -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="p-website">Website</label>
+              <input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off" [(ngModel)]="partnerData.website">
+            </div>
+
+            <!-- Security code -->
+            <div class="form-group full-width">
+              <app-captcha #partnerCaptcha inputId="p-captcha"></app-captcha>
             </div>
 
             <!-- Submit -->

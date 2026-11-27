@@ -1,8 +1,10 @@
 
 using System.Text;
+using System.Threading.RateLimiting;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 using NABCONS.Api.Configuration;
 using NABCONS.Api.Data;
@@ -122,6 +124,45 @@ builder.Services.AddScoped<JwtTokenService>();
 builder.Services.AddScoped<CmsAuthService>();
 builder.Services.AddScoped<AuditLogService>();
 
+// Public form protection: captcha + per-IP rate limits
+builder.Services.AddSingleton<CaptchaService>();
+
+var formsPerMinute = builder.Configuration.GetValue<int>("RateLimiting:FormSubmissionsPerMinute", 5);
+var captchasPerMinute = builder.Configuration.GetValue<int>("RateLimiting:CaptchasPerMinute", 30);
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.OnRejected = async (context, cancellationToken) =>
+    {
+        context.HttpContext.Response.ContentType = "application/json";
+        await context.HttpContext.Response.WriteAsync(
+            "{\"message\":\"Too many requests from your network. Please wait a minute and try again.\"}",
+            cancellationToken);
+    };
+
+    options.AddPolicy("public-forms", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = formsPerMinute,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            }));
+
+    options.AddPolicy("captcha", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = captchasPerMinute,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            }));
+});
+
 // OpenAPI
 builder.Services.AddOpenApi();
 
@@ -170,6 +211,9 @@ if (!string.IsNullOrWhiteSpace(mediaPath))
         RequestPath = "/uploads/media"
     });
 }
+
+app.UseRouting();
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();

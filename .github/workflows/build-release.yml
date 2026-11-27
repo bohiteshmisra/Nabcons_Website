@@ -60,7 +60,11 @@ jobs:
       - name: Start API with MongoDB (integration test)
         working-directory: publish
         env:
-          ASPNETCORE_ENVIRONMENT: Production
+          # "Testing" lets the smoke test read captcha answers (never in Production)
+          ASPNETCORE_ENVIRONMENT: Testing
+          Captcha__ExposeAnswerForTesting: "true"
+          RateLimiting__FormSubmissionsPerMinute: "50"
+          RateLimiting__CaptchasPerMinute: "500"
           JwtSettings__SecretKey: ci-only-test-secret-key-0123456789abcdef
           JwtSettings__Issuer: NABCONS.Api
           JwtSettings__Audience: NABCONS.Web
