@@ -35,7 +35,7 @@ export class InternationalPublication implements OnInit {
   errorMessage = '';
 
   private readonly fileBaseUrl =
-    new URL(environment.apiUrl).origin;
+    new URL(environment.apiUrl, window.location.origin).origin;
 
   ngOnInit(): void {
     this.loadPublications();

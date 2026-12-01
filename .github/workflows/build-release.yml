@@ -1,0 +1,194 @@
+name: Build release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nabcons-ui/package-lock.json
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install UI dependencies
+        working-directory: nabcons-ui
+        run: npm ci
+
+      - name: Run UI unit tests
+        working-directory: nabcons-ui
+        run: npx ng test --watch=false
+
+      - name: Build UI (production)
+        working-directory: nabcons-ui
+        run: npx ng build --configuration production
+
+      - name: Copy UI into API wwwroot
+        run: |
+          find NABCONS.Api/wwwroot -mindepth 1 ! -name .gitkeep -delete
+          cp -r nabcons-ui/dist/nabcons-ui/browser/. NABCONS.Api/wwwroot/
+
+      - name: Publish API (Release, for the Linux smoke test)
+        run: dotnet publish NABCONS.Api/NABCONS.Api.csproj -c Release -o publish
+
+      - name: Start website + API with MongoDB
+        working-directory: publish
+        env:
+          ASPNETCORE_ENVIRONMENT: Production
+          JwtSettings__SecretKey: ci-only-test-secret-key-0123456789abcdef
+          JwtSettings__Issuer: NABCONS.CMS
+          JwtSettings__Audience: NABCONS.CMS.Users
+          MongoDbSettings__DatabaseName: NABCONS_CI
+        run: |
+          nohup dotnet NABCONS.Api.dll --urls http://127.0.0.1:5000 > ../api.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:5000/ > /dev/null && echo "Website is up" && exit 0
+            sleep 1
+          done
+          echo "Website did not start"; cat ../api.log; exit 1
+
+      - name: Run smoke tests
+        env:
+          BASE: http://127.0.0.1:5000
+          MEDIA_DIR: Data/uploads/media
+        run: bash tests/api-smoke.sh
+
+      - name: Show API log on failure
+        if: failure()
+        run: cat api.log || true
+
+      - name: Build Windows service package (self-contained win-x64)
+        run: |
+          dotnet publish NABCONS.Api/NABCONS.Api.csproj -c Release -r win-x64 --self-contained true \
+            -p:PublishSingleFile=false -o package/app
+          test -f package/app/NABCONS.Api.exe
+          test -f package/app/wwwroot/index.html
+          rm -f package/app/appsettings.Development.json
+          mkdir -p package/Data
+          cp -r Data/uploads package/Data/
+          cp deploy/install-service.ps1 deploy/uninstall-service.ps1 deploy/DEPLOYMENT.md package/
+          du -sh package/app package/Data
+
+      - name: Upload Windows service package
+        uses: actions/upload-artifact@v4
+        with:
+          name: nabcons-website-windows-service
+          path: package/
+          retention-days: 30
+
+  windows-service-test:
+    name: Install as Windows service (test)
+    needs: build
+    runs-on: windows-latest
+
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: nabcons-website-windows-service
+          path: pkg
+
+      - name: Start MongoDB
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\mongodb.zip"
+          Invoke-WebRequest "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.14.zip" -OutFile $zip
+          Expand-Archive $zip -DestinationPath "$env:RUNNER_TEMP\mongodb"
+          $mongod = Get-ChildItem "$env:RUNNER_TEMP\mongodb" -Recurse -Filter mongod.exe | Select-Object -First 1
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\mongo-data" | Out-Null
+          Start-Process $mongod.FullName -ArgumentList "--dbpath `"$env:RUNNER_TEMP\mongo-data`" --bind_ip 127.0.0.1 --port 27017" -WindowStyle Hidden
+          for ($i = 0; $i -lt 30; $i++) {
+            if ((Test-NetConnection 127.0.0.1 -Port 27017 -WarningAction SilentlyContinue).TcpTestSucceeded) { "MongoDB is up"; exit 0 }
+            Start-Sleep 2
+          }
+          throw "MongoDB did not start"
+
+      # Windows PowerShell 5.1 = what Windows Server uses by default
+      - name: Install service (first install)
+        shell: powershell
+        run: |
+          cd pkg
+          .\install-service.ps1 -InstallRoot C:\NABCONS -Port 8080 -SetupKey "ci-setup-key-0123456789"
+
+      - name: Check service and website
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          function Check($name, $ok) { if ($ok) { Write-Host "PASS  $name" } else { Write-Host "FAIL  $name"; $script:failed = $true } }
+          function Status($scriptBlock) { try { (& $scriptBlock).StatusCode } catch { [int]$_.Exception.Response.StatusCode } }
+          $failed = $false
+
+          $svc = Get-CimInstance Win32_Service -Filter "Name='NABCONSWebsite'"
+          Check "Service is running" ($svc.State -eq "Running")
+          Check "Service starts automatically" ($svc.StartMode -eq "Auto")
+          Check "Runs as NT SERVICE\NABCONSWebsite" ($svc.StartName -eq "NT SERVICE\NABCONSWebsite")
+          Check "Self-contained exe in C:\NABCONS\app" (Test-Path C:\NABCONS\app\NABCONS.Api.exe)
+          Check "Server settings created" (Test-Path C:\NABCONS\app\appsettings.Production.json)
+          Check "Media seeded to C:\NABCONS\Data" ((Get-ChildItem C:\NABCONS\Data\uploads\media -File -Recurse).Count -gt 0)
+
+          $homePage = Invoke-WebRequest http://localhost:8080/ -UseBasicParsing
+          Check "Home page served" ($homePage.StatusCode -eq 200 -and $homePage.Content -match "<app-root")
+          Check "International Publications page served" ((Status { Invoke-WebRequest http://localhost:8080/events/international-publication -UseBasicParsing }) -eq 200)
+          Check "Public publications API (MongoDB read)" ((Status { Invoke-WebRequest http://localhost:8080/api/public/international-publications -UseBasicParsing }) -eq 200)
+
+          $pdf = Get-ChildItem C:\NABCONS\Data\uploads\media -Filter *.pdf -File | Select-Object -First 1
+          Check "Media file served from C:\NABCONS\Data" ((Status { Invoke-WebRequest "http://localhost:8080/uploads/media/$($pdf.Name)" -UseBasicParsing -Method Head }) -eq 200)
+
+          $enquiry = @{ title="Mr."; name="Test User"; email="t@example.com"; country="India"; state="Delhi";
+                        mobileNumber="9876543210"; message="Hello NABCONS team" } | ConvertTo-Json
+          Check "Contact enquiry saved (MongoDB write)" ((Status { Invoke-WebRequest http://localhost:8080/api/public/contact-enquiries -Method Post -ContentType application/json -Body $enquiry -UseBasicParsing }) -eq 200)
+
+          $admin = @{ fullName = "CI Admin"; email = "ci.admin@example.com"; password = "Ci-Test-Password-123" } | ConvertTo-Json
+          $code = Status { Invoke-WebRequest http://localhost:8080/api/setup/super-admin -Method Post -ContentType application/json `
+                    -Headers @{ "X-Setup-Key" = "ci-setup-key-0123456789" } -Body $admin -UseBasicParsing }
+          Check "First Super Admin created via setup key (HTTP $code)" ($code -ge 200 -and $code -lt 300)
+
+          if ($failed) { exit 1 }
+
+      - name: Update install (re-run, clear setup key)
+        shell: powershell
+        run: |
+          $before = (Get-Content C:\NABCONS\app\appsettings.Production.json -Raw | ConvertFrom-Json).JwtSettings.SecretKey
+          Set-Content C:\NABCONS\Data\uploads\media\keep-me.txt "uploaded on server"
+          cd pkg
+          .\install-service.ps1 -InstallRoot C:\NABCONS -Port 8080 -ClearSetupKey
+          $config = Get-Content C:\NABCONS\app\appsettings.Production.json -Raw | ConvertFrom-Json
+          if ($config.JwtSettings.SecretKey -ne $before) { throw "FAIL  JWT secret changed on update" } else { "PASS  Settings kept on update" }
+          if ($config.PSObject.Properties.Name -contains "Setup") { throw "FAIL  Setup key not removed" } else { "PASS  Setup key removed" }
+          if (-not (Test-Path C:\NABCONS\Data\uploads\media\keep-me.txt)) { throw "FAIL  Server media lost on update" } else { "PASS  Server media kept on update" }
+          if ((Get-Service NABCONSWebsite).Status -ne "Running") { throw "FAIL  Service not running after update" } else { "PASS  Running after update" }
+
+      - name: Uninstall
+        shell: powershell
+        run: |
+          cd pkg
+          .\uninstall-service.ps1 -InstallRoot C:\NABCONS -RemoveApp
+          if (Get-Service NABCONSWebsite -ErrorAction SilentlyContinue) { throw "FAIL  Service still installed" } else { "PASS  Service removed" }
+          if (-not (Test-Path C:\NABCONS\Data)) { throw "FAIL  Data folder was deleted" } else { "PASS  Data folder kept" }
+
+      - name: Show application events on failure
+        if: failure()
+        shell: powershell
+        run: |
+          Get-WinEvent -FilterHashtable @{ LogName = "Application"; StartTime = (Get-Date).AddMinutes(-20) } -MaxEvents 40 -ErrorAction SilentlyContinue |
+            Format-List TimeCreated, ProviderName, Message

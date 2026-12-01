@@ -59,7 +59,7 @@ export class GalleryComponent implements OnInit {
     displayOrder: 1
   };
 
-  private readonly imageBaseUrl = new URL(environment.apiUrl).origin;
+  private readonly imageBaseUrl = new URL(environment.apiUrl, window.location.origin).origin;
 
   ngOnInit(): void {
     this.loadSections();

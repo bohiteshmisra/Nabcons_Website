@@ -28,7 +28,7 @@ export class InternationalPublications implements OnInit {
       return '';
     }
 
-    const apiOrigin = new URL(environment.apiUrl).origin;
+    const apiOrigin = new URL(environment.apiUrl, window.location.origin).origin;
 
     return `${apiOrigin}${pdfUrl}`;
   }

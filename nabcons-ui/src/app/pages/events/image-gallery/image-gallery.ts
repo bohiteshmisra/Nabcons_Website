@@ -34,7 +34,7 @@ export class ImageGallery implements OnInit {
   selectedImage: GalleryImage | null = null;
   selectedSectionTitle = '';
 
-  private readonly imageBaseUrl = new URL(environment.apiUrl).origin;
+  private readonly imageBaseUrl = new URL(environment.apiUrl, window.location.origin).origin;
 
   ngOnInit(): void {
     this.loadGallery();

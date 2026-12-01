@@ -27,7 +27,7 @@ export class AnnualReports implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   private readonly fileBaseUrl =
-    new URL(environment.apiUrl).origin;
+    new URL(environment.apiUrl, window.location.origin).origin;
 
   getPdfUrl(pdfUrl: string): string {
     if (!pdfUrl) {
