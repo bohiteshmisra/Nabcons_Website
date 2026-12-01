@@ -25,6 +25,10 @@
 .EXAMPLE
     # First install only: enable the one-time Super Admin setup endpoint
     .\install-service.ps1 -SetupKey "choose-a-long-random-value"
+
+.EXAMPLE
+    # Set (or change) the login for the website analytics page (/analytics)
+    .\install-service.ps1 -AnalyticsUser "website_stats" -AnalyticsPassword "your-password"
 #>
 [CmdletBinding()]
 param(
@@ -41,6 +45,11 @@ param(
     # Remove it afterwards with -ClearSetupKey.
     [string] $SetupKey = "",
     [switch] $ClearSetupKey,
+
+    # Login for the website analytics page (/analytics). Only a secure hash
+    # of the password is stored. Leave empty to keep the current login.
+    [string] $AnalyticsUser = "",
+    [string] $AnalyticsPassword = "",
 
     # Adds an inbound Windows Firewall rule for -Port.
     [switch] $OpenFirewall
@@ -163,6 +172,24 @@ if ($SetupKey) {
     Set-JsonValue $config "Setup" "Key" $SetupKey
     Write-Ok "Super Admin setup key set (remove it later with -ClearSetupKey)"
 }
+if ($AnalyticsPassword) {
+    if (-not $AnalyticsUser) { $AnalyticsUser = "website_stats" }
+    if ($AnalyticsPassword.Length -lt 10) { throw "The analytics password must be at least 10 characters." }
+
+    # The app hashes the password itself (PBKDF2-SHA256); the password is not stored.
+    $hash = (& $exePath --hash-password $AnalyticsPassword | Select-Object -Last 1)
+    if ($LASTEXITCODE -ne 0 -or -not $hash -or -not $hash.StartsWith('pbkdf2-sha256$')) {
+        throw "Could not create the analytics password hash."
+    }
+
+    Set-JsonValue $config "Analytics" "Username" $AnalyticsUser
+    Set-JsonValue $config "Analytics" "PasswordHash" $hash
+    Write-Ok "Analytics login set for user id '$AnalyticsUser' (password stored as a hash)"
+}
+elseif ($AnalyticsUser) {
+    throw "Please give -AnalyticsPassword together with -AnalyticsUser."
+}
+
 if ($ClearSetupKey -and ($config.PSObject.Properties.Name -contains "Setup")) {
     $config.PSObject.Properties.Remove("Setup")
     Write-Ok "Super Admin setup key removed"
@@ -258,6 +285,9 @@ if (-not $healthy) {
 }
 
 Write-Ok "Website is up: $url"
+if ($config.PSObject.Properties.Name -contains "Analytics") {
+    Write-Ok "Website analytics: ${url}analytics"
+}
 Write-Host ""
 Write-Host "Installation complete." -ForegroundColor Green
 Write-Info "Manage it in services.msc as '$DisplayName', or with:"

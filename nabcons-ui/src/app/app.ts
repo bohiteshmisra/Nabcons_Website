@@ -1,9 +1,10 @@
 
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './shared/header/header';
 import { FooterComponent } from './shared/footer/footer';
+import { AnalyticsTrackerService } from './core/analytics/analytics-tracker.service';
 
 @Component({
   selector: 'app-root',
@@ -23,4 +24,8 @@ import { FooterComponent } from './shared/footer/footer';
 `
 })
 export class App {
+  constructor() {
+    // NABCONS' own website analytics (page views, time on page).
+    inject(AnalyticsTrackerService).start();
+  }
 }

@@ -50,4 +50,29 @@ public class JwtTokenService
 
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
+
+    /// <summary>Token for the analytics page (role AnalyticsViewer, 60 minutes).</summary>
+    public string GenerateAnalyticsToken(string username, out DateTime expiresAt)
+    {
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_settings.SecretKey));
+        var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+        expiresAt = DateTime.UtcNow.AddMinutes(60);
+
+        var claims = new[]
+        {
+            new Claim(ClaimTypes.NameIdentifier, "analytics:" + username),
+            new Claim(ClaimTypes.Name, username),
+            new Claim(ClaimTypes.Role, CmsRoles.AnalyticsViewer)
+        };
+
+        var token = new JwtSecurityToken(
+            issuer: _settings.Issuer,
+            audience: _settings.Audience,
+            claims: claims,
+            expires: expiresAt,
+            signingCredentials: credentials);
+
+        return new JwtSecurityTokenHandler().WriteToken(token);
+    }
 }

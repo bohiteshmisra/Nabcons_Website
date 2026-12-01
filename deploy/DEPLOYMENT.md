@@ -52,6 +52,21 @@ The script:
    .\install-service.ps1 -ClearSetupKey
    ```
 
+## Website analytics
+
+The site records its own visitor statistics in MongoDB (no Google Analytics,
+no cookies, no IP addresses). View them at `http://SERVER:PORT/analytics`.
+
+Set the analytics login (only a secure hash of the password is stored):
+
+```powershell
+.\install-service.ps1 -AnalyticsUser "website_stats" -AnalyticsPassword "your-password"
+```
+
+Run the same command to change the password. Super Admins of the CMS can also
+open the analytics page with their own login token. Visits are kept for two
+years (`Analytics:RetentionDays` in `appsettings.Production.json`).
+
 ## Updating to a new release
 
 Unzip the new package and run the same command again:

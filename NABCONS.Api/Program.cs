@@ -11,6 +11,14 @@ using NABCONS.Api.Data;
 using NABCONS.Api.Models;
 using NABCONS.Api.Services;
 
+// Utility: print a hash for the analytics password and exit.
+//   NABCONS.Api.exe --hash-password "your password"
+if (args.Length == 2 && args[0] == "--hash-password")
+{
+    Console.WriteLine(AnalyticsPasswordHasher.Hash(args[1]));
+    return;
+}
+
 var builder = WebApplication.CreateBuilder(args);
 // =====================================
 // CORS CONFIGURATION
@@ -46,8 +54,18 @@ builder.Services.AddCors(options =>
 });
 builder.Services.AddAuthorization(options =>
 {
+    // Plain [Authorize] means "any CMS user". The analytics-page login
+    // (role AnalyticsViewer) is deliberately excluded from the CMS.
+    options.DefaultPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .RequireRole(CmsRoles.All)
+        .Build();
+
     options.AddPolicy("SuperAdminOnly", policy =>
         policy.RequireRole(CmsRoles.SuperAdmin));
+
+    options.AddPolicy("AnalyticsViewers", policy =>
+        policy.RequireRole(CmsRoles.AnalyticsViewer, CmsRoles.SuperAdmin));
 
     options.AddPolicy("ContentEditors", policy =>
         policy.RequireRole(CmsRoles.SuperAdmin, CmsRoles.Editor));
@@ -126,6 +144,7 @@ builder.Services.AddScoped<AuditLogService>();
 
 // Public form protection: captcha + per-IP rate limits
 builder.Services.AddSingleton<CaptchaService>();
+builder.Services.AddSingleton<AnalyticsService>();
 
 var formsPerMinute = builder.Configuration.GetValue<int>("RateLimiting:FormSubmissionsPerMinute", 5);
 var captchasPerMinute = builder.Configuration.GetValue<int>("RateLimiting:CaptchasPerMinute", 30);
@@ -148,6 +167,28 @@ builder.Services.AddRateLimiter(options =>
             _ => new FixedWindowRateLimiterOptions
             {
                 PermitLimit = formsPerMinute,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            }));
+
+    // Page views from one network (allows busy offices behind one IP).
+    options.AddPolicy("analytics", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = builder.Configuration.GetValue<int>("RateLimiting:AnalyticsEventsPerMinute", 300),
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            }));
+
+    // Analytics login: slows down password guessing.
+    options.AddPolicy("analytics-login", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = builder.Configuration.GetValue<int>("RateLimiting:AnalyticsLoginsPerMinute", 5),
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0
             }));
@@ -179,6 +220,10 @@ using (var scope = app.Services.CreateScope())
         .GetRequiredService<MongoDbContext>();
 
     await mongoDb.EnsureIndexesAsync();
+
+    await scope.ServiceProvider
+        .GetRequiredService<AnalyticsService>()
+        .EnsureIndexesAsync();
 }
 
 app.MapOpenApi();

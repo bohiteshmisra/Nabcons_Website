@@ -193,6 +193,57 @@ for ep in /api/admin/dashboard/stats /api/international-publications /api/annual
   expect_status "Admin API $ep requires login" 401 "$code"
 done
 
+# ---------- website analytics ----------
+UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+collect() { curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/api/public/analytics/collect" -H 'Content-Type: application/json' -A "$1" -d "$2"; }
+
+code=$(collect "$UA" '{"type":"pageview","pageviewId":"pv-smoke-0001","path":"/about/overview","title":"About Us","referrer":"https://www.google.com/search?q=nabcons","visitorId":"visitor-smoke-1","sessionId":"session-smoke-1","language":"hi","screenWidth":1366}')
+expect_status "Analytics: page view recorded" 204 "$code"
+collect "$UA" '{"type":"pageview","pageviewId":"pv-smoke-0001","path":"/about/overview","visitorId":"visitor-smoke-1","sessionId":"session-smoke-1"}' > /dev/null  # duplicate is ignored
+collect "$UA" '{"type":"pageview","pageviewId":"pv-smoke-0002","path":"/","title":"Home","visitorId":"visitor-smoke-1","sessionId":"session-smoke-1","language":"en","screenWidth":1366}' > /dev/null
+code=$(collect "$UA" '{"type":"engagement","pageviewId":"pv-smoke-0001","seconds":95}')
+expect_status "Analytics: time on page recorded" 204 "$code"
+collect 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' '{"type":"pageview","pageviewId":"pv-smoke-bot1","path":"/bot-page","visitorId":"visitor-bot-1","sessionId":"session-bot-1"}' > /dev/null
+collect "$UA" '{"type":"pageview","pageviewId":"pv-smoke-adm1","path":"/admin/dashboard","visitorId":"visitor-smoke-1","sessionId":"session-smoke-1"}' > /dev/null
+code=$(collect "$UA" '{"type":"pageview","pageviewId":"bad id!","path":"/"}')
+expect_status "Analytics: malformed event rejected" 400 "$code"
+
+code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/api/analytics/summary")
+expect_status "Analytics: statistics require login" 401 "$code"
+
+code=$(curl -s -o "$WORK/body" -w '%{http_code}' -X POST "$BASE/api/analytics/login" -H 'Content-Type: application/json' -d '{"username":"website_stats","password":"wrong-password"}')
+expect_status "Analytics: wrong password refused" 401 "$code"
+
+code=$(curl -s -o "$WORK/login.json" -w '%{http_code}' -X POST "$BASE/api/analytics/login" -H 'Content-Type: application/json' \
+  -d "{\"username\":\"website_stats\",\"password\":\"$ANALYTICS_PASSWORD\"}")
+expect_status "Analytics: login with website_stats" 200 "$code"
+TOKEN=$(python3 -c "import json;print(json.load(open('$WORK/login.json')).get('token',''))" 2>/dev/null)
+
+code=$(curl -s -o "$WORK/summary.json" -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$BASE/api/analytics/summary?days=7")
+expect_status "Analytics: statistics with login token" 200 "$code"
+python3 - "$WORK/summary.json" <<'PY' && pass "Analytics: counts correct (2 views, 1 visitor; bots, admin and duplicates ignored)" || fail "Analytics: counts correct"
+import json, sys
+s = json.load(open(sys.argv[1]))
+t = s["totals"]
+assert t["pageViews"] == 2, t
+assert t["visitors"] == 1 and t["sessions"] == 1, t
+assert t["contactEnquiries"] >= 1, t
+paths = {p["name"]: p for p in s["topPages"]}
+assert set(paths) == {"/", "/about/overview"}, paths
+assert paths["/about/overview"]["avgSeconds"] == 95, paths
+assert [r["name"] for r in s["referrers"] if r["name"]] == ["google.com"], s["referrers"]
+assert {l["name"] for l in s["languages"]} == {"en", "hi"}, s["languages"]
+assert s["devices"][0]["name"] == "Desktop" and s["browsers"][0]["name"] == "Chrome" and s["operatingSystems"][0]["name"] == "Windows"
+assert len(s["daily"]) >= 7 and len(s["hourly"]) == 24
+PY
+
+code=$(curl -s -o "$WORK/rt.json" -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$BASE/api/analytics/realtime")
+expect_status "Analytics: live visitors" 200 "$code"
+grep -q '"activeVisitors":1' "$WORK/rt.json" && pass "Analytics: 1 visitor active now" || fail "Analytics: active visitors ($(cat "$WORK/rt.json"))"
+
+code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$BASE/api/admin/dashboard/stats")
+expect_status "Analytics login cannot open the CMS" 403 "$code"
+
 # ---------- rate limiting (run last: it uses up this minute's allowance) ----------
 seen429=0
 for i in $(seq 1 60); do

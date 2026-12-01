@@ -1,0 +1,334 @@
+<section class="analytics-page">
+
+  <!-- =====================================================
+       Login
+       ===================================================== -->
+  @if (!token()) {
+    <div class="login-wrap">
+      <form class="login-card" (ngSubmit)="login()" autocomplete="off">
+        <div class="login-icon" aria-hidden="true">📊</div>
+        <h1>Website Analytics</h1>
+        <p class="login-intro">Sign in to view visitor statistics for the NABCONS website.</p>
+
+        @if (loginError()) {
+          <div class="alert error" role="alert">{{ loginError() }}</div>
+        }
+
+        <label for="an-user">User ID</label>
+        <input id="an-user" name="username" type="text" [(ngModel)]="username"
+               autocomplete="username" autocapitalize="off" spellcheck="false" required>
+
+        <label for="an-pass">Password</label>
+        <input id="an-pass" name="password" type="password" [(ngModel)]="password"
+               autocomplete="current-password" required>
+
+        <button type="submit" class="btn-primary" [disabled]="loggingIn()">
+          {{ loggingIn() ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </form>
+    </div>
+  }
+
+  <!-- =====================================================
+       Dashboard
+       ===================================================== -->
+  @if (token()) {
+    <div class="dash">
+
+      <header class="dash-header">
+        <div>
+          <h1>Website Analytics</h1>
+          <p class="subtitle">{{ rangeLabel() }}</p>
+        </div>
+        <div class="header-actions">
+          @if (realtime(); as rt) {
+            <span class="live" title="Visitors active in the last 5 minutes">
+              <span class="live-dot" aria-hidden="true"></span>
+              {{ rt.activeVisitors }} active now
+            </span>
+          }
+          <button type="button" class="btn-ghost" (click)="load()" [disabled]="loading()">↻ Refresh</button>
+          <button type="button" class="btn-ghost" (click)="logout()">Sign out</button>
+        </div>
+      </header>
+
+      <!-- Filters: one row above the charts -->
+      <div class="filters" role="group" aria-label="Date range">
+        <div class="segmented">
+          @for (r of [{ v: '7', l: '7 days' }, { v: '30', l: '30 days' }, { v: '90', l: '90 days' }, { v: '365', l: '12 months' }]; track r.v) {
+            <button type="button" [class.active]="range() === r.v" [attr.aria-pressed]="range() === r.v"
+                    (click)="setRange(r.v)">{{ r.l }}</button>
+          }
+          <button type="button" [class.active]="range() === 'custom'" [attr.aria-pressed]="range() === 'custom'"
+                  (click)="range.set('custom')">Custom</button>
+        </div>
+
+        @if (range() === 'custom') {
+          <div class="custom-range">
+            <label>From <input type="date" [(ngModel)]="customFrom" name="from"></label>
+            <label>To <input type="date" [(ngModel)]="customTo" name="to"></label>
+            <button type="button" class="btn-primary small" (click)="applyCustomRange()">Apply</button>
+          </div>
+        }
+      </div>
+
+      @if (error()) {
+        <div class="alert error" role="alert">{{ error() }}</div>
+      }
+
+      @if (loading() && !summary()) {
+        <div class="state">Loading statistics…</div>
+      }
+
+      @if (summary(); as s) {
+        <div [class.dim]="loading()">
+
+          <!-- KPI row -->
+          <div class="kpis">
+            <div class="kpi">
+              <span class="kpi-label">Page views</span>
+              <span class="kpi-value">{{ number(s.totals.pageViews) }}</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Unique visitors</span>
+              <span class="kpi-value">{{ number(s.totals.visitors) }}</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Visits</span>
+              <span class="kpi-value">{{ number(s.totals.sessions) }}</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Pages per visit</span>
+              <span class="kpi-value">{{ s.totals.pagesPerSession }}</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Avg. time on page</span>
+              <span class="kpi-value">{{ duration(s.totals.avgSecondsOnPage) }}</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Bounce rate</span>
+              <span class="kpi-value">{{ s.totals.bounceRate }}%</span>
+              <span class="kpi-note">Visits with one page</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Contact enquiries</span>
+              <span class="kpi-value">{{ number(s.totals.contactEnquiries) }}</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Partner requests</span>
+              <span class="kpi-value">{{ number(s.totals.partnerRequests) }}</span>
+            </div>
+          </div>
+
+          @if (!hasData()) {
+            <div class="state empty">
+              No visits recorded in this period yet. Statistics appear as soon as people visit the website.
+            </div>
+          }
+
+          <!-- Daily trend -->
+          <article class="card">
+            <div class="card-head">
+              <h2>Visitors over time</h2>
+              <div class="legend" aria-hidden="true">
+                <span><i class="sw sw-views"></i>Page views</span>
+                <span><i class="sw sw-visitors"></i>Unique visitors</span>
+              </div>
+              <button type="button" class="link-btn" (click)="showTable.set(!showTable())">
+                {{ showTable() ? 'Show chart' : 'Show table' }}
+              </button>
+            </div>
+
+            @if (!showTable()) {
+              <div class="chart-wrap" (mouseleave)="hoverDay.set(null)">
+                <svg [attr.viewBox]="'0 0 ' + line.width + ' ' + line.height" class="chart" role="img"
+                     [attr.aria-label]="'Daily page views and unique visitors, ' + rangeLabel()">
+                  <!-- grid + y axis -->
+                  @for (t of dailyTicks(); track $index) {
+                    <line class="grid" [attr.x1]="line.left" [attr.x2]="line.width - line.right"
+                          [attr.y1]="y(t)" [attr.y2]="y(t)"></line>
+                    <text class="axis" [attr.x]="line.left - 8" [attr.y]="y(t) + 4" text-anchor="end">{{ number(t) }}</text>
+                  }
+                  <!-- x labels -->
+                  @for (l of xLabels(); track l.x) {
+                    <text class="axis" [attr.x]="l.x" [attr.y]="line.height - 8" text-anchor="middle">{{ l.label }}</text>
+                  }
+
+                  <!-- crosshair -->
+                  @if (hoverDay() !== null) {
+                    <line class="crosshair" [attr.x1]="dayX(hoverDay()!)" [attr.x2]="dayX(hoverDay()!)"
+                          [attr.y1]="line.top" [attr.y2]="line.height - line.bottom"></line>
+                  }
+
+                  <path class="series-line views" [attr.d]="viewsPath()"></path>
+                  <path class="series-line visitors" [attr.d]="visitorsPath()"></path>
+
+                  @if (hoverDay() !== null) {
+                    <circle class="marker views" r="4.5" [attr.cx]="dayX(hoverDay()!)" [attr.cy]="y(s.daily[hoverDay()!].views)"></circle>
+                    <circle class="marker visitors" r="4.5" [attr.cx]="dayX(hoverDay()!)" [attr.cy]="y(s.daily[hoverDay()!].visitors)"></circle>
+                  }
+
+                  <!-- direct labels at the line ends -->
+                  @if (lastPoint(); as lp) {
+                    <circle class="end-dot views" r="3.5" [attr.cx]="lp.x" [attr.cy]="lp.viewsY"></circle>
+                    <circle class="end-dot visitors" r="3.5" [attr.cx]="lp.x" [attr.cy]="lp.visitorsY"></circle>
+                    <text class="direct-label" [attr.x]="lp.x + 8"
+                          [attr.y]="lp.viewsY + (lp.visitorsY - lp.viewsY < 14 ? -4 : 4)">Page views</text>
+                    <text class="direct-label" [attr.x]="lp.x + 8"
+                          [attr.y]="lp.visitorsY + (lp.visitorsY - lp.viewsY < 14 ? 12 : 4)">Visitors</text>
+                  }
+
+                  <!-- hit targets (wider than the marks) -->
+                  @for (d of s.daily; track d.date; let i = $index) {
+                    <rect class="hit" [attr.x]="daySlot(i).x" [attr.width]="daySlot(i).width"
+                          [attr.y]="line.top" [attr.height]="line.height - line.top - line.bottom"
+                          (mouseenter)="hoverDay.set(i)" (focus)="hoverDay.set(i)" tabindex="-1"></rect>
+                  }
+                </svg>
+
+                @if (hoverDay() !== null) {
+                  <div class="tooltip" [style.left.%]="tooltipLeft(dayX(hoverDay()!), line.width)">
+                    <strong>{{ fullDate(s.daily[hoverDay()!].date) }}</strong>
+                    <span><i class="sw sw-views"></i>Page views <b>{{ number(s.daily[hoverDay()!].views) }}</b></span>
+                    <span><i class="sw sw-visitors"></i>Unique visitors <b>{{ number(s.daily[hoverDay()!].visitors) }}</b></span>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Date</th><th class="num">Page views</th><th class="num">Unique visitors</th></tr></thead>
+                  <tbody>
+                    @for (d of s.daily; track d.date) {
+                      <tr><td>{{ fullDate(d.date) }}</td><td class="num">{{ number(d.views) }}</td><td class="num">{{ number(d.visitors) }}</td></tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </article>
+
+          <div class="grid-2">
+
+            <!-- Top pages -->
+            <article class="card span-2">
+              <div class="card-head"><h2>Most visited pages</h2></div>
+              <table class="rank-table">
+                <thead>
+                  <tr><th>Page</th><th class="num">Views</th><th class="num">Visitors</th><th class="num">Avg. time</th></tr>
+                </thead>
+                <tbody>
+                  @for (p of s.topPages; track p.name) {
+                    <tr>
+                      <td>
+                        <div class="rank-label">
+                          <span class="page-title">{{ p.title || p.name }}</span>
+                          <span class="page-path">{{ p.name }}</span>
+                        </div>
+                        <div class="rank-bar"><span [style.width.%]="barWidth(p.views, s.topPages)"></span></div>
+                      </td>
+                      <td class="num">{{ number(p.views) }}</td>
+                      <td class="num">{{ number(p.visitors) }}</td>
+                      <td class="num">{{ duration(p.avgSeconds) }}</td>
+                    </tr>
+                  } @empty {
+                    <tr><td colspan="4" class="muted">No page views yet.</td></tr>
+                  }
+                </tbody>
+              </table>
+            </article>
+
+            <!-- Traffic by hour -->
+            <article class="card span-2">
+              <div class="card-head">
+                <h2>Busiest hours <span class="muted small">(India time)</span></h2>
+              </div>
+              <div class="chart-wrap" (mouseleave)="hoverHour.set(null)">
+                <svg [attr.viewBox]="'0 0 ' + bars.width + ' ' + bars.height" class="chart" role="img"
+                     aria-label="Page views by hour of the day">
+                  @for (t of hourlyTicks(); track $index) {
+                    <line class="grid" [attr.x1]="bars.left" [attr.x2]="bars.width - bars.right"
+                          [attr.y1]="hourY(t)" [attr.y2]="hourY(t)"></line>
+                    <text class="axis" [attr.x]="bars.left - 8" [attr.y]="hourY(t) + 4" text-anchor="end">{{ number(t) }}</text>
+                  }
+                  @for (b of hourBars(); track b.hour) {
+                    @if (b.height > 0) {
+                      <path class="bar" [class.active]="hoverHour() === b.hour"
+                            [attr.d]="'M' + b.x + ',' + (b.y + b.height) + ' V' + (b.y + Math.min(4, b.height)) +
+                                      ' Q' + b.x + ',' + b.y + ' ' + (b.x + Math.min(4, b.width / 2)) + ',' + b.y +
+                                      ' H' + (b.x + b.width - Math.min(4, b.width / 2)) +
+                                      ' Q' + (b.x + b.width) + ',' + b.y + ' ' + (b.x + b.width) + ',' + (b.y + Math.min(4, b.height)) +
+                                      ' V' + (b.y + b.height) + ' Z'"></path>
+                    }
+                    @if (b.hour % 3 === 0) {
+                      <text class="axis" [attr.x]="b.slotX + b.slotW / 2" [attr.y]="bars.height - 8" text-anchor="middle">{{ hourLabel(b.hour) }}</text>
+                    }
+                    <rect class="hit" [attr.x]="b.slotX" [attr.width]="b.slotW" [attr.y]="bars.top"
+                          [attr.height]="bars.height - bars.top - bars.bottom" (mouseenter)="hoverHour.set(b.hour)"></rect>
+                  }
+                </svg>
+                @if (hoverHour() !== null) {
+                  <div class="tooltip" [style.left.%]="tooltipLeft(hourBars()[hoverHour()!].slotX + hourBars()[hoverHour()!].slotW / 2, bars.width)">
+                    <strong>{{ hourLabel(hoverHour()!) }} – {{ hourLabel((hoverHour()! + 1) % 24) }}</strong>
+                    <span>Page views <b>{{ number(hourBars()[hoverHour()!].views) }}</b></span>
+                  </div>
+                }
+              </div>
+            </article>
+
+            <!-- Breakdown lists -->
+            <ng-template #breakdown let-title="title" let-rows="rows" let-kind="kind">
+              <article class="card">
+                <div class="card-head"><h2>{{ title }}</h2></div>
+                <ul class="bar-list">
+                  @for (r of rows; track $index) {
+                    <li>
+                      <div class="bar-row">
+                        <span class="bar-name">
+                          {{ kind === 'referrer' ? (r.name || 'Direct / bookmark') : kind === 'language' ? languageName(r.name) : (r.name || 'Unknown') }}
+                        </span>
+                        <span class="bar-value">{{ number(r.views) }} <span class="muted">· {{ share(r.views, rows) }}%</span></span>
+                      </div>
+                      <div class="rank-bar"><span [style.width.%]="barWidth(r.views, rows)"></span></div>
+                    </li>
+                  } @empty {
+                    <li class="muted">No data yet.</li>
+                  }
+                </ul>
+              </article>
+            </ng-template>
+
+            <ng-container *ngTemplateOutlet="breakdown; context: { title: 'Where visitors come from', rows: s.referrers, kind: 'referrer' }"></ng-container>
+            <ng-container *ngTemplateOutlet="breakdown; context: { title: 'Devices', rows: s.devices, kind: 'plain' }"></ng-container>
+            <ng-container *ngTemplateOutlet="breakdown; context: { title: 'Browsers', rows: s.browsers, kind: 'plain' }"></ng-container>
+            <ng-container *ngTemplateOutlet="breakdown; context: { title: 'Operating systems', rows: s.operatingSystems, kind: 'plain' }"></ng-container>
+            <ng-container *ngTemplateOutlet="breakdown; context: { title: 'Language chosen', rows: s.languages, kind: 'language' }"></ng-container>
+
+            @if (realtime(); as rt) {
+              <article class="card">
+                <div class="card-head"><h2>Right now <span class="muted small">(last 5 minutes)</span></h2></div>
+                <ul class="bar-list">
+                  @for (r of rt.pages; track r.name) {
+                    <li>
+                      <div class="bar-row">
+                        <span class="bar-name">{{ r.name }}</span>
+                        <span class="bar-value">{{ number(r.visitors) }} {{ r.visitors === 1 ? 'visitor' : 'visitors' }}</span>
+                      </div>
+                    </li>
+                  } @empty {
+                    <li class="muted">No one on the website right now.</li>
+                  }
+                </ul>
+              </article>
+            }
+          </div>
+
+          <p class="footnote">
+            Privacy-friendly: no cookies, no IP addresses and no third-party services. Visitors are counted with a
+            random id stored in their browser. The CMS and this page are not counted.
+          </p>
+        </div>
+      }
+    </div>
+  }
+</section>

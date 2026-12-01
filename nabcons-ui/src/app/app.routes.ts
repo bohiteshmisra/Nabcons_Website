@@ -137,6 +137,14 @@ export const routes: Routes = [
     import('./admin/international-publications/international-publications')
       .then(m => m.InternationalPublications)
 },
+{
+  // Website analytics (own login: user id website_stats)
+  path: 'analytics',
+  title: 'Website Analytics | NABCONS',
+  loadComponent: () =>
+    import('./pages/analytics/analytics')
+      .then(m => m.AnalyticsPage)
+},
   {
   path: 'admin/approvals',
   canActivate: [authGuard],

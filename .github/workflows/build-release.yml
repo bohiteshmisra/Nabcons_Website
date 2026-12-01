@@ -63,7 +63,12 @@ jobs:
           JwtSettings__Issuer: NABCONS.CMS
           JwtSettings__Audience: NABCONS.CMS.Users
           MongoDbSettings__DatabaseName: NABCONS_CI
+          Analytics__Username: website_stats
+          ANALYTICS_PASSWORD: ci-only-analytics-pass-123
         run: |
+          # Analytics login: only the hash is configured (made by the app itself)
+          export Analytics__PasswordHash="$(dotnet NABCONS.Api.dll --hash-password "$ANALYTICS_PASSWORD")"
+          echo "$Analytics__PasswordHash" | grep -q '^pbkdf2-sha256\$' || { echo "hash failed"; exit 1; }
           nohup dotnet NABCONS.Api.dll --urls http://127.0.0.1:5000 > ../api.log 2>&1 &
           for i in $(seq 1 30); do
             curl -sf http://127.0.0.1:5000/ > /dev/null && echo "Website is up" && exit 0
@@ -76,6 +81,7 @@ jobs:
           BASE: http://127.0.0.1:5000
           MEDIA_DIR: Data/uploads/media
           PROFILE_DIR: Data/partner-profiles
+          ANALYTICS_PASSWORD: ci-only-analytics-pass-123
         run: bash tests/api-smoke.sh
 
       - name: Show API log on failure
@@ -133,7 +139,8 @@ jobs:
         shell: powershell
         run: |
           cd pkg
-          .\install-service.ps1 -InstallRoot C:\NABCONS -Port 8080 -SetupKey "ci-setup-key-0123456789"
+          .\install-service.ps1 -InstallRoot C:\NABCONS -Port 8080 -SetupKey "ci-setup-key-0123456789" `
+            -AnalyticsUser "website_stats" -AnalyticsPassword "ci-only-analytics-pass-123"
 
       - name: Check service and website
         shell: powershell
@@ -171,6 +178,18 @@ jobs:
           $code = Status { Invoke-WebRequest http://localhost:8080/api/setup/super-admin -Method Post -ContentType application/json `
                     -Headers @{ "X-Setup-Key" = "ci-setup-key-0123456789" } -Body $admin -UseBasicParsing }
           Check "First Super Admin created via setup key (HTTP $code)" ($code -ge 200 -and $code -lt 300)
+
+          # Website analytics
+          $settings = Get-Content C:\NABCONS\app\appsettings.Production.json -Raw
+          Check "Analytics password stored only as a hash" (($settings -match 'pbkdf2-sha256') -and ($settings -notmatch 'ci-only-analytics-pass'))
+          $pv = @{ type="pageview"; pageviewId="pv-win-000001"; path="/"; title="Home"; visitorId="visitor-win-1"; sessionId="session-win-1"; language="en"; screenWidth=1366 } | ConvertTo-Json
+          Check "Analytics page view recorded" ((Status { Invoke-WebRequest http://localhost:8080/api/public/analytics/collect -Method Post -ContentType application/json -Body $pv -UserAgent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0" -UseBasicParsing }) -eq 204)
+          $login = @{ username = "website_stats"; password = "ci-only-analytics-pass-123" } | ConvertTo-Json
+          $auth = Invoke-RestMethod http://localhost:8080/api/analytics/login -Method Post -ContentType application/json -Body $login
+          Check "Analytics login (website_stats) works" ([bool]$auth.token)
+          $summary = Invoke-RestMethod "http://localhost:8080/api/analytics/summary?days=7" -Headers @{ Authorization = "Bearer $($auth.token)" }
+          Check "Analytics statistics show the visit (IST dates on Windows)" ($summary.totals.pageViews -eq 1 -and $summary.daily.Count -ge 7)
+          Check "Analytics page served" ((Status { Invoke-WebRequest http://localhost:8080/analytics -UseBasicParsing }) -eq 200)
 
           if ($failed) { exit 1 }
 
