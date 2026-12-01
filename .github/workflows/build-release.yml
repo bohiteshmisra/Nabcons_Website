@@ -54,7 +54,11 @@ jobs:
       - name: Start website + API with MongoDB
         working-directory: publish
         env:
-          ASPNETCORE_ENVIRONMENT: Production
+          # "Testing" lets the smoke test read captcha answers (never in Production)
+          ASPNETCORE_ENVIRONMENT: Testing
+          Captcha__ExposeAnswerForTesting: "true"
+          RateLimiting__FormSubmissionsPerMinute: "50"
+          RateLimiting__CaptchasPerMinute: "500"
           JwtSettings__SecretKey: ci-only-test-secret-key-0123456789abcdef
           JwtSettings__Issuer: NABCONS.CMS
           JwtSettings__Audience: NABCONS.CMS.Users
@@ -71,6 +75,7 @@ jobs:
         env:
           BASE: http://127.0.0.1:5000
           MEDIA_DIR: Data/uploads/media
+          PROFILE_DIR: Data/partner-profiles
         run: bash tests/api-smoke.sh
 
       - name: Show API log on failure
@@ -154,9 +159,13 @@ jobs:
           $pdf = Get-ChildItem C:\NABCONS\Data\uploads\media -Filter *.pdf -File | Select-Object -First 1
           Check "Media file served from C:\NABCONS\Data" ((Status { Invoke-WebRequest "http://localhost:8080/uploads/media/$($pdf.Name)" -UseBasicParsing -Method Head }) -eq 200)
 
-          $enquiry = @{ title="Mr."; name="Test User"; email="t@example.com"; country="India"; state="Delhi";
-                        mobileNumber="9876543210"; message="Hello NABCONS team" } | ConvertTo-Json
-          Check "Contact enquiry saved (MongoDB write)" ((Status { Invoke-WebRequest http://localhost:8080/api/public/contact-enquiries -Method Post -ContentType application/json -Body $enquiry -UseBasicParsing }) -eq 200)
+          $cap = Invoke-RestMethod http://localhost:8080/api/public/captcha
+          Check "Captcha endpoint works" ([bool]$cap.captchaId)
+          Check "Captcha answer NOT exposed in Production" (-not ($cap.PSObject.Properties.Name -contains "testAnswer"))
+
+          $wrong = @{ title="Mr."; name="Test User"; email="t@example.com"; country="India"; state="Delhi";
+                      mobileNumber="9876543210"; message="Hello NABCONS team"; captchaId=$cap.captchaId; captchaAnswer="WRONG" } | ConvertTo-Json
+          Check "Contact form rejects a wrong security code" ((Status { Invoke-WebRequest http://localhost:8080/api/public/contact-enquiries -Method Post -ContentType application/json -Body $wrong -UseBasicParsing }) -eq 400)
 
           $admin = @{ fullName = "CI Admin"; email = "ci.admin@example.com"; password = "Ci-Test-Password-123" } | ConvertTo-Json
           $code = Status { Invoke-WebRequest http://localhost:8080/api/setup/super-admin -Method Post -ContentType application/json `

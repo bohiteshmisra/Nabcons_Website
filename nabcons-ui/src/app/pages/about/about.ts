@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { Header } from '../../shared/header/header';
 
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [
+  imports: [TranslatePipe, 
     CommonModule,
     RouterModule,
     RouterOutlet,

@@ -3,10 +3,11 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 @Component({
   selector: 'app-livelihood-skill-development',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [TranslatePipe, CommonModule, RouterModule],
   templateUrl: './livelihood-skill-development.html',
   styleUrl: './livelihood-skill-development.scss'
 })

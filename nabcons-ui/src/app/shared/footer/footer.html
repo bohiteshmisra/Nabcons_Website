@@ -5,13 +5,13 @@
   <section class="footer-cta">
     <div class="cta-content">
       <div>
-        <span class="cta-eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
-        <h2>Get in Touch</h2>
-        <p>We are here to assist you with partnerships, assignments and other enquiries.</p>
+        <span class="cta-eyebrow">{{ 'WE WOULD LOVE TO HEAR FROM YOU' | t }}</span>
+        <h2>{{ 'Get in Touch' | t }}</h2>
+        <p>{{ 'We are here to assist you with partnerships, assignments and other enquiries.' | t }}</p>
       </div>
 
       <a routerLink="/about/contact-us" class="cta-button">
-        Contact Us <span>→</span>
+        {{ 'Contact Us' | t }} <span>→</span>
       </a>
     </div>
   </section>
@@ -22,48 +22,48 @@
 
       <!-- Quick Links -->
       <div class="footer-column">
-        <h3><span class="heading-icon">↗</span> Quick Links</h3>
+        <h3><span class="heading-icon">↗</span> {{ 'Quick Links' | t }}</h3>
 
         <ul>
-          <li><a href="#tenders">Tenders</a></li>
-          <li><a href="#empanelment">Empanelment</a></li>
-          <li><a href="#csr">CSR</a></li>
-          <li><a href="#csr-book">CSR Book</a></li>
-          <li><a href="#whistle-blower">Whistle Blower Policy</a></li>
-          <li><a href="#privacy">Privacy Policy</a></li>
-          <li><a href="#rti">Right to Information</a></li>
-          <li><a href="#disclaimer">Disclaimer</a></li>
-          <li><a href="#sitemap">Sitemap</a></li>
+          <li><a href="#tenders">{{ 'Tenders' | t }}</a></li>
+          <li><a href="#empanelment">{{ 'Empanelment' | t }}</a></li>
+          <li><a href="#csr">{{ 'CSR' | t }}</a></li>
+          <li><a href="#csr-book">{{ 'CSR Book' | t }}</a></li>
+          <li><a href="#whistle-blower">{{ 'Whistle Blower Policy' | t }}</a></li>
+          <li><a href="#privacy">{{ 'Privacy Policy' | t }}</a></li>
+          <li><a href="#rti">{{ 'Right to Information' | t }}</a></li>
+          <li><a href="#disclaimer">{{ 'Disclaimer' | t }}</a></li>
+          <li><a href="#sitemap">{{ 'Sitemap' | t }}</a></li>
         </ul>
       </div>
 
       <!-- Important Links -->
       <div class="footer-column">
-        <h3><span class="heading-icon">↗</span> Important Links</h3>
+        <h3><span class="heading-icon">↗</span> {{ 'Important Links' | t }}</h3>
 
         <ul>
-          <li><a href="https://www.nabard.org/" target="_blank" rel="noopener">NABARD ↗</a></li>
-          <li><a href="https://www.nabkisan.org/" target="_blank" rel="noopener">NABKISAN ↗</a></li>
-          <li><a href="https://www.nabard.org/" target="_blank" rel="noopener">NABARD Group ↗</a></li>
+          <li><a href="https://www.nabard.org/" target="_blank" rel="noopener">{{ 'NABARD ↗' | t }}</a></li>
+          <li><a href="https://www.nabkisan.org/" target="_blank" rel="noopener">{{ 'NABKISAN ↗' | t }}</a></li>
+          <li><a href="https://www.nabard.org/" target="_blank" rel="noopener">{{ 'NABARD Group ↗' | t }}</a></li>
         </ul>
 
         <div class="footer-social">
-          <span>Connect with us</span>
+          <span>{{ 'Connect with us' | t }}</span>
           <a href="https://www.linkedin.com/company/nabcons/" target="_blank" rel="noopener"
-             aria-label="NABCONS on LinkedIn">in</a>
+             [attr.aria-label]="'NABCONS on LinkedIn' | t">{{ 'in' | t }}</a>
         </div>
       </div>
 
       <!-- Contact -->
       <div class="footer-column contact-column">
-        <h3><span class="heading-icon">✉</span> Contact</h3>
+        <h3><span class="heading-icon">✉</span> {{ 'Contact' | t }}</h3>
 
         <div class="contact-item">
           <span class="contact-icon">⌖</span>
           <p>
-            24 Rajendra Place, 7th Floor,<br>
-            NABARD Building,<br>
-            New Delhi - 110008
+            {{ '24 Rajendra Place, 7th Floor,' | t }}<br>
+            {{ 'NABARD Building,' | t }}<br>
+            {{ 'New Delhi - 110008' | t }}
           </p>
         </div>
 
@@ -86,24 +86,24 @@
 
       <!-- Map -->
       <div class="footer-map-column">
-        <h3>Find Us</h3>
+        <h3>{{ 'Find Us' | t }}</h3>
 
         <a
           class="map-card"
           href="https://www.google.com/maps/search/?api=1&query=NABARD+Towers+Rajendra+Place+New+Delhi"
           target="_blank"
           rel="noopener"
-          aria-label="Find NABARD Towers on Google Maps">
+          [attr.aria-label]="'Find NABARD Towers on Google Maps' | t">
 
           <div class="map-placeholder">
             <span class="map-pin">📍</span>
-            <strong>NABARD Towers</strong>
-            <small>Rajendra Place, New Delhi</small>
-            <span class="map-open">Open in Maps ↗</span>
+            <strong>{{ 'NABARD Towers' | t }}</strong>
+            <small>{{ 'Rajendra Place, New Delhi' | t }}</small>
+            <span class="map-open">{{ 'Open in Maps ↗' | t }}</span>
           </div>
         </a>
 
-        <p class="map-caption">Visit our corporate office in New Delhi.</p>
+        <p class="map-caption">{{ 'Visit our corporate office in New Delhi.' | t }}</p>
       </div>
 
     </div>
@@ -125,8 +125,8 @@
   <!-- Bottom Bar -->
   <div class="footer-bottom">
     <div class="bottom-inner">
-      <p>© 2026 NABCONS. All rights reserved.</p>
-      <p class="website-version">Website Version: <strong>1.0.0</strong></p>
+      <p>{{ '© 2026 NABCONS. All rights reserved.' | t }}</p>
+      <p class="website-version">{{ 'Website Version:' | t }} <strong>1.0.0</strong></p>
     </div>
   </div>
 

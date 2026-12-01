@@ -1,0 +1,51 @@
+<div class="captcha">
+  <label [for]="inputId">{{ 'Security Code *' | t }}</label>
+
+  <div class="captcha-row">
+    <div class="captcha-image" aria-live="polite">
+      <img
+        *ngIf="image() && !loading()"
+        [src]="image()"
+        width="190"
+        height="64"
+        [alt]="'Security code image. If it is hard to read, use the refresh button for a new one.' | t">
+
+      <span *ngIf="loading()" class="captcha-status">{{ 'Loading…' | t }}</span>
+
+      <span *ngIf="loadError() && !loading()" class="captcha-status captcha-error">
+        {{ 'Could not load the security code.' | t }}
+      </span>
+    </div>
+
+    <button
+      type="button"
+      class="captcha-refresh"
+      (click)="refresh()"
+      [disabled]="loading()"
+      [attr.aria-label]="'Get a new security code' | t"
+      [title]="'Get a new code' | t">
+      ↻
+    </button>
+
+    <input
+      [id]="inputId"
+      name="captchaAnswer"
+      type="text"
+      class="form-control captcha-input"
+      [placeholder]="'Type the 5 characters' | t"
+      [ngModel]="answer()"
+      (ngModelChange)="onAnswerInput($event)"
+      required
+      minlength="5"
+      maxlength="5"
+      pattern="[A-Z0-9]{5}"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      #captchaModel="ngModel">
+  </div>
+
+  <small *ngIf="captchaModel.invalid && captchaModel.touched">
+    {{ 'Please enter the 5 characters shown in the image.' | t }}
+  </small>
+</div>

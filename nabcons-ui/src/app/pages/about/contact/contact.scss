@@ -112,6 +112,24 @@ textarea.form-control {
   min-height: 110px;
 }
 
+.form-control.ng-invalid.ng-touched {
+  border-color: #d97b7b;
+}
+
+.form-control.ng-invalid.ng-touched:focus {
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
+}
+
+/* Honeypot: kept off-screen (not display:none, which some bots skip) */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .form-group small {
   display: block;
   margin-top: 5px;
@@ -231,6 +249,194 @@ textarea.form-control {
   text-decoration: underline;
 }
 
+
+/* =====================================
+   Tabs: Contact Us / Partner with us
+   ===================================== */
+.contact-tabs {
+  display: flex;
+  gap: 6px;
+  margin: -35px -35px 30px;
+  padding: 0 35px;
+  border-bottom: 1px solid #e3e9e4;
+  background: #f7faf8;
+  border-radius: 8px 8px 0 0;
+}
+
+.contact-tab {
+  position: relative;
+  padding: 18px 22px 16px;
+  border: none;
+  background: transparent;
+  color: #5b6b62;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.contact-tab::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.contact-tab:hover {
+  color: #174d35;
+}
+
+.contact-tab.active {
+  color: #174d35;
+}
+
+.contact-tab.active::after {
+  background: #17643e;
+}
+
+.contact-tab:focus-visible {
+  outline: 2px solid #24764c;
+  outline-offset: -4px;
+  border-radius: 4px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.contact-form-section .tab-panel h2:has(+ .tab-intro) {
+  margin-bottom: 10px;
+}
+
+.tab-intro {
+  margin: 0 0 26px;
+  color: #5b6b62;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gstn-input {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gstn-input::placeholder {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* =====================================
+   Company profile upload
+   ===================================== */
+.file-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 74px;
+  padding: 14px 16px;
+  border: 1.5px dashed #b8c9bd;
+  border-radius: 6px;
+  background: #f9fbfa;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.file-drop:hover,
+.file-drop:focus-within {
+  border-color: #24764c;
+  background: #f1f7f3;
+}
+
+.file-drop.has-file {
+  border-style: solid;
+  border-color: #b9dfc5;
+  background: #eef7f1;
+}
+
+.file-drop.invalid {
+  border-color: #e0a3a3;
+  background: #fff7f7;
+}
+
+/* Invisible input covers the drop zone so click and drag-and-drop both work */
+.file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-drop.has-file .file-input {
+  pointer-events: none;
+}
+
+.file-drop-content,
+.file-selected {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-size: 14px;
+  color: #445249;
+}
+
+.file-drop-text strong {
+  color: #17643e;
+}
+
+.file-icon {
+  font-size: 22px;
+  line-height: 1;
+  color: #17643e;
+}
+
+.file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: #174d35;
+}
+
+.file-size {
+  color: #6b7a71;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.file-remove {
+  position: relative;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #6b7a71;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.file-remove:hover {
+  color: #b42318;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6b7a71;
+}
+
 @media (max-width: 900px) {
   .contact-container {
     grid-template-columns: 1fr;
@@ -253,6 +459,17 @@ textarea.form-control {
   .contact-form-section,
   .contact-info-section {
     padding: 22px 17px;
+  }
+
+  .contact-tabs {
+    margin: -22px -17px 24px;
+    padding: 0 8px;
+  }
+
+  .contact-tab {
+    flex: 1;
+    padding: 15px 8px 13px;
+    font-size: 14px;
   }
 
   .form-grid {

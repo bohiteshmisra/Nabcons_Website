@@ -15,10 +15,12 @@ import {
 
 import { environment } from '../../../../environments/environment';
 
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { LanguageService } from '../../../core/i18n/language.service';
 @Component({
   selector: 'app-international-publication',
   standalone: true,
-  imports: [CommonModule],
+  imports: [TranslatePipe, CommonModule],
   templateUrl: './international-publication.html',
   styleUrl: './international-publication.scss'
 })
@@ -28,6 +30,7 @@ export class InternationalPublication implements OnInit {
     inject(InternationalPublicationService);
 
   private cdr = inject(ChangeDetectorRef);
+  private readonly languageService = inject(LanguageService);
 
   publications: PublicationRecord[] = [];
 
@@ -97,7 +100,9 @@ export class InternationalPublication implements OnInit {
       return '';
     }
 
-    return new Date(date).toLocaleDateString('en-IN', {
+    const locale = this.languageService.language() === 'hi' ? 'hi-IN' : 'en-IN';
+
+    return new Date(date).toLocaleDateString(locale, {
       day: '2-digit',
       month: 'long',
       year: 'numeric'

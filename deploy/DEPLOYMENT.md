@@ -80,6 +80,7 @@ C:\NABCONS\
   app\                              website + API (replaced on update)
   app\appsettings.Production.json   server settings (kept on update)
   Data\uploads\media\               CMS images, annual reports, publications
+  Data\partner-profiles\            partner company profiles (private)
 ```
 
 Back up `Data\`, `appsettings.Production.json` and the MongoDB database.

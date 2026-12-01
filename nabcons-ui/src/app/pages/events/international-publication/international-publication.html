@@ -6,11 +6,10 @@
     <div class="banner-overlay"></div>
 
     <div class="banner-content">
-      <span class="banner-label">NABCONS</span>
-      <h1>International Publications</h1>
+      <span class="banner-label">{{ 'NABCONS' | t }}</span>
+      <h1>{{ 'International Publications' | t }}</h1>
       <p>
-        Research, knowledge and publications contributing to
-        agricultural development and global cooperation.
+        {{ 'Research, knowledge and publications contributing to agricultural development and global cooperation.' | t }}
       </p>
     </div>
   </section>
@@ -19,25 +18,24 @@
   <section class="publication-container">
 
     <div class="section-heading">
-      <span class="section-label">Knowledge & Research</span>
-      <h2>Our International Publications</h2>
+      <span class="section-label">{{ 'Knowledge & Research' | t }}</span>
+      <h2>{{ 'Our International Publications' | t }}</h2>
       <p>
-        Explore our published research, reports and knowledge
-        resources.
+        {{ 'Explore our published research, reports and knowledge resources.' | t }}
       </p>
     </div>
 
     <!-- Loading -->
     <div class="loading-message" *ngIf="loading">
       <div class="loader"></div>
-      <p>Loading publications...</p>
+      <p>{{ 'Loading publications...' | t }}</p>
     </div>
 
     <!-- Error -->
     <div class="error-message" *ngIf="!loading && errorMessage">
-      {{ errorMessage }}
+      {{ errorMessage | t }}
       <button type="button" (click)="loadPublications()">
-        Retry
+        {{ 'Retry' | t }}
       </button>
     </div>
 
@@ -46,10 +44,9 @@
       class="empty-message"
       *ngIf="!loading && !errorMessage && publications.length === 0"
     >
-      <h3>No publications available</h3>
+      <h3>{{ 'No publications available' | t }}</h3>
       <p>
-        International publications will appear here once they
-        are published through the CMS.
+        {{ 'International publications will appear here once they are published through the CMS.' | t }}
       </p>
     </div>
 
@@ -65,7 +62,7 @@
       >
 
         <div class="publication-icon">
-          <span>PDF</span>
+          <span>{{ 'PDF' | t }}</span>
         </div>
 
         <div class="publication-details">
@@ -97,7 +94,7 @@
               rel="noopener noreferrer"
               *ngIf="publication.pdfUrl"
             >
-              View Publication
+              {{ 'View Publication' | t }}
             </a>
 
             <a
@@ -106,7 +103,7 @@
               [attr.download]="publication.pdfFileName || null"
               *ngIf="publication.pdfUrl"
             >
-              Download PDF
+              {{ 'Download PDF' | t }}
             </a>
           </div>
 

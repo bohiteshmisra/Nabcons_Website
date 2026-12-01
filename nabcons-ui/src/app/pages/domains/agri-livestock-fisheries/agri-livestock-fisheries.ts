@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 @Component({
   selector: 'app-agri-livestock-fisheries',
   standalone: true,
-  imports: [RouterModule],
+  imports: [TranslatePipe, RouterModule],
   templateUrl: './agri-livestock-fisheries.html',
   styleUrl: './agri-livestock-fisheries.scss'
 })

@@ -5,7 +5,7 @@
 .DESCRIPTION
     Stops and deletes the service. By default the files are left in place.
     -RemoveApp deletes the app\ folder (including server settings).
-    -RemoveData also deletes Data\ (uploaded media, reports and publications) - use with care.
+    -RemoveData also deletes Data\ (uploaded media and partner profiles) - use with care.
 
 .EXAMPLE
     .\uninstall-service.ps1

@@ -24,3 +24,6 @@ NABCONS.Api/wwwroot/*
 # OS files
 Thumbs.db
 .DS_Store
+
+# Partner company profiles are private submissions - never commit them
+Data/partner-profiles/

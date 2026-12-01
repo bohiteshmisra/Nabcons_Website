@@ -10,7 +10,8 @@
     Folder layout created under -InstallRoot (default C:\NABCONS):
         app\                       website + API (replaced on every update)
         app\appsettings.Production.json   server settings (created once, kept)
-        Data\uploads\media\        CMS images, reports and publications (kept)
+        Data\uploads\media\        CMS images and documents (kept)
+        Data\partner-profiles\     partner company profiles, private (kept)
 
     The package is self-contained: the .NET runtime is included, so nothing
     else needs installing on the server except MongoDB.
@@ -71,6 +72,7 @@ if (-not (Test-Path (Join-Path $sourceApp $exeName))) {
 $appDir      = Join-Path $InstallRoot "app"
 $dataDir     = Join-Path $InstallRoot "Data"
 $mediaDir    = Join-Path $dataDir "uploads\media"
+$profilesDir = Join-Path $dataDir "partner-profiles"
 $configFile  = Join-Path $appDir "appsettings.Production.json"
 $exePath     = Join-Path $appDir $exeName
 $serviceUser = "NT SERVICE\$ServiceName"
@@ -98,7 +100,7 @@ if ($existing) {
 # Copy files
 # ---------------------------------------------------------------------------
 Write-Step "Copying application files"
-New-Item -ItemType Directory -Force -Path $appDir, $mediaDir | Out-Null
+New-Item -ItemType Directory -Force -Path $appDir, $mediaDir, $profilesDir | Out-Null
 
 # /MIR keeps app\ identical to the package; the server config is excluded,
 # so it is neither overwritten nor deleted.
@@ -108,7 +110,7 @@ Write-Ok "Application copied to $appDir"
 
 if (Test-Path $sourceData) {
     # Seed media shipped with the package; never overwrite files already on the server.
-    & robocopy $sourceData $dataDir /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP /R:3 /W:2 | Out-Null
+    & robocopy $sourceData $dataDir /E /XC /XN /XO /XD "partner-profiles" /NFL /NDL /NJH /NJS /NP /R:3 /W:2 | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "Copying media files failed (robocopy exit code $LASTEXITCODE)." }
     Write-Ok "Media files present in $mediaDir"
 }
@@ -155,6 +157,7 @@ if ($MongoDatabaseName)     { Set-JsonValue $config "MongoDbSettings" "DatabaseN
 
 # Data folders live outside app\ so updates never touch them.
 Set-JsonValue $config "MediaSettings" "UploadPath" $mediaDir
+Set-JsonValue $config "PartnerSettings" "UploadPath" $profilesDir
 
 if ($SetupKey) {
     Set-JsonValue $config "Setup" "Key" $SetupKey
