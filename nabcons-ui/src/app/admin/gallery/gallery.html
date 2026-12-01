@@ -1,0 +1,310 @@
+
+<div class="gallery-admin">
+
+  <div class="page-header">
+    <div>
+      <h1>Image Gallery</h1>
+      <p>Manage gallery sections, upload photographs and control website publishing.</p>
+    </div>
+
+    <button class="btn btn-primary" (click)="openCreateForm()">
+      <span>＋</span> Add Gallery Section
+    </button>
+  </div>
+
+  <!-- Notifications -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+    <button type="button" (click)="clearMessages()">×</button>
+  </div>
+
+  <div class="alert alert-error" *ngIf="errorMessage">
+    {{ errorMessage }}
+    <button type="button" (click)="clearMessages()">×</button>
+  </div>
+
+  <!-- Create / Edit Section Form -->
+  <div class="form-card" *ngIf="showSectionForm">
+    <div class="card-heading">
+      <div>
+        <h2>{{ editingSectionId ? 'Edit Gallery Section' : 'Create Gallery Section' }}</h2>
+        <p>Enter the section information below.</p>
+      </div>
+      <button class="close-btn" type="button" (click)="closeSectionForm()">×</button>
+    </div>
+
+    <form (ngSubmit)="saveSection()" #sectionFormRef="ngForm">
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="sectionTitle">Section Title <span>*</span></label>
+          <input
+            id="sectionTitle"
+            type="text"
+            name="title"
+            [(ngModel)]="sectionForm.title"
+            placeholder="e.g. Infrastructure Development"
+            required
+            maxlength="150">
+        </div>
+
+        <div class="form-group">
+          <label for="displayOrder">Display Order</label>
+          <input
+            id="displayOrder"
+            type="number"
+            name="displayOrder"
+            [(ngModel)]="sectionForm.displayOrder"
+            min="1"
+            required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="sectionDescription">Description</label>
+          <textarea
+            id="sectionDescription"
+            name="description"
+            [(ngModel)]="sectionForm.description"
+            rows="3"
+            placeholder="Enter a short description (optional)">
+          </textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-light" (click)="closeSectionForm()">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="saving || !sectionFormRef.valid">
+          {{ saving ? 'Saving...' : (editingSectionId ? 'Update Section' : 'Create Section') }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Main Content -->
+  <div class="gallery-layout">
+
+    <!-- Section List -->
+    <div class="sections-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Gallery Sections</h2>
+          <span>{{ sections.length }} sections</span>
+        </div>
+      </div>
+
+      <div class="loading-state" *ngIf="loading && sections.length === 0">
+        Loading gallery sections...
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && sections.length === 0">
+        <div class="empty-icon">▧</div>
+        <h3>No gallery sections</h3>
+        <p>Create your first section to start adding images.</p>
+        <button class="btn btn-primary" (click)="openCreateForm()">
+          Create Section
+        </button>
+      </div>
+
+      <div class="section-list" *ngIf="sections.length > 0">
+
+        <div
+          class="section-item"
+          *ngFor="let section of sections"
+          [class.active]="selectedSection?.id === section.id">
+
+          <button class="section-select" type="button" (click)="selectSection(section)">
+            <span class="section-order">{{ section.displayOrder }}</span>
+
+            <span class="section-info">
+              <strong>{{ section.title }}</strong>
+              <small>{{ section.slug }}</small>
+              <span
+                class="status"
+                [class.published]="section.isPublished"
+                [class.draft]="!section.isPublished">
+                {{ section.isPublished ? 'Published' : 'Unpublished' }}
+              </span>
+            </span>
+          </button>
+
+          <div class="section-actions">
+            <button
+              type="button"
+              class="icon-btn"
+              title="Edit section"
+              (click)="openEditForm(section)">
+              ✎
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn"
+              [title]="section.isPublished ? 'Unpublish' : 'Publish'"
+              (click)="togglePublish(section)">
+              {{ section.isPublished ? '◉' : '○' }}
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn danger"
+              title="Delete section"
+              (click)="deleteSection(section)">
+              🗑
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Management -->
+    <div class="images-panel">
+
+      <ng-container *ngIf="selectedSection; else noSectionSelected">
+
+        <div class="panel-heading image-heading">
+          <div>
+            <h2>{{ selectedSection.title }}</h2>
+            <span>Manage images in this section</span>
+          </div>
+
+          <span class="image-count">{{ images.length }} images</span>
+        </div>
+
+        <!-- Upload Images -->
+        <div class="upload-card">
+          <h3>Upload Images</h3>
+          <p>Select multiple JPG, PNG or WebP images. Maximum 5 MB per image.</p>
+
+          <input
+            #fileInput
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp"
+            multiple
+            (change)="onFilesSelected($event)">
+
+          <div class="selected-files" *ngIf="selectedFiles.length > 0">
+            <strong>{{ selectedFiles.length }} file(s) selected</strong>
+            <span *ngFor="let file of selectedFiles">{{ file.name }}</span>
+          </div>
+
+          <div class="upload-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="uploadImages()"
+              [disabled]="uploading || selectedFiles.length === 0">
+              {{ uploading ? 'Uploading...' : 'Upload Images' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Images Grid -->
+        <div class="images-grid">
+
+          <div class="empty-state" *ngIf="!loading && images.length === 0">
+            <div class="empty-icon">▧</div>
+            <h3>No images uploaded</h3>
+            <p>Upload photographs to display them in this gallery section.</p>
+          </div>
+
+          <div class="image-card" *ngFor="let image of images">
+
+            <div class="image-preview">
+              <img
+                [src]="getImageUrl(image.imageUrl)"
+                [alt]="image.altText || image.caption || 'Gallery image'">
+
+              <span class="image-order">Order: {{ image.displayOrder }}</span>
+            </div>
+
+            <div class="image-details" *ngIf="editingImageId !== image.id">
+              <strong>{{ image.caption || 'No caption' }}</strong>
+              <p>{{ image.altText || 'No alt text' }}</p>
+
+              <div class="image-actions">
+                <button
+                  type="button"
+                  class="btn btn-small btn-light"
+                  (click)="editImage(image)">
+                  Edit Details
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-small btn-danger"
+                  (click)="deleteImage(image)">
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            <!-- Edit Image Details -->
+            <div class="image-edit-form" *ngIf="editingImageId === image.id">
+
+              <div class="form-group">
+                <label>Caption</label>
+                <input
+                  type="text"
+                  [(ngModel)]="imageForm.caption"
+                  placeholder="Image caption">
+              </div>
+
+              <div class="form-group">
+                <label>Alt Text</label>
+                <input
+                  type="text"
+                  [(ngModel)]="imageForm.altText"
+                  placeholder="Describe the image">
+              </div>
+
+              <div class="form-group">
+                <label>Display Order</label>
+                <input
+                  type="number"
+                  [(ngModel)]="imageForm.displayOrder"
+                  min="1">
+              </div>
+
+              <div class="image-actions">
+                <button
+                  type="button"
+                  class="btn btn-small btn-primary"
+                  (click)="saveImage(image)"
+                  [disabled]="saving">
+                  {{ saving ? 'Saving...' : 'Save' }}
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-small btn-light"
+                  (click)="cancelImageEdit()">
+                  Cancel
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </ng-container>
+
+      <ng-template #noSectionSelected>
+        <div class="select-section-placeholder">
+          <div class="placeholder-icon">▧</div>
+          <h2>Select a Gallery Section</h2>
+          <p>Select a section from the left panel to upload and manage its images.</p>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+
+</div>

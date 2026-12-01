@@ -1,0 +1,318 @@
+
+<!-- Contact Banner -->
+<section class="contact-banner">
+  <div class="contact-banner-content">
+    <h1>Contact Us</h1>
+    <p>
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      Contact Us
+    </p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+
+  <div class="contact-container">
+
+    <!-- Contact Form -->
+    <div class="contact-form-section">
+
+      <h2>Fill this form to connect with our experts</h2>
+
+      <div *ngIf="successMessage" class="alert success-alert">
+        {{ successMessage }}
+      </div>
+
+      <div *ngIf="errorMessage" class="alert error-alert">
+        {{ errorMessage }}
+      </div>
+
+      <form
+        #contactForm="ngForm"
+        (ngSubmit)="submitEnquiry(contactForm)"
+        novalidate>
+
+        <div class="form-grid">
+
+          <!-- Title -->
+          <div class="form-group">
+            <label for="title">Title *</label>
+            <select
+              id="title"
+              name="title"
+              class="form-control"
+              [(ngModel)]="formData.title"
+              required
+              #title="ngModel">
+
+              <option value="">Select Title</option>
+              <option value="Mr.">Mr.</option>
+              <option value="Mrs.">Mrs.</option>
+              <option value="Miss.">Miss.</option>
+              <option value="Dr.">Dr.</option>
+            </select>
+
+            <small *ngIf="title.invalid && title.touched">
+              Please select a title.
+            </small>
+          </div>
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Name *</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              class="form-control"
+              placeholder="Enter Name"
+              [(ngModel)]="formData.name"
+              required
+              maxlength="100"
+              #name="ngModel">
+
+            <small *ngIf="name.invalid && name.touched">
+              Please enter your name.
+            </small>
+          </div>
+
+          <!-- Company -->
+          <div class="form-group full-width">
+            <label for="companyName">Company Name</label>
+            <input
+              id="companyName"
+              name="companyName"
+              type="text"
+              class="form-control"
+              placeholder="Enter Company Name"
+              [(ngModel)]="formData.companyName"
+              maxlength="150">
+          </div>
+
+          <!-- Email -->
+          <div class="form-group full-width">
+            <label for="email">Email Address *</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="form-control"
+              placeholder="Enter Email Address"
+              [(ngModel)]="formData.email"
+              required
+              email
+              maxlength="254"
+              #email="ngModel">
+
+            <small *ngIf="email.invalid && email.touched">
+              Please enter a valid email address.
+            </small>
+          </div>
+
+          <!-- Address -->
+          <div class="form-group full-width">
+            <label for="address">Address</label>
+            <textarea
+              id="address"
+              name="address"
+              class="form-control"
+              rows="3"
+              placeholder="Enter Address"
+              [(ngModel)]="formData.address"
+              maxlength="500">
+            </textarea>
+          </div>
+
+          <!-- Country -->
+          <div class="form-group">
+            <label for="country">Country *</label>
+            <input
+              id="country"
+              name="country"
+              type="text"
+              class="form-control"
+              placeholder="Enter Country"
+              [(ngModel)]="formData.country"
+              required
+              maxlength="100"
+              #country="ngModel">
+
+            <small *ngIf="country.invalid && country.touched">
+              Please enter your country.
+            </small>
+          </div>
+
+          <!-- State -->
+          <div class="form-group">
+            <label for="state">State *</label>
+            <input
+              id="state"
+              name="state"
+              type="text"
+              class="form-control"
+              placeholder="Enter State"
+              [(ngModel)]="formData.state"
+              required
+              maxlength="100"
+              #state="ngModel">
+
+            <small *ngIf="state.invalid && state.touched">
+              Please enter your state.
+            </small>
+          </div>
+
+          <!-- ISD and STD -->
+          <div class="form-group phone-code-group">
+
+            <div>
+              <label for="isdCode">ISD Code</label>
+              <input
+                id="isdCode"
+                name="isdCode"
+                type="text"
+                class="form-control"
+                placeholder="ISD"
+                [(ngModel)]="formData.isdCode"
+                maxlength="5">
+            </div>
+
+            <div>
+              <label for="stdCode">STD Code</label>
+              <input
+                id="stdCode"
+                name="stdCode"
+                type="text"
+                class="form-control"
+                placeholder="STD"
+                [(ngModel)]="formData.stdCode"
+                maxlength="6">
+            </div>
+
+          </div>
+
+          <!-- Mobile -->
+          <div class="form-group">
+            <label for="mobileNumber">Mobile Number *</label>
+            <input
+              id="mobileNumber"
+              name="mobileNumber"
+              type="tel"
+              class="form-control"
+              placeholder="Enter Mobile Number"
+              [(ngModel)]="formData.mobileNumber"
+              required
+              pattern="[0-9]{7,15}"
+              maxlength="15"
+              #mobile="ngModel">
+
+            <small *ngIf="mobile.invalid && mobile.touched">
+              Enter a valid mobile number (7–15 digits).
+            </small>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group full-width">
+            <label for="message">Your Message *</label>
+            <textarea
+              id="message"
+              name="message"
+              class="form-control"
+              rows="5"
+              placeholder="Write Your Message"
+              [(ngModel)]="formData.message"
+              required
+              minlength="5"
+              maxlength="3000"
+              #message="ngModel">
+            </textarea>
+
+            <small *ngIf="message.invalid && message.touched">
+              Please enter a message of at least 5 characters.
+            </small>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="form-group full-width newsletter-option">
+            <label>
+              <input
+                type="checkbox"
+                name="subscribeNewsletter"
+                [(ngModel)]="formData.subscribeNewsletter">
+
+              I would like to register for NABCONS' periodical newsletter.
+            </label>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-group full-width">
+            <button
+              type="submit"
+              class="submit-button"
+              [disabled]="submitting">
+
+              {{ submitting ? 'Submitting...' : 'Submit Enquiry' }}
+
+            </button>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+
+    <!-- Corporate Office -->
+    <aside class="contact-info-section">
+
+      <h2>Corporate Office</h2>
+
+      <div class="contact-info-item">
+        <span class="contact-icon">⌖</span>
+        <div>
+          <h3>Find Us</h3>
+          <p>
+            24 Rajendra Place, 7th Floor,
+            NABARD Building, New Delhi - 110125
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-icon">☎</span>
+        <div>
+          <h3>Landline</h3>
+          <p>011-4153 9355 / 25745102 / 25745103</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-icon">✉</span>
+        <div>
+          <h3>Mail Us</h3>
+          <p>
+            <a href="mailto:nabcons@nabard.org">
+              nabcons@nabard.org
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-icon">⌖</span>
+        <div>
+          <h3>
+            <a
+              href="https://nabcons.com/zonaloffice"
+              target="_blank"
+              rel="noopener noreferrer">
+              View Other Offices →
+            </a>
+          </h3>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+</section>

@@ -1,0 +1,192 @@
+
+<header class="site-header">
+  <div class="top-bar">
+    <div class="container top-inner">
+      <span>NABCONS – NABARD Consultancy Services</span>
+      <span>Consultancy | Development | Innovation</span>
+    </div>
+  </div>
+
+  <div class="container nav-container">
+    <a class="brand" href="#">
+      <div class="brand-mark">N</div>
+      <div class="brand-text">
+        <strong>NABCONS</strong>
+        <small>NABARD Consultancy Services</small>
+      </div>
+    </a>
+
+    <nav class="main-nav">
+      <a *ngFor="let item of navigation"
+         href="#"
+         [class.active]="item === 'Home'">
+        {{ item }}
+      </a>
+    </nav>
+
+    <a class="contact-btn" href="#contact">Contact Us</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <span class="eyebrow">DEVELOPMENT THROUGH CONSULTANCY</span>
+
+      <h1>
+        Transforming Rural India<br>
+        <span>Through Knowledge & Innovation</span>
+      </h1>
+
+      <p>
+        Empowering agriculture, rural development and communities
+        through professional consultancy and sustainable solutions.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#about" class="primary-btn">Explore NABCONS</a>
+        <a href="#services" class="outline-btn">Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-section" id="about">
+    <div class="container intro-grid">
+      <div>
+        <span class="section-label">WHO WE ARE</span>
+        <h2>About NABCONS</h2>
+        <p>
+          NABARD Consultancy Services (NABCONS) provides consultancy
+          services in agriculture, rural development, infrastructure,
+          institutional development and allied sectors.
+        </p>
+        <p>
+          We work towards creating sustainable development opportunities
+          through professional expertise, research and innovation.
+        </p>
+        <a href="#" class="text-link">Discover More →</a>
+      </div>
+
+      <div class="intro-highlight">
+        <div class="highlight-icon">✦</div>
+        <h3>Building a Sustainable Rural Future</h3>
+        <p>
+          Knowledge-driven consultancy for inclusive growth and
+          sustainable development.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">WHAT WE DO</span>
+        <h2>Our Key Services</h2>
+        <p>Professional solutions for agriculture and rural development.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-icon">🌾</div>
+          <h3>Agriculture & Allied Sectors</h3>
+          <p>Consultancy for agricultural growth and allied activities.</p>
+          <a href="#">Learn More →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🏡</div>
+          <h3>Rural Development</h3>
+          <p>Planning and implementation of rural development initiatives.</p>
+          <a href="#">Learn More →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">💧</div>
+          <h3>Water & Natural Resources</h3>
+          <p>Sustainable natural resource and water management solutions.</p>
+          <a href="#">Learn More →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Research & Evaluation</h3>
+          <p>Research, monitoring and impact assessment services.</p>
+          <a href="#">Learn More →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-section" id="projects">
+    <div class="container project-inner">
+      <div>
+        <span class="section-label">OUR EXPERIENCE</span>
+        <h2>Creating Impact Across India</h2>
+        <p>
+          Supporting development through consultancy, research,
+          project management and institutional expertise.
+        </p>
+      </div>
+      <a href="#" class="primary-btn">Explore Projects →</a>
+    </div>
+  </section>
+
+  <section class="updates-section" id="news">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-label">LATEST UPDATES</span>
+        <h2>News & Announcements</h2>
+      </div>
+
+      <div class="updates-grid">
+        <article class="update-card">
+          <span>ANNOUNCEMENT</span>
+          <h3>Latest NABCONS Updates</h3>
+          <p>Stay informed about our latest initiatives and activities.</p>
+        </article>
+
+        <article class="update-card">
+          <span>TENDERS</span>
+          <h3>Current Opportunities</h3>
+          <p>Explore procurement notices and consultancy opportunities.</p>
+        </article>
+
+        <article class="update-card">
+          <span>CAREERS</span>
+          <h3>Join Our Team</h3>
+          <p>Discover professional opportunities at NABCONS.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="container footer-inner">
+    <div>
+      <h3>NABCONS</h3>
+      <p>NABARD Consultancy Services</p>
+      <p>Consultancy for a sustainable and prosperous rural India.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>New Delhi, India</p>
+      <p>Official NABCONS contact details to be added.</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © {{ currentYear }} NABCONS. All rights reserved.
+  </div>
+</footer>

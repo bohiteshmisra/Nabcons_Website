@@ -1,0 +1,885 @@
+
+:host {
+  display: block;
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+.site-header {
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  min-height: 105px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8eee9;
+  box-shadow: 0 4px 18px rgba(0, 55, 35, 0.07);
+}
+
+/* CONTAINER */
+.container.nav-container {
+  width: 100%;
+  max-width: none;
+  min-height: 105px;
+  margin: 0;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+/* LOGO */
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.brand-logo {
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* MAIN NAVIGATION */
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 105px;
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav-link-wrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 15px;
+  color: #26372f;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #087747;
+}
+
+/* ACTIVE UNDERLINE */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  bottom: 0;
+  width: 0;
+  height: 4px;
+  border-radius: 5px 5px 0 0;
+  background: #087747;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 60%;
+}
+
+/* DROPDOWN BUTTON */
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #345b43;
+  cursor: pointer;
+}
+
+.dropdown-arrow {
+  display: inline-block;
+  font-size: 19px;
+  transition: transform 0.25s ease;
+}
+
+.nav-item:hover .dropdown-arrow,
+.nav-item.dropdown-open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* DROPDOWN PANEL */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 340px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 13px;
+  background: #ffffff;
+  border: 1px solid #e6eee7;
+  border-top: 3px solid #4d8d27;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 15px 35px rgba(20, 60, 38, 0.16);
+  z-index: 2000;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0.22s ease;
+}
+
+/* DESKTOP HOVER AND FOCUS */
+@media (min-width: 981px) {
+  .nav-item:hover > .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 13px;
+  color: #6c8d35;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.dropdown-heading-line {
+  height: 1px;
+  flex: 1;
+  background: #e4ebdf;
+}
+
+/* DROPDOWN LINKS */
+.nav-dropdown a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 12px;
+  margin-bottom: 3px;
+  border-radius: 7px;
+  color: #344d3e;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+  white-space: normal;
+  transition: all 0.2s ease;
+}
+
+.nav-dropdown a:hover {
+  padding-left: 18px;
+  background: #f0f6ed;
+  color: #087747;
+}
+
+.dropdown-item-arrow {
+  flex-shrink: 0;
+  color: #8ca58f;
+  font-size: 22px;
+  transition: transform 0.2s ease;
+}
+
+.nav-dropdown a:hover .dropdown-item-arrow {
+  color: #087747;
+  transform: translateX(3px);
+}
+
+/* NESTED DROPDOWN */
+.dropdown-child {
+  position: relative;
+  width: 100%;
+}
+
+.dropdown-child-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.dropdown-child-wrapper > a {
+  flex: 1;
+  min-width: 0;
+}
+
+.sub-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #345b43;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sub-dropdown-toggle:hover,
+.dropdown-child.submenu-open > .dropdown-child-wrapper .sub-dropdown-toggle {
+  background: #f0f6ed;
+  color: #087747;
+}
+
+.nav-sub-dropdown {
+  display: none;
+  padding: 5px 8px 5px 18px;
+  margin: 3px 0 7px 12px;
+  border-left: 2px solid #609a36;
+  background: #f8faf7;
+  border-radius: 0 6px 6px 0;
+}
+
+.nav-sub-dropdown.sub-dropdown-visible {
+  display: block;
+}
+
+.nav-sub-dropdown a {
+  display: block;
+  padding: 10px 12px;
+  margin: 2px 0;
+  border-radius: 5px;
+  color: #405b48;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.nav-sub-dropdown a:hover {
+  padding-left: 17px;
+  background: #eaf3e7;
+  color: #087747;
+}
+
+/* DESKTOP NESTED MENU - CLICK STATE, NO HOVER DISAPPEARANCE */
+@media (min-width: 981px) {
+  /*
+   * The parent dropdown previously used overflow-y:auto, which clipped
+   * the nested panel. On desktop the Events menu is short, so allow overflow.
+   */
+  .nav-dropdown {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .dropdown-child {
+    position: relative;
+    overflow: visible;
+  }
+
+  .dropdown-child-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .dropdown-child-wrapper .sub-dropdown-toggle {
+    display: none;
+  }
+
+  .nav-sub-dropdown {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: calc(100% - 2px);
+    width: 245px;
+    max-width: 300px;
+    margin: 0;
+    padding: 9px;
+    background: #ffffff;
+    border: 1px solid #e6eee7;
+    border-left: 3px solid #609a36;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(20, 60, 38, 0.14);
+    z-index: 9999;
+  }
+
+  /* Show only when Angular sets submenu-open after the row is clicked. */
+  .dropdown-child.submenu-open > .nav-sub-dropdown,
+  .nav-sub-dropdown.sub-dropdown-visible {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-sub-dropdown a {
+    display: block;
+    width: 100%;
+    padding: 11px 13px;
+    margin: 2px 0;
+    border-radius: 5px;
+    color: #405b48;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-sub-dropdown a:hover {
+    padding-left: 17px;
+    background: #eaf3e7;
+    color: #087747;
+  }
+}
+
+/* MOBILE NESTED MENU */
+@media (max-width: 980px) {
+  .dropdown-child-wrapper .sub-dropdown-toggle {
+    display: flex;
+  }
+
+  .dropdown-child.submenu-open .sub-dropdown-toggle span {
+    transform: rotate(180deg);
+  }
+
+  .sub-dropdown-toggle span {
+    transition: transform 0.2s ease;
+  }
+
+  .nav-sub-dropdown {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .nav-sub-dropdown.sub-dropdown-visible {
+    display: block;
+  }
+}
+
+
+/* CUSTOM SCROLLBAR */
+.nav-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav-dropdown::-webkit-scrollbar-thumb {
+  background: #b6cbb5;
+  border-radius: 10px;
+}
+
+/* LANGUAGE AND LOGIN */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.language-select {
+  min-width: 135px;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dce7df;
+  border-radius: 8px;
+  background: #f7faf7;
+  color: #075c38;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.language-select:hover,
+.language-select:focus {
+  border-color: #087747;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(8, 119, 71, 0.08);
+}
+
+/* LOGIN */
+.login-btn {
+  min-width: 105px;
+  min-height: 48px;
+  padding: 0 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #087747;
+  border-radius: 8px;
+  background: #087747;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.login-btn:hover {
+  background: #055c36;
+  border-color: #055c36;
+  box-shadow: 0 6px 16px rgba(8, 119, 71, 0.2);
+  transform: translateY(-2px);
+}
+
+/* MOBILE ELEMENTS */
+.mobile-menu-toggle,
+.mobile-actions {
+  display: none;
+}
+
+/* MEDIUM DESKTOP */
+@media (max-width: 1250px) and (min-width: 981px) {
+  .container.nav-container {
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .brand-logo {
+    width: 260px;
+  }
+
+  .main-nav {
+    gap: 0;
+  }
+
+  .nav-link {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .language-select {
+    min-width: 105px;
+  }
+
+  .login-btn {
+    min-width: 85px;
+    padding: 0 14px;
+  }
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 980px) {
+
+  .site-header {
+    min-height: 85px;
+  }
+
+  .container.nav-container {
+    min-height: 85px;
+    padding: 12px 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 280px;
+  }
+
+  /* HAMBURGER */
+  .mobile-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 46px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid #dce9df;
+    border-radius: 8px;
+    background: #f5f9f5;
+    cursor: pointer;
+  }
+
+  .mobile-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 5px;
+    background: #087747;
+  }
+
+  /* COLLAPSIBLE NAV */
+  .main-nav {
+    display: none;
+    order: 4;
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e5ece5;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(20, 60, 38, 0.08);
+  }
+
+  .main-nav.mobile-open {
+    display: flex;
+  }
+
+  .nav-item {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .nav-link-wrapper {
+    width: 100%;
+    min-height: 50px;
+    justify-content: space-between;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+    flex: 1;
+    height: 50px;
+    padding: 0 13px;
+    font-size: 15px;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .dropdown-toggle {
+    width: 45px;
+    height: 45px;
+    border-radius: 7px;
+    background: #f0f6ed;
+  }
+
+  .nav-item.dropdown-open .dropdown-toggle {
+    background: #e4f0df;
+  }
+
+  /* MOBILE DROPDOWN */
+  .nav-dropdown {
+    display: none;
+    position: static;
+    width: 100%;
+    max-height: 350px;
+    margin: 4px 0 10px;
+    padding: 10px;
+    border: 1px solid #e5ecdf;
+    border-top: 2px solid #609a36;
+    border-radius: 8px;
+    box-shadow: none;
+    background: #f8faf7;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .nav-dropdown.dropdown-visible {
+    display: block;
+  }
+
+  .nav-dropdown a {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .nav-dropdown a:hover {
+    padding-left: 17px;
+  }
+
+  /* HIDE DESKTOP ACTIONS */
+  .nav-actions {
+    display: none;
+  }
+
+  /* MOBILE LANGUAGE AND LOGIN */
+  .mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 10px 5px;
+    border-top: 1px solid #e9eee8;
+    margin-top: 8px;
+  }
+
+  .mobile-actions .language-select {
+    flex: 1;
+  }
+
+  .mobile-actions .login-btn {
+    flex: 1;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+
+  .container.nav-container {
+    padding: 10px 13px;
+  }
+
+  .brand-logo {
+    width: 225px;
+  }
+
+  .mobile-menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .main-nav {
+    padding: 9px;
+  }
+
+  .mobile-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mobile-actions .language-select,
+  .mobile-actions .login-btn {
+    width: 100%;
+  }
+}
+
+/* ACCESSIBILITY */
+.nav-link:focus-visible,
+.dropdown-toggle:focus-visible,
+.nav-dropdown a:focus-visible,
+.login-btn:focus-visible,
+.mobile-menu-toggle:focus-visible {
+  outline: 3px solid #d5ae43;
+  outline-offset: 3px;
+}
+/* FINAL FIX: Annual Report submenu */
+@media (min-width: 981px) {
+
+  .nav-item.dropdown-open {
+    position: relative;
+    z-index: 5000;
+  }
+
+  .nav-dropdown {
+    overflow: visible !important;
+    max-height: none !important;
+    z-index: 5001 !important;
+  }
+
+  .dropdown-child {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .nav-sub-dropdown {
+    position: absolute !important;
+    top: 0 !important;
+    left: calc(100% - 10px) !important;
+    min-width: 220px;
+    width: 245px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #e5ecdf;
+    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(20, 60, 38, 0.15);
+    z-index: 99999 !important;
+  }
+
+  .nav-sub-dropdown a {
+    display: block;
+    padding: 12px 14px;
+    color: #075c38;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-sub-dropdown a:hover {
+    background: #f0f6ed;
+  }
+}
+/* =====================================================
+   DESKTOP EVENTS SUBMENU - FINAL OVERRIDE
+   ===================================================== */
+
+@media (min-width: 981px) {
+
+  /* Keep the Events dropdown above the hero section */
+  .nav-item.dropdown-open {
+    position: relative !important;
+    z-index: 10000 !important;
+  }
+
+  /* Do not clip the submenu on the right side */
+  .nav-dropdown {
+    overflow: visible !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    max-height: none !important;
+    z-index: 10001 !important;
+  }
+
+  /* Position each dropdown row */
+  .dropdown-child {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .dropdown-child-wrapper {
+    position: relative !important;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Default: submenu remains hidden */
+  .nav-sub-dropdown {
+    display: none;
+    position: absolute !important;
+    top: 0 !important;
+    left: 100% !important;
+    /* Invisible bridge: prevents cursor leaving parent before reaching submenu */
+.nav-sub-dropdown::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -12px;
+  width: 12px;
+  height: 100%;
+  background: transparent;
+}
+
+    width: 245px !important;
+    min-width: 245px !important;
+    max-width: 300px !important;
+
+    margin: 0 !important;
+    padding: 8px !important;
+
+    background: #ffffff !important;
+    border: 1px solid #e5ecdf !important;
+    border-left: 3px solid #609a36 !important;
+    border-radius: 8px !important;
+
+    box-shadow: 0 12px 30px rgba(20, 60, 38, 0.18) !important;
+
+    z-index: 999999 !important;
+  }
+
+  /* Angular click state: force submenu to be visible */
+  .nav-sub-dropdown.sub-dropdown-visible,
+  .dropdown-child.submenu-open > .nav-sub-dropdown,
+  .nav-sub-dropdown[style*="display: block"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+/* DESKTOP: Annual Report submenu expands inside Events dropdown */
+@media (min-width: 981px) {
+
+  .nav-item.dropdown-open {
+    position: relative;
+    z-index: 10000;
+  }
+
+  .nav-dropdown {
+    overflow: visible !important;
+    max-height: none !important;
+    z-index: 10001 !important;
+  }
+
+  .dropdown-child {
+    position: relative;
+    overflow: visible !important;
+  }
+
+  /* Hide years until Annual Report is clicked */
+  .nav-sub-dropdown {
+    display: none;
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 0 8px 0 !important;
+    padding: 6px 0 6px 22px !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid #609a36 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Show years when Annual Report is clicked */
+  .dropdown-child.submenu-open > .nav-sub-dropdown,
+  .nav-sub-dropdown.sub-dropdown-visible,
+  .nav-sub-dropdown[style*="display: block"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Year links */
+  .nav-sub-dropdown a {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px 14px !important;
+    margin: 2px 0 !important;
+    color: #075c38 !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+  }
+
+  .nav-sub-dropdown a:hover {
+    background: #f0f6ed !important;
+    color: #087747 !important;
+  }
+}
+}

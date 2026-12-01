@@ -1,0 +1,192 @@
+
+<div class="content-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Content Management</h1>
+      <p>Manage website pages, projects, news, tenders and careers.</p>
+    </div>
+
+    <button
+      class="create-button"
+      routerLink="/admin/content/create">
+      + Create New Content
+    </button>
+  </div>
+
+  <div class="content-panel">
+
+    <div class="panel-header">
+      <div>
+        <h2>Website Content</h2>
+        <p>View and manage all your website content.</p>
+      </div>
+
+      <span class="total-count">
+        {{ filteredContents.length }} Records
+      </span>
+    </div>
+
+    <section class="publish-queue" *ngIf="isSuperAdmin">
+      <div class="publish-queue-header">
+        <h3>Approved Content — Awaiting Publication</h3>
+        <button type="button" (click)="loadPendingPublish()" [disabled]="isLoadingPublishQueue">
+          {{ isLoadingPublishQueue ? 'Refreshing...' : 'Refresh Queue' }}
+        </button>
+      </div>
+
+      <p class="loading-message" *ngIf="isLoadingPublishQueue">
+        Loading approved content...
+      </p>
+      <p class="error-message" *ngIf="publishQueueError">
+        {{ publishQueueError }}
+      </p>
+
+      <table *ngIf="!isLoadingPublishQueue && !publishQueueError && pendingPublishItems.length">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Approved Version</th>
+            <th>Reviewed By</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of pendingPublishItems">
+            <td>{{ item.title }}</td>
+            <td>{{ item.contentType }}</td>
+            <td>{{ item.version }}</td>
+            <td>{{ item.reviewedByName || '—' }}</td>
+            <td>
+              <button
+                type="button"
+                class="btn-publish"
+                [disabled]="publishingContentId === item.contentId"
+                (click)="publishContent(item)">
+                {{ publishingContentId === item.contentId ? 'Publishing...' : 'Publish' }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="!isLoadingPublishQueue && !publishQueueError && pendingPublishItems.length === 0">
+        No approved content is waiting for publication.
+      </p>
+    </section>
+
+    <div class="filter-tabs">
+      <button
+        *ngFor="let type of contentTypes"
+        [class.active]="selectedType === type"
+        (click)="selectType(type)">
+        {{ type }}
+      </button>
+    </div>
+
+    <p class="loading-message" *ngIf="isLoading">
+      Loading content records...
+    </p>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <div class="table-wrapper" *ngIf="!isLoading && !errorMessage">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Content Type</th>
+            <th>State</th>
+            <th>Status</th>
+            <th>Last Updated</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of filteredContents">
+
+            <td class="title-cell">{{ item.title }}</td>
+
+            <td>{{ item.contentType }}</td>
+
+            <td>{{ item.state || '—' }}</td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="'status-' + item.status.toLowerCase()">
+                {{ item.status }}
+              </span>
+            </td>
+
+            <td>
+              {{ item.updatedAt
+                ? (item.updatedAt | date:'dd MMM yyyy')
+                : (item.createdAt | date:'dd MMM yyyy') }}
+            </td>
+
+            <td class="action-cell">
+
+              <button
+                class="btn-edit"
+                [routerLink]="['/admin/content/edit', item.id]">
+                Edit
+              </button>
+
+              <button
+                class="btn-delete"
+                (click)="deleteContent(item)">
+                Delete
+              </button>
+
+
+              <button
+                *ngIf="item.status === 'Draft'"
+                class="btn-submit-approval"
+                [disabled]="submittingContentId === item.id"
+                (click)="submitForApproval(item)">
+
+                {{ submittingContentId === item.id
+                  ? 'Submitting...'
+                  : 'Submit for Approval' }}
+
+              </button>
+
+              <span *ngIf="item.status === 'PendingApproval'">
+                Awaiting Publisher
+              </span>
+
+              <span *ngIf="item.status === 'Published'">
+                Published
+              </span>
+
+              <span *ngIf="item.status === 'Rejected'">
+                Rejected
+              </span>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredContents.length === 0">
+            <td colspan="6" class="empty-state">
+              <div class="empty-icon">▤</div>
+              <strong>No content found</strong>
+              <p>Create your first website content to get started.</p>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

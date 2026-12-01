@@ -1,0 +1,120 @@
+
+<section class="international-publications-page">
+
+  <!-- Banner -->
+  <section class="publication-banner">
+    <div class="banner-overlay"></div>
+
+    <div class="banner-content">
+      <span class="banner-label">NABCONS</span>
+      <h1>International Publications</h1>
+      <p>
+        Research, knowledge and publications contributing to
+        agricultural development and global cooperation.
+      </p>
+    </div>
+  </section>
+
+  <!-- Publication Content -->
+  <section class="publication-container">
+
+    <div class="section-heading">
+      <span class="section-label">Knowledge & Research</span>
+      <h2>Our International Publications</h2>
+      <p>
+        Explore our published research, reports and knowledge
+        resources.
+      </p>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-message" *ngIf="loading">
+      <div class="loader"></div>
+      <p>Loading publications...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-message" *ngIf="!loading && errorMessage">
+      {{ errorMessage }}
+      <button type="button" (click)="loadPublications()">
+        Retry
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div
+      class="empty-message"
+      *ngIf="!loading && !errorMessage && publications.length === 0"
+    >
+      <h3>No publications available</h3>
+      <p>
+        International publications will appear here once they
+        are published through the CMS.
+      </p>
+    </div>
+
+    <!-- Publication Cards -->
+    <div
+      class="publication-grid"
+      *ngIf="!loading && !errorMessage && publications.length > 0"
+    >
+
+      <article
+        class="publication-card"
+        *ngFor="let publication of publications"
+      >
+
+        <div class="publication-icon">
+          <span>PDF</span>
+        </div>
+
+        <div class="publication-details">
+
+          <div class="publication-meta">
+            <span *ngIf="publication.publicationDate">
+              {{ formatPublicationDate(publication.publicationDate) }}
+            </span>
+
+            <span *ngIf="publication.publisher">
+              {{ publication.publisher }}
+            </span>
+          </div>
+
+          <h3>{{ publication.title }}</h3>
+
+          <p
+            class="publication-description"
+            *ngIf="publication.description"
+          >
+            {{ publication.description }}
+          </p>
+
+          <div class="publication-actions">
+            <a
+              class="publication-button"
+              [href]="getPdfUrl(publication.pdfUrl)"
+              target="_blank"
+              rel="noopener noreferrer"
+              *ngIf="publication.pdfUrl"
+            >
+              View Publication
+            </a>
+
+            <a
+              class="download-link"
+              [href]="getPdfUrl(publication.pdfUrl)"
+              [attr.download]="publication.pdfFileName || null"
+              *ngIf="publication.pdfUrl"
+            >
+              Download PDF
+            </a>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+</section>

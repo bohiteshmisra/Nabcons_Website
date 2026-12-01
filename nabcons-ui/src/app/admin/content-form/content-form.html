@@ -1,0 +1,238 @@
+<div class="form-page">
+
+  <header class="page-header">
+    <div>
+      <h1>{{ isEditMode ? 'Edit Content' : 'Create New Content' }}</h1>
+      <p>Create or update website content and submit it for Publisher approval.</p>
+    </div>
+
+    <button type="button" class="btn-back" (click)="goBack()">
+      ← Back to Content
+    </button>
+  </header>
+
+  <section class="form-card">
+    <form #contentForm="ngForm" (ngSubmit)="onSubmit()">
+
+      <p class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </p>
+
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <div class="form-group">
+        <label for="contentType">Content Type *</label>
+        <select
+          id="contentType"
+          name="contentType"
+          [(ngModel)]="selectedType"
+          required>
+          <option *ngFor="let type of contentTypes" [value]="type">
+            {{ type }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="selectedType !== 'Testimonial'">
+        <label for="title">
+          {{ selectedType === 'Client' ? 'Client / Organisation Name *' : 'Title *' }}
+        </label>
+        <input
+          id="title"
+          type="text"
+          name="title"
+          [(ngModel)]="title"
+          maxlength="200"
+          placeholder="Enter title or organisation name"
+          required>
+      </div>
+
+      <div class="form-group" *ngIf="selectedType !== 'Testimonial'">
+        <label for="slug">Slug</label>
+        <input
+          id="slug"
+          type="text"
+          name="slug"
+          [(ngModel)]="slug"
+          placeholder="Generated automatically for new content">
+        <small>For new content, a slug is generated automatically when you submit.</small>
+      </div>
+
+      <div class="form-group" *ngIf="selectedType !== 'Client' && selectedType !== 'Testimonial'">
+        <label for="summary">Summary</label>
+        <textarea
+          id="summary"
+          name="summary"
+          [(ngModel)]="summary"
+          rows="3"
+          maxlength="1000"
+          placeholder="Enter a short summary">
+        </textarea>
+      </div>
+
+      <div class="form-group" *ngIf="selectedType !== 'Client'">
+        <label for="body">
+          {{ selectedType === 'Testimonial' ? 'Testimonial Text *' : 'Full Content *' }}
+        </label>
+        <textarea
+          id="body"
+          name="body"
+          [(ngModel)]="body"
+          rows="9"
+          placeholder="Enter the content here"
+          required>
+        </textarea>
+      </div>
+
+      <div class="form-group" *ngIf="selectedType === 'Client'">
+        <label for="websiteUrl">Client Website URL *</label>
+        <input
+          id="websiteUrl"
+          type="url"
+          name="websiteUrl"
+          [(ngModel)]="websiteUrl"
+          placeholder="https://www.example.com"
+          required>
+      </div>
+
+      <div class="form-group" *ngIf="selectedType === 'Project'">
+        <label for="state">State *</label>
+        <input
+          id="state"
+          type="text"
+          name="state"
+          [(ngModel)]="state"
+          placeholder="Enter project state"
+          required>
+      </div>
+
+<!-- Tenders & Circulars fields -->
+<div class="form-group"
+     *ngIf="selectedType === 'Tender' || selectedType === 'Circular'">
+
+  <label for="releaseDate">Release Date *</label>
+  <input
+    id="releaseDate"
+    type="date"
+    name="releaseDate"
+    [(ngModel)]="releaseDate"
+    required>
+</div>
+
+<div class="form-group"
+     *ngIf="selectedType === 'Tender' || selectedType === 'Circular'">
+
+  <label for="expiryDate">Last Date / Expiry Date *</label>
+  <input
+    id="expiryDate"
+    type="date"
+    name="expiryDate"
+    [(ngModel)]="expiryDate"
+    [min]="releaseDate"
+    required>
+</div>
+
+<div class="form-group"
+     *ngIf="selectedType === 'Tender' || selectedType === 'Circular'">
+
+  <label for="pdfFile">Upload PDF Document *</label>
+  <input
+    id="pdfFile"
+    type="file"
+    name="pdfFile"
+    accept=".pdf,application/pdf"
+    (change)="onPdfSelected($event)">
+
+  <small>PDF format only. Maximum file size: 10 MB.</small>
+
+  <p *ngIf="selectedPdfName">
+    Selected: {{ selectedPdfName }}
+  </p>
+
+  <p *ngIf="isUploadingPdf">
+    Uploading PDF...
+  </p>
+
+  <p class="error-message" *ngIf="pdfUploadError">
+    {{ pdfUploadError }}
+  </p>
+
+  <div *ngIf="documentUrl">
+    <a
+      [href]="getPdfUrl(documentUrl)"
+      target="_blank"
+      rel="noopener noreferrer">
+      View uploaded PDF
+    </a>
+  </div>
+</div>
+<!-- End Tenders & Circulars fields -->
+
+      <div class="form-group">
+        <label for="imageFile">
+          {{ selectedType === 'Client'
+            ? 'Client Logo'
+            : selectedType === 'Testimonial'
+              ? 'Testimonial Image *'
+              : 'Featured Image (Optional)' }}
+        </label>
+
+        <input
+          id="imageFile"
+          type="file"
+          name="imageFile"
+          accept=".jpg,.jpeg,.png,.webp"
+          (change)="onImageSelected($event)">
+
+        <small>Supported formats: JPG, PNG and WebP.</small>
+
+        <p *ngIf="selectedImageName">Selected: {{ selectedImageName }}</p>
+        <p *ngIf="isUploadingImage">Uploading image...</p>
+
+        <p class="error-message" *ngIf="imageUploadError">
+          {{ imageUploadError }}
+        </p>
+
+        <div class="image-preview" *ngIf="imagePreview">
+          <img [src]="imagePreview" alt="Content image preview">
+        </div>
+      </div>
+
+      <div class="form-group" *ngIf="selectedType === 'Client' || selectedType === 'Testimonial'">
+        <label for="displayOrder">Display Order</label>
+        <input
+          id="displayOrder"
+          type="number"
+          name="displayOrder"
+          [(ngModel)]="displayOrder"
+          min="0"
+          max="10000">
+      </div>
+
+      <div class="form-group" *ngIf="selectedType === 'Client' || selectedType === 'Testimonial'">
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            name="isActive"
+            [(ngModel)]="isActive">
+          Active
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="goBack()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="isSubmitting || isUploadingImage || isUploadingPdf || !contentForm.valid">
+          {{ isSubmitting ? 'Submitting...' : 'Submit for Approval' }}
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

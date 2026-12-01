@@ -1,0 +1,156 @@
+
+<!-- Page Banner -->
+<section class="domain-banner">
+  <div class="banner-content">
+    <h1>Third Party Monitoring and Infrastructure</h1>
+    <div class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <span>Third Party Monitoring and Infrastructure</span>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section class="domain-page">
+  <div class="domain-layout">
+
+    <!-- Left Sidebar -->
+    <aside class="domain-sidebar">
+      <h3>Our Domains</h3>
+
+      <nav class="domain-menu">
+        <a routerLink="/domains/agri-livestock-fisheries">
+          Agri, Livestock and Fisheries Solutions
+        </a>
+
+        <a routerLink="/domains/food-processing-storage">
+          Food Processing and Storage
+        </a>
+
+       <a
+  [routerLink]="['/domains/third-party-monitoring-infrastructure']"
+  routerLinkActive="active"
+  [routerLinkActiveOptions]="{ exact: true }">
+  Third Party Monitoring and Infrastructure
+      </a>
+
+        <a routerLink="/domains/banking-finance">
+          Banking &amp; Finance
+        </a>
+
+        <a routerLink="/domains/socio-economic-studies">
+          Socio-Economic Studies
+        </a>
+
+        <a routerLink="/domains/global-business-solutions">
+          Global Business Solutions
+        </a>
+
+        <a routerLink="/domains/climate-solutions">
+          Climate Solutions
+        </a>
+
+        <a routerLink="/domains/livelihood-skill-development">
+          Livelihood and Skill Development
+        </a>
+      </nav>
+
+      <div class="sidebar-contact">
+        <h3>Need Assistance?</h3>
+        <p>Connect with NABCONS for professional consultancy and project support.</p>
+        <a routerLink="/about/contact-us">Contact Us →</a>
+      </div>
+    </aside>
+
+    <!-- Right Content -->
+    <main class="domain-content">
+
+      <div class="domain-image">
+        <img
+          src="https://nabcons.com/assets/front/images/banner/agriculture-banner.jpg"
+          alt="Third Party Monitoring and Infrastructure">
+      </div>
+
+      <div class="section-heading">
+        <span class="section-label">OUR EXPERTISE</span>
+        <h2>Third Party Monitoring and Infrastructure</h2>
+      </div>
+
+      <p>
+        NABCONS deals with Third Party Monitoring of Infrastructure projects
+        executed under various Central and State Government schemes,
+        preparation of DPRs for infrastructure projects, Impact evaluation
+        of projects and providing Project Management Services to the
+        infrastructural projects. NABCONS has a qualitative resource pool
+        of consultants to undertake such assignments. More than 9000
+        infrastructure projects involving total project outlay of more
+        than Rs. 23,000 crore have been monitored across various parts of
+        India during the last ten years.
+      </p>
+
+      <p>
+        TPM has a very wide scope, as continuous monitoring and evaluation
+        of developmental projects helps identify gaps and assess impacts
+        on community &amp; progress against planned outputs.
+      </p>
+
+      <!-- Key Statistics -->
+      <div class="statistics-grid">
+        <div class="stat-card">
+          <span class="stat-number">9,000+</span>
+          <span class="stat-title">Infrastructure Projects Monitored</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-number">₹23,000 Cr+</span>
+          <span class="stat-title">Total Project Outlay</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-number">10 Years</span>
+          <span class="stat-title">Monitoring Experience</span>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="services-section">
+        <div class="section-heading">
+          <span class="section-label">WHAT WE DO</span>
+          <h2>Services Offered</h2>
+          <p>
+            NABCONS provides professional monitoring, evaluation and
+            infrastructure consultancy services.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          @for (service of services; track service; let i = $index) {
+            <div class="service-card">
+              <div class="service-number">
+                {{ (i + 1).toString().padStart(2, '0') }}
+              </div>
+              <h3>{{ service }}</h3>
+              <span class="service-arrow">→</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Contact CTA -->
+      <div class="domain-cta">
+        <div>
+          <span>LET'S WORK TOGETHER</span>
+          <h2>Looking for Infrastructure Consultancy Services?</h2>
+          <p>
+            Get in touch with NABCONS for project monitoring,
+            evaluation and infrastructure development support.
+          </p>
+        </div>
+
+        <a routerLink="/about/contact-us">Contact Us →</a>
+      </div>
+
+    </main>
+  </div>
+</section>

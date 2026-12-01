@@ -1,0 +1,127 @@
+
+<section class="domain-page">
+
+  <!-- Page Banner -->
+  <section class="domain-banner">
+    <div class="banner-overlay"></div>
+    <div class="container banner-content">
+      <span class="banner-label">OUR DOMAINS</span>
+      <h1>Banking &amp; Finance</h1>
+      <p>Supporting rural financial institutions through policy, technology and institutional development.</p>
+    </div>
+  </section>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb-wrap">
+    <div class="container">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <a routerLink="/#services">Domains</a>
+      <span>/</span>
+      <span class="current">Banking &amp; Finance</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container domain-layout">
+
+    <!-- Sidebar -->
+    <aside class="domain-sidebar">
+      <div class="sidebar-heading">OUR DOMAINS</div>
+
+      <nav class="domain-nav">
+        <a routerLink="/domains/agri-livestock-fisheries">
+          Agri, Livestock and Fisheries Solutions
+        </a>
+        <a routerLink="/domains/food-processing-storage">
+          Food Processing and Storage
+        </a>
+        <a routerLink="/domains/third-party-monitoring-infrastructure">
+          Third Party Monitoring and Infrastructure
+        </a>
+        <a routerLink="/domains/banking-finance" class="active">
+          Banking &amp; Finance
+        </a>
+        <a routerLink="/domains/socio-economic-studies">
+          Socio-Economic Studies
+        </a>
+        <a routerLink="/domains/global-business-solutions">
+          Global Business Solutions
+        </a>
+        <a routerLink="/domains/climate-solutions">
+          Climate Solutions
+        </a>
+        <a routerLink="/domains/livelihood-skill-development">
+          Livelihood and Skill Development
+        </a>
+      </nav>
+
+      <div class="sidebar-contact">
+        <div class="contact-icon">✉</div>
+        <h3>Need Our Support?</h3>
+        <p>Connect with NABCONS for professional consultancy services.</p>
+        <a routerLink="/about/contact-us" class="contact-link">
+          Contact Us <span>→</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Page Details -->
+    <main class="domain-content">
+
+      <div class="content-intro">
+        <span class="section-label">BANKING &amp; FINANCE</span>
+        <h2>Strengthening Rural Financial Institutions</h2>
+
+        <p>
+          NABCONS provides various services to meet operational challenges
+          faced by the rural financial institutions and also enable smooth
+          transition and adoption of information technology. We offer a
+          spectrum of Services in the Banking and Financial Sector in the form
+          of policy inputs, development of operational manuals, fund management
+          strategies, turnaround strategies, Core Banking solutions, Impact
+          Study of Subsidies, and Preparation of Revival Plan for DCCBs etc.
+          Due to the constantly changing environment of financial services,
+          this sector has been gaining importance.
+        </p>
+      </div>
+
+      <!-- Services -->
+      <section class="services-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">WHAT WE OFFER</span>
+            <h2>Our Services</h2>
+          </div>
+          <p>Professional services for the banking and financial sector.</p>
+        </div>
+
+        <div class="services-grid">
+          @for (service of services; track service; let i = $index) {
+            <article class="service-card">
+              <div class="service-number">
+                {{ (i + 1).toString().padStart(2, '0') }}
+              </div>
+              <div class="service-arrow">↗</div>
+              <h3>{{ service }}</h3>
+              <div class="service-line"></div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="domain-cta">
+        <div>
+          <span>LET'S WORK TOGETHER</span>
+          <h2>Looking for Banking &amp; Finance Consultancy?</h2>
+          <p>Get in touch with our team to discuss your requirements.</p>
+        </div>
+        <a routerLink="/about/contact-us">
+          Contact Us <span>→</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+</section>

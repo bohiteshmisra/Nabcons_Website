@@ -1,0 +1,26 @@
+# Node / Angular
+node_modules/
+nabcons-ui/.angular/
+nabcons-ui/dist/
+
+# .NET build output
+**/bin/
+**/obj/
+.vs/
+**/.vs/
+*.user
+
+# Compiled Angular output served by the API (built during release)
+NABCONS.Api/wwwroot/*
+!NABCONS.Api/wwwroot/.gitkeep
+
+# Release output
+/publish/
+/package/
+
+# Server-only settings (contain secrets)
+**/appsettings.Production.json
+
+# OS files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,266 @@
+
+<div class="publications-admin">
+
+  <div class="page-header">
+    <div>
+      <h2>International Publications</h2>
+      <p>Manage international publications displayed on the website.</p>
+    </div>
+  </div>
+
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- Add / Edit Publication -->
+  <div class="form-card">
+
+    <h3>
+      {{ editingId ? 'Edit Publication' : 'Add International Publication' }}
+    </h3>
+
+    <form (ngSubmit)="savePublication()">
+
+      <div class="form-grid">
+
+        <div class="form-group full-width">
+          <label for="title">Publication Title *</label>
+          <input
+            id="title"
+            type="text"
+            name="title"
+            [(ngModel)]="form.title"
+            placeholder="Enter publication title"
+            required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="form.description"
+            rows="4"
+            placeholder="Enter publication description">
+          </textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="publicationDate">Publication Date</label>
+          <input
+            id="publicationDate"
+            type="date"
+            name="publicationDate"
+            [(ngModel)]="form.publicationDate">
+        </div>
+
+        <div class="form-group">
+          <label for="publisher">Publisher / Organization</label>
+          <input
+            id="publisher"
+            type="text"
+            name="publisher"
+            [(ngModel)]="form.publisher"
+            placeholder="Enter publisher name">
+        </div>
+
+        <div class="form-group">
+          <label for="displayOrder">Display Order</label>
+          <input
+            id="displayOrder"
+            type="number"
+            name="displayOrder"
+            [(ngModel)]="form.displayOrder"
+            min="0">
+        </div>
+
+        <div class="form-group full-width" *ngIf="!editingId">
+          <label for="pdfFile">Publication PDF *</label>
+          <input
+            id="pdfFile"
+            type="file"
+            accept=".pdf,application/pdf"
+            (change)="onFileSelected($event)"
+            required>
+
+          <small *ngIf="selectedFile">
+            Selected file: {{ selectedFile.name }}
+          </small>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="saving">
+
+          {{ saving
+            ? 'Saving...'
+            : editingId
+              ? 'Update Publication'
+              : 'Upload Publication' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="btn-secondary"
+          *ngIf="editingId"
+          (click)="resetForm()">
+
+          Cancel Edit
+
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- Publications List -->
+  <div class="list-card">
+
+    <div class="list-header">
+      <h3>Publication Records</h3>
+
+      <button
+        type="button"
+        class="btn-refresh"
+        (click)="loadPublications()">
+
+        Refresh
+
+      </button>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      Loading publications...
+    </div>
+
+    <div class="empty-state"
+         *ngIf="!loading && publications.length === 0">
+
+      No international publications found.
+
+    </div>
+
+    <div class="table-wrapper"
+         *ngIf="!loading && publications.length > 0">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Title</th>
+            <th>Publisher</th>
+            <th>Publication Date</th>
+            <th>PDF</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let publication of publications">
+
+            <td>{{ publication.displayOrder }}</td>
+
+            <td>
+              <strong>{{ publication.title }}</strong>
+              <div class="description-preview"
+                   *ngIf="publication.description">
+                {{ publication.description }}
+              </div>
+            </td>
+
+            <td>
+              {{ publication.publisher || '—' }}
+            </td>
+
+            <td>
+              {{ publication.publicationDate
+                ? (publication.publicationDate | date:'dd-MM-yyyy')
+                : '—' }}
+            </td>
+
+            <td>
+              <a
+                *ngIf="publication.pdfUrl"
+                [href]="getPdfUrl(publication.pdfUrl)"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                View PDF
+
+              </a>
+
+              <span *ngIf="!publication.pdfUrl">—</span>
+            </td>
+
+            <td>
+              <span
+                class="status"
+                [class.published]="publication.isPublished"
+                [class.unpublished]="!publication.isPublished">
+
+                {{ publication.isPublished
+                  ? 'Published'
+                  : 'Draft' }}
+
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button
+                  type="button"
+                  class="btn-edit"
+                  (click)="editPublication(publication)">
+
+                  Edit
+
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-publish"
+                  (click)="togglePublish(publication)">
+
+                  {{ publication.isPublished
+                    ? 'Unpublish'
+                    : 'Publish' }}
+
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-delete"
+                  (click)="deletePublication(publication)">
+
+                  Delete
+
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

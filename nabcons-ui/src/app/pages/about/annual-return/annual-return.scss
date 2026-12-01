@@ -1,0 +1,488 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.annual-return-page {
+  width: 100%;
+  color: #29483d;
+  box-sizing: border-box;
+  padding-bottom: 45px;
+  overflow: hidden;
+}
+
+.annual-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 300px;
+  padding: 45px 55px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #104b39, #267a4c);
+  color: white;
+}
+
+.annual-hero::before,
+.annual-hero::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  width: 350px;
+  height: 350px;
+}
+
+.annual-hero::before {
+  right: 8%;
+  top: -190px;
+}
+
+.annual-hero::after {
+  right: -80px;
+  bottom: -230px;
+  width: 430px;
+  height: 430px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.hero-label,
+.section-eyebrow {
+  color: #b5d87d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  font-size: 46px;
+  font-weight: 800;
+  margin: 15px 0 8px;
+}
+
+.hero-content p {
+  font-size: 17px;
+  color: rgba(255,255,255,.85);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 28px;
+}
+
+.btn-primary,
+.btn-outline,
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.btn-primary {
+  background: #d4a62b;
+  color: #173f31;
+}
+
+.btn-primary:hover {
+  background: #edc34f;
+}
+
+.btn-outline {
+  color: white;
+  border: 1px solid rgba(255,255,255,.6);
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,.12);
+}
+
+.hero-decoration {
+  position: relative;
+  z-index: 1;
+  margin-right: 35px;
+  text-align: center;
+  color: #e4eddf;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.document-icon {
+  width: 125px;
+  height: 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 8px;
+  font-size: 23px;
+  letter-spacing: 3px;
+  transform: rotate(4deg);
+}
+
+.document-icon strong {
+  font-size: 54px;
+  color: #e6c25b;
+}
+
+.intro-section {
+  padding: 55px 0 35px;
+}
+
+.intro-section h2,
+.section-heading h2,
+.document-heading h2 {
+  color: #174c39;
+  font-size: 29px;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.intro-section p,
+.section-heading p,
+.document-heading p {
+  color: #697b73;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.section-heading {
+  margin: 45px 0 22px;
+}
+
+.section-heading > span {
+  color: #7b9b29;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.section-heading h2 {
+  margin: 8px 0;
+}
+
+.company-grid,
+.financial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.info-card,
+.financial-card {
+  background: #f7f9f5;
+  border: 1px solid #e2eadc;
+  border-radius: 10px;
+  padding: 24px;
+  min-width: 0;
+  transition: .25s ease;
+}
+
+.info-card:hover,
+.financial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(22, 72, 52, .08);
+}
+
+.info-icon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.info-card label,
+.financial-card span {
+  display: block;
+  color: #718078;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.info-card h3 {
+  color: #214e3c;
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.info-card small,
+.financial-card small {
+  display: block;
+  color: #89958e;
+  margin-top: 8px;
+}
+
+.financial-section {
+  margin-top: 45px;
+  padding: 30px;
+  background: #f5f8f1;
+  border-radius: 12px;
+}
+
+.financial-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.financial-card {
+  background: white;
+  border-color: #e6ecdf;
+}
+
+.financial-card h3 {
+  font-size: 27px;
+  color: #1c6944;
+  margin: 10px 0;
+  font-weight: 800;
+}
+
+.ownership-card {
+  border: 1px solid #e2eade;
+  border-radius: 12px;
+  padding: 28px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(30, 65, 45, .04);
+}
+
+.ownership-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ownership-label {
+  color: #829188;
+  font-size: 13px;
+}
+
+.ownership-details h3 {
+  color: #174c39;
+  font-size: 19px;
+  margin: 10px 0 5px;
+}
+
+.ownership-details p {
+  color: #819087;
+  margin: 0;
+}
+
+.ownership-percentage {
+  text-align: right;
+}
+
+.ownership-percentage strong {
+  display: block;
+  font-size: 38px;
+  color: #579329;
+}
+
+.ownership-percentage span {
+  font-size: 12px;
+  color: #77857d;
+}
+
+.ownership-bar {
+  height: 12px;
+  margin: 25px 0 15px;
+  background: #e8eee4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.ownership-filled {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #397f42, #90b847);
+  border-radius: inherit;
+}
+
+.ownership-footer,
+.shareholder-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #6e7d74;
+  font-size: 14px;
+}
+
+.ownership-footer strong,
+.shareholder-count strong {
+  color: #214d39;
+}
+
+.shareholder-count {
+  border-top: 1px solid #edf0eb;
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+.governance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.governance-card {
+  background: #f7f9f5;
+  border: 1px solid #e2eadc;
+  border-radius: 10px;
+  padding: 25px;
+  text-align: center;
+}
+
+.governance-number {
+  display: block;
+  font-size: 38px;
+  color: #5c922b;
+  font-weight: 800;
+}
+
+.governance-card h3 {
+  font-size: 17px;
+  color: #204d3a;
+  margin: 8px 0;
+}
+
+.governance-card p {
+  color: #79877f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.document-section {
+  margin-top: 55px;
+  padding: 28px;
+  border-radius: 12px;
+  background: #f5f8f3;
+  border: 1px solid #e1e9dc;
+}
+
+.document-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.document-heading h2 {
+  font-size: 23px;
+}
+
+.download-button {
+  background: #176b45;
+  color: white;
+  white-space: nowrap;
+}
+
+.download-button:hover {
+  background: #105337;
+}
+
+.pdf-viewer {
+  width: 100%;
+  height: 750px;
+  overflow: hidden;
+  background: #e7ebe6;
+  border: 1px solid #dce3da;
+  border-radius: 8px;
+}
+
+.pdf-viewer iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.document-note {
+  margin-top: 15px;
+  color: #75837a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.document-note span {
+  color: #67952b;
+  margin-right: 6px;
+}
+
+@media (max-width: 768px) {
+  .annual-hero {
+    padding: 35px 25px;
+    min-height: 260px;
+  }
+
+  .hero-content h1 {
+    font-size: 35px;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+
+  .company-grid,
+  .financial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .governance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .financial-section,
+  .document-section {
+    padding: 20px;
+  }
+
+  .document-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pdf-viewer {
+    height: 550px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .ownership-details {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ownership-percentage {
+    text-align: left;
+  }
+
+  .ownership-footer {
+    flex-direction: column;
+  }
+
+  .pdf-viewer {
+    height: 450px;
+  }
+}

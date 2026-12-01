@@ -1,0 +1,118 @@
+
+<div class="gallery-page">
+
+  <!-- Page Header -->
+  <section class="gallery-banner">
+    <div class="banner-content">
+      <span class="eyebrow">NABCONS</span>
+      <h1>Image Gallery</h1>
+      <p>
+        Explore moments, milestones and initiatives from NABARD Consultancy
+        Services across India.
+      </p>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div class="gallery-message" *ngIf="loading">
+    <div class="loader"></div>
+    <p>Loading gallery photographs...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="gallery-message error-message" *ngIf="!loading && errorMessage">
+    <h3>Unable to load gallery</h3>
+    <p>{{ errorMessage }}</p>
+    <button type="button" (click)="loadGallery()">Try Again</button>
+  </div>
+
+  <!-- Empty Gallery -->
+  <div
+    class="gallery-message"
+    *ngIf="!loading && !errorMessage && sections.length === 0">
+    <div class="empty-gallery-icon">▧</div>
+    <h3>Gallery Coming Soon</h3>
+    <p>Photographs and updates will be available here soon.</p>
+  </div>
+
+  <!-- Gallery Sections -->
+  <main class="gallery-container" *ngIf="!loading && sections.length > 0">
+
+    <section class="gallery-section" *ngFor="let section of sections">
+
+      <div class="section-heading">
+        <div class="heading-line"></div>
+        <div>
+          <h2>{{ section.title }}</h2>
+          <p *ngIf="section.description">{{ section.description }}</p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+
+        <button
+          type="button"
+          class="gallery-card"
+          *ngFor="let image of section.images"
+          (click)="openLightbox(image, section.title)"
+          [attr.aria-label]="'View ' + (image.caption || 'gallery image')">
+
+          <div class="gallery-image">
+            <img
+              [src]="getImageUrl(image.imageUrl)"
+              [alt]="image.altText || image.caption || section.title"
+              loading="lazy">
+
+            <div class="image-overlay">
+              <span class="zoom-icon">⌕</span>
+              <span>View Image</span>
+            </div>
+          </div>
+
+          <div class="image-caption" *ngIf="image.caption">
+            {{ image.caption }}
+          </div>
+
+        </button>
+
+      </div>
+
+      <div class="section-divider"></div>
+
+    </section>
+
+  </main>
+
+  <!-- Lightbox -->
+  <div
+    class="lightbox"
+    *ngIf="selectedImage"
+    (click)="closeLightbox()"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Gallery image viewer">
+
+    <button
+      type="button"
+      class="lightbox-close"
+      aria-label="Close image viewer"
+      (click)="closeLightbox()">
+      ×
+    </button>
+
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+
+      <img
+        [src]="getImageUrl(selectedImage.imageUrl)"
+        [alt]="selectedImage.altText || selectedImage.caption || 'Gallery image'">
+
+      <div class="lightbox-caption">
+        <span>{{ selectedSectionTitle }}</span>
+        <p *ngIf="selectedImage.caption">{{ selectedImage.caption }}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,213 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.management-section {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0 50px;
+  color: #34443d;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.management-heading {
+  margin-bottom: 35px;
+
+  .section-label {
+    color: #659400;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    color: #164b3a;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 10px 0 15px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: left;
+    margin-top: 20px;
+  }
+}
+
+.heading-line {
+  height: 3px;
+  width: 95px;
+  background: #679500;
+}
+
+.management-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.management-card {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e1e9df;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+  }
+}
+
+.profile-click {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 25px 18px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.profile-image {
+  width: 155px;
+  height: 155px;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  border-radius: 50%;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: 50% 0% !important;
+    border-radius: 50%;
+  }
+}
+.profile-info {
+  h3 {
+    color: #164b3a;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #65746c;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 44px;
+    margin-bottom: 12px;
+  }
+}
+
+.view-profile {
+  color: #679500;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.profile-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.profile-modal-content {
+  position: relative;
+  background: #fff;
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 8px;
+  padding: 35px 45px;
+}
+
+.modal-close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  border: none;
+  background: #f3c36c;
+  color: #fff;
+  font-size: 30px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+}
+.modal-profile-header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+  }
+
+  h2 {
+    color: #263b32;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  p {
+    color: #697b70;
+    font-size: 17px;
+  }
+}
+
+.modal-biography {
+  h3 {
+    color: #164b3a;
+    margin-bottom: 15px;
+  }
+
+  p {
+    color: #59685f;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: left;
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 992px) {
+  .management-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .management-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-modal-content {
+    padding: 55px 20px 25px;
+  }
+}
+/* Adjust Shri Pushphas Pandey's photograph */
+.management-card:nth-child(3) .profile-image img {
+  object-position: center 20%;
+}
